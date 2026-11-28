@@ -224,6 +224,10 @@
 #vnIntroEnter:hover{transform:translateY(-2px);box-shadow:0 12px 35px #d4af3750}
 @keyframes vnGridDrift{to{background-position:0 48px,48px 0}}@keyframes vnIntroOrbit{to{transform:rotate(360deg)}}@keyframes vnEmblemSpin{to{transform:rotate(405deg)}}@keyframes vnLogoReveal{from{opacity:0;transform:scale(.72) rotateY(35deg)}to{opacity:1;transform:scale(1) rotateY(0)}}
 @media(max-width:480px){.vn-intro-content{padding:16px}.vn-intro-kicker{letter-spacing:.25em}.vn-intro-bottom{letter-spacing:.12em}}
+/* Keep the ENTER action comfortably visible and tappable on phones and short screens. */
+#vnIntroEnter{display:inline-flex;align-items:center;justify-content:center;position:relative;z-index:5;min-width:210px;min-height:48px;padding:13px 22px;font-size:11px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){.vn-intro-content{width:100%;max-width:100%;padding:18px 16px}.vn-intro-emblem{width:clamp(88px,25vw,128px);margin-bottom:20px}.vn-intro-kicker{font-size:9px;letter-spacing:.2em}.vn-intro-title{font-size:clamp(25px,8vw,38px);letter-spacing:.08em}.vn-intro-subtitle{font-size:12px}.vn-intro-rule{margin:20px auto 14px}#vnIntroEnter{width:min(100%,280px);margin-top:20px}.vn-intro-bottom{margin-top:18px;font-size:8px;letter-spacing:.12em}}
+@media(max-height:650px) and (max-width:900px){.vn-intro-content{padding:10px}.vn-intro-emblem{width:76px;margin-bottom:12px}.vn-intro-rule{margin:12px auto 10px}.vn-intro-bottom{margin-top:12px}#vnIntroEnter{margin-top:14px;min-height:46px}}
 @media(prefers-reduced-motion:reduce){#vnIntroScreen:before,#vnIntroScreen:after,.vn-intro-emblem:before,.vn-intro-emblem:after,.vn-intro-logo{animation:none!important}}
 </style>
 
@@ -1567,7 +1571,7 @@ img,svg,video,canvas{max-width:100%}
  // Mark the intro as completed before opening any learning portal/tab.
  document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const href=a.getAttribute('href')||'';if(/\.html(?:[?#]|$)/i.test(href)&&!/(^|\/)index(?:\.html)?(?:[?#]|$)/i.test(href)){rememberVisit();if(!done){done=true;removeIntro();}}},true);
  document.body.style.overflow='hidden';
- const tick=now=>{if(done)return;const pct=Math.min(100,Math.round((now-start)/5000*100));fill.style.width=pct+'%';bar.setAttribute('aria-valuenow',String(pct));status.textContent=pct<100?'Preparing your learning experience · '+pct+'%':'Your learning journey is ready · 100%';if(pct>=100)close();else requestAnimationFrame(tick)};
+ const tick=now=>{if(done)return;const pct=Math.min(100,Math.round((now-start)/5000*100));fill.style.width=pct+'%';bar.setAttribute('aria-valuenow',String(pct));status.textContent=pct<100?'Preparing your learning experience · '+pct+'%':'Your learning journey is ready · 100% · Tap ENTER to continue';if(pct<100)requestAnimationFrame(tick)};
  requestAnimationFrame(tick);
  window.addEventListener('pageshow',()=>{if(hasSeen()){document.documentElement.classList.add('vn-intro-seen');if(screen.isConnected)screen.remove();document.body.style.overflow=''}});
  window.addEventListener('pagehide',()=>{if(done||!screen.isConnected)rememberVisit()});
