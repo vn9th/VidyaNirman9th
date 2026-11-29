@@ -9,20 +9,37 @@
   #vn-auth-chip button,#vn-auth-chip a{border:0;border-radius:999px;padding:8px 12px;background:linear-gradient(135deg,#ffd700,#d4af37);color:#220308;text-decoration:none;font-weight:800;cursor:pointer;white-space:nowrap}
   #vn-auth-chip .vn-muted{background:transparent;border:1px solid #d4af37;color:#ffe9a0}
   #vn-auth-chip #vn-auth-name{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  @media(max-width:480px){#vn-auth-chip{top:10px;right:10px;padding:6px 8px;gap:5px;font-size:11px}#vn-auth-chip #vn-auth-name{max-width:90px}#vn-auth-chip button,#vn-auth-chip a{padding:7px 9px}}
+  @media(max-width:640px){
+    #vn-auth-chip{position:static;z-index:auto;flex:0 0 auto;width:auto;max-width:none;margin:0 7px 0 auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;gap:0}
+    #vn-auth-chip #vn-auth-name,#vn-auth-chip #vn-study-link,#vn-auth-chip #vn-dashboard-link{display:none!important}
+    #vn-auth-chip #vn-auth-action{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 11px;font-size:10px;line-height:1;box-shadow:0 3px 12px #d4af3725}
+    header .max-w-7xl{min-width:0}
+    header .max-w-7xl>a:first-child{min-width:0;flex:1 1 auto;gap:8px}
+    header .max-w-7xl>a:first-child h1{font-size:clamp(14px,4vw,19px);white-space:nowrap}
+    header .max-w-7xl>a:first-child span{font-size:9px}
+  }
+  @media(max-width:360px){
+    #vn-auth-chip{margin-right:4px}
+    #vn-auth-chip #vn-auth-action{padding:7px 8px;font-size:9px}
+    header .max-w-7xl>a:first-child .w-12{width:38px;height:38px;flex:0 0 38px}
+  }
   `;
   const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
   const chip = document.createElement('div'); chip.id='vn-auth-chip'; chip.setAttribute('aria-live','polite');
-  chip.innerHTML = '<span id="vn-auth-name">Vidya Nirman</span><a id="vn-study-link" class="vn-muted" href="study-hub.html" title="Study Hub">Study Hub</a><a id="vn-dashboard-link" class="vn-muted" href="dashboard.html" title="Student dashboard">Dashboard</a><a id="vn-auth-action" href="auth.html">Sign in</a>'; 
+  chip.innerHTML = '<span id="vn-auth-name">Vidya Nirman</span><a id="vn-study-link" class="vn-muted" href="study-hub.html" title="Study Hub">Study Hub</a><a id="vn-dashboard-link" class="vn-muted" href="dashboard.html" title="Student dashboard">Dashboard</a><a id="vn-auth-action" href="auth.html">Sign in</a>';
   const dash = chip.querySelector('#vn-dashboard-link');
-  document.body.appendChild(chip);
+  const header = document.querySelector('header');
+  const headerRow = header && header.querySelector('.max-w-7xl');
+  const mobileMenuButton = headerRow && headerRow.querySelector('#mobileMenuBtn');
+  if (headerRow) headerRow.insertBefore(chip, mobileMenuButton || null);
+  else document.body.appendChild(chip);
   const action = chip.querySelector('#vn-auth-action');
   const name = chip.querySelector('#vn-auth-name');
   const next = encodeURIComponent(location.pathname + location.search + location.hash);
   action.href = 'auth.html?next=' + next;
   if (!configured || !window.supabase || !window.supabase.createClient) {
     name.textContent = 'VN Account';
-    action.textContent = 'Set up sign-in';
+    action.textContent = 'Sign in';
     action.title = 'Add Supabase project URL and publishable key in auth-config.js';
     return;
   }
