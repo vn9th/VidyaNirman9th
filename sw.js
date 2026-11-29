@@ -48,33 +48,6 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || SKIP_CACHE.test(url.pathname)) return;
 
-  // Navigation: show the cached page immediately, then refresh it in the
-  // background. This avoids a second visible wait/spinner on repeat visits.
-  if (request.mode === 'navigate') {
-    event.respondWith((async () => {
-      const cache = await caches.open(CACHE);
-      const cached = await cache.match(request) ||
-        await cache.match('./index.html');
-      const refresh = fetch(request).then(response => {
-        if (response && response.ok && response.type !== 'opaque') {
-          cache.put(request, response.clone());
-        }
-        return response;
-      }).catch(() => null);
-
-      if (cached) {
-        event.waitUntil(refresh);
-        return cached;
-      }
-      const fresh = await refresh;
-      if (fresh) return fresh;
-      const fallback = await cache.match('./offline.html');
-      if (fallback) return fallback;
-      throw new Error('Homepage is unavailable offline');
-    })());
-    return;
-  }
-
   event.respondWith((async () => {
     try {
       const response = await fetch(request);
@@ -86,6 +59,12 @@ self.addEventListener('fetch', event => {
     } catch (error) {
       const cached = await caches.match(request);
       if (cached) return cached;
+
+      if (request.mode === 'navigate') {
+        const fallback = await caches.match('./index.html') ||
+          await caches.match('./offline.html');
+        if (fallback) return fallback;
+      }
       throw error;
     }
   })());
