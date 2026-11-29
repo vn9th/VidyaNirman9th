@@ -28,62 +28,6 @@
     header .max-w-7xl>a:first-child .w-12{width:34px;height:34px;flex:0 0 34px}
     #vn-auth-chip #vn-auth-action{padding:7px 7px;font-size:8px}
   }
-
-  /* Mobile header layout fix: reserve a dedicated column for the sign-in action.
-     This prevents the account chip from sitting over the Vidya Nirman brand text. */
-  @media(max-width:640px){
-    header.sticky>.max-w-7xl{
-      display:grid!important;
-      grid-template-columns:minmax(0,1fr) auto;
-      align-items:center;
-      column-gap:8px;
-      width:100%;
-    }
-    header.sticky>.max-w-7xl>a:first-child{
-      width:100%;
-      max-width:100%;
-      min-width:0;
-      overflow:hidden;
-    }
-    header.sticky>.max-w-7xl>a:first-child>div:last-child{
-      min-width:0;
-      overflow:hidden;
-    }
-    header.sticky>.max-w-7xl>div:last-child{
-      display:flex;
-      align-items:center;
-      justify-content:flex-end;
-      gap:7px;
-      min-width:max-content;
-      max-width:100%;
-    }
-    #vn-auth-chip{
-      display:flex!important;
-      position:relative!important;
-      flex:0 0 auto!important;
-      width:auto!important;
-      max-width:none!important;
-      margin:0!important;
-      z-index:2!important;
-    }
-    #vn-auth-chip #vn-auth-action{
-      display:inline-flex!important;
-      position:relative!important;
-      white-space:nowrap!important;
-      min-width:62px;
-      min-height:38px;
-      padding:8px 10px!important;
-      font-size:10px!important;
-      line-height:1.1!important;
-    }
-    #mobileMenuBtn{flex:0 0 auto;position:relative;z-index:1}
-  }
-  @media(max-width:380px){
-    header.sticky>.max-w-7xl{column-gap:5px}
-    header.sticky>.max-w-7xl>a:first-child{gap:5px}
-    header.sticky>.max-w-7xl>a:first-child h1{font-size:10px!important;letter-spacing:0!important}
-    #vn-auth-chip #vn-auth-action{min-width:56px;padding-inline:7px!important;font-size:9px!important}
-  }
   `;
   const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
   const chip = document.createElement('div'); chip.id='vn-auth-chip'; chip.setAttribute('aria-live','polite');
