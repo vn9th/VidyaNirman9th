@@ -262,12 +262,9 @@
       @media(max-width:600px){#directory .hub-toolbar{align-items:stretch;flex-direction:column}#directory .hub-search-wrap{width:100%}#directory .hub-grid{grid-template-columns:1fr;gap:13px}#directory .hub-card{min-height:230px;padding:18px}#directory .hub-card h3{font-size:16px}}
       @media(prefers-reduced-motion:reduce){#directory .hub-card,#directory .hub-launch{transition:none}}
     
-/* Hide the intro before first paint for visitors who have already entered. */
-html.vn-intro-seen #vnIntroScreen{display:none!important}
+/* The intro is shown on every fresh homepage entry for returning and new visitors. */
 </style>
-<script id="vn-intro-first-visit-check">
-(function(){try{if(localStorage.getItem('vn_intro_seen_v1')==='yes'){document.documentElement.classList.add('vn-intro-seen');}}catch(e){}})();
-</script>
+
 
 
 <style id="vn-founders-redesign">
@@ -1552,29 +1549,20 @@ img,svg,video,canvas{max-width:100%}
 </script>
 <script id="vn-intro-controller">
 (()=>{
- const KEY='vn_intro_seen_v1';
  const screen=document.getElementById('vnIntroScreen');
  const fill=document.getElementById('vnIntroProgressFill');
  const status=document.getElementById('vnIntroStatus');
  const bar=document.getElementById('vnIntroProgress');
  const enter=document.getElementById('vnIntroEnter');
  if(!screen)return;
- const hasSeen=()=>{try{return localStorage.getItem(KEY)==='yes'||sessionStorage.getItem(KEY)==='yes'}catch(e){return document.documentElement.classList.contains('vn-intro-seen')}};
- const rememberVisit=()=>{document.documentElement.classList.add('vn-intro-seen');try{localStorage.setItem(KEY,'yes');sessionStorage.setItem(KEY,'yes')}catch(e){}};
- const removeIntro=()=>{screen.classList.add('vn-intro-exit');document.body.style.overflow='';setTimeout(()=>{if(screen.isConnected)screen.remove()},900)};
- // Once the visitor enters the homepage, the intro must never replay on portal navigation or browser Back.
- if(hasSeen()){document.documentElement.classList.add('vn-intro-seen');screen.remove();document.body.style.overflow='';return;}
  if(!fill||!status||!bar||!enter){screen.remove();return;}
  let start=performance.now(),done=false;
- const close=()=>{if(done)return;done=true;rememberVisit();removeIntro()};
+ const removeIntro=()=>{screen.classList.add('vn-intro-exit');document.body.style.overflow='';setTimeout(()=>{if(screen.isConnected)screen.remove()},900)};
+ const close=()=>{if(done)return;done=true;removeIntro()};
  enter.addEventListener('click',close);
- // Mark the intro as completed before opening any learning portal/tab.
- document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const href=a.getAttribute('href')||'';if(/\.html(?:[?#]|$)/i.test(href)&&!/(^|\/)index(?:\.html)?(?:[?#]|$)/i.test(href)){rememberVisit();if(!done){done=true;removeIntro();}}},true);
  document.body.style.overflow='hidden';
  const tick=now=>{if(done)return;const pct=Math.min(100,Math.round((now-start)/5000*100));fill.style.width=pct+'%';bar.setAttribute('aria-valuenow',String(pct));status.textContent=pct<100?'Preparing your learning experience · '+pct+'%':'Your learning journey is ready · 100% · Tap ENTER to continue';if(pct<100)requestAnimationFrame(tick)};
  requestAnimationFrame(tick);
- window.addEventListener('pageshow',()=>{if(hasSeen()){document.documentElement.classList.add('vn-intro-seen');if(screen.isConnected)screen.remove();document.body.style.overflow=''}});
- window.addEventListener('pagehide',()=>{if(done||!screen.isConnected)rememberVisit()});
 })();
 </script>
 
