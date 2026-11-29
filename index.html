@@ -378,9 +378,16 @@
       /* Keep the real page visible immediately while fonts/CDN assets initialize. */
       html, body { background-color: #0F0103 !important; color-scheme: dark; }
       body { min-height: 100vh; }
-      @media (max-width: 767px) {
-        #home { animation: none !important; }
-        #home h1, #home h1 + p, #home p.max-w-2xl, #home .vn-home-cta { animation: none !important; opacity: 1 !important; transform: none !important; }
+      /* No intro, reveal, delayed hero, or decorative orbit on initial entry. */
+      #home { animation: none !important; }
+      #home::before, #home::after { content: none !important; display: none !important; }
+      #home h1, #home h1 + p, #home p.max-w-2xl, #home .vn-home-cta {
+        animation: none !important; opacity: 1 !important; transform: none !important;
+        visibility: visible !important;
+      }
+      #home .vn-quick-card { animation: none !important; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto !important; }
       }
     </style>
 </head>
