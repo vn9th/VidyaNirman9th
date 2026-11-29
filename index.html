@@ -1561,7 +1561,15 @@ img,svg,video,canvas{max-width:100%}
  const close=()=>{if(done)return;done=true;removeIntro()};
  enter.addEventListener('click',close);
  document.body.style.overflow='hidden';
- const tick=now=>{if(done)return;const pct=Math.min(100,Math.round((now-start)/5000*100));fill.style.width=pct+'%';bar.setAttribute('aria-valuenow',String(pct));status.textContent=pct<100?'Preparing your learning experience · '+pct+'%':'Your learning journey is ready · 100% · Tap ENTER to continue';if(pct<100)requestAnimationFrame(tick)};
+ const tick=now=>{
+  if(done)return;
+  const pct=Math.min(100,Math.round((now-start)/5000*100));
+  fill.style.width=pct+'%';
+  bar.setAttribute('aria-valuenow',String(pct));
+  status.textContent=pct<100?'Preparing your learning experience · '+pct+'%':'Your learning journey is ready · 100%';
+  if(pct<100)requestAnimationFrame(tick);
+  else requestAnimationFrame(close);
+ };
  requestAnimationFrame(tick);
 })();
 </script>
