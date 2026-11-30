@@ -148,6 +148,107 @@
 :root[data-theme="light"] .answer-table th{color:#8a2632;background:#8a26320d}
 :root[data-theme="light"] .code-copy{background:#fffaf1;color:#765b4d}
 
+
+/* Premium decluttered workspace */
+:root{--ease-premium:cubic-bezier(.2,.75,.25,1)}
+body{background:radial-gradient(ellipse at 55% -24%,#6b20282b 0,transparent 46%),linear-gradient(180deg,#160509 0%,#120407 100%)}
+.app{grid-template-columns:248px minmax(0,1fr)}
+.sidebar{padding:27px 18px;gap:22px;background:rgba(27,5,10,.94);border-right-color:#ffffff12}
+.brand{padding-bottom:18px;border-bottom:1px solid #ffffff12}
+.brand-mark{border-radius:14px;box-shadow:0 8px 28px #d4af3718}
+.new-chat{border-radius:13px;padding:13px 16px;box-shadow:0 8px 22px #d4af3714}
+.main{background:linear-gradient(180deg,#ffffff03,transparent 34%)}
+.topbar{height:72px;padding:0 clamp(22px,4vw,60px);background:rgba(24,5,9,.82);border-bottom:1px solid #ffffff10}
+.top-actions{gap:9px}
+.top-actions .status{font-size:10px;letter-spacing:.02em;color:#cbb99f;margin-right:6px}
+.dot{box-shadow:0 0 10px #d4af3766}
+.ghost-btn,.icon-btn{border-color:#ffffff18;background:#ffffff08;color:#e8d8c8;border-radius:11px;padding:9px 13px;transition:background .2s,border-color .2s,transform .2s}
+.ghost-btn:hover,.icon-btn:hover{background:#ffffff12;border-color:#d4af3766;transform:translateY(-1px)}
+.primary-action{background:linear-gradient(120deg,#f4d98a,#c18b32);border-color:#e6c56c;color:#27110c;font-weight:800;box-shadow:0 5px 20px #d4af371c}
+.primary-action:hover{color:#1b0908;background:linear-gradient(120deg,#ffe9a8,#d4af37)}
+.top-more{position:relative}
+.top-more>summary{list-style:none;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border:1px solid #ffffff18;border-radius:11px;background:#ffffff08;color:var(--muted);font-weight:800;letter-spacing:2px}
+.top-more>summary::-webkit-details-marker{display:none}
+.top-more[open]>summary{border-color:#d4af3788;color:var(--accent2)}
+.top-more-panel{position:absolute;right:0;top:calc(100% + 10px);width:190px;padding:8px;display:grid;gap:5px;background:#241016;border:1px solid #d4af3733;border-radius:14px;box-shadow:0 18px 50px #0009;z-index:20}
+.top-more-panel .ghost-btn{text-align:left;width:100%;background:transparent;border-color:transparent}
+.content{width:min(100%,1050px);padding:clamp(28px,5vh,58px) clamp(18px,4vw,58px) 22px}
+.welcome{padding:36px 0 27px;margin:auto 0 34px}
+.welcome-mark{width:58px;height:58px;border-radius:18px;margin-bottom:22px;box-shadow:0 12px 36px #d4af3715;transform:none}
+.welcome h1{font-size:clamp(32px,4.5vw,48px);letter-spacing:-.06em}
+.welcome p{font-size:13px;line-height:1.85;color:#c7b49c;max-width:540px}
+.suggestions{width:min(100%,660px);gap:10px;margin-top:27px}
+.suggestion{min-height:76px;padding:15px 17px;border-radius:15px;background:linear-gradient(145deg,#ffffff08,#ffffff03);border-color:#ffffff12;transition:all .22s var(--ease-premium)}
+.suggestion:hover{transform:translateY(-2px);border-color:#d4af3755;background:#ffffff0c;box-shadow:0 12px 28px #0002}
+.suggestion b{font-size:12px;letter-spacing:.005em}
+.suggestion small{font-size:10px;color:#bba991}
+.control-drawer{width:min(100%,800px);margin:0 auto 10px;border:1px solid #ffffff12;border-radius:14px;background:#ffffff05;overflow:visible}
+.control-drawer>summary{list-style:none;display:flex;align-items:center;gap:11px;cursor:pointer;padding:11px 14px;min-height:52px}
+.control-drawer>summary::-webkit-details-marker{display:none}
+.control-drawer>summary strong{display:block;color:#f0dfc6;font-size:11px;font-weight:750}
+.control-drawer>summary small{display:block;color:#a9947c;font-size:9px;margin-top:3px}
+.drawer-icon{width:30px;height:30px;display:grid;place-items:center;border:1px solid #d4af372b;border-radius:9px;color:var(--accent);background:#d4af370b;font-size:14px}
+.drawer-chevron{margin-left:auto;color:#aa947b;transition:transform .2s}
+.control-drawer[open] .drawer-chevron{transform:rotate(180deg)}
+.control-drawer .settings{width:auto;margin:0;padding:5px 13px 14px;gap:7px}
+.settings .field{background:#ffffff06;border-color:#ffffff14;border-radius:10px;padding:10px 12px}
+.settings .field label{font-size:8px;color:#a9947c}
+.settings .field select,.settings .field input{font-size:11px}
+.control-drawer .study-strip{width:auto;margin:0 13px 13px;padding:13px 14px;border-radius:12px;background:#ffffff06;border-color:#ffffff12}
+.tool-section{width:min(100%,800px);margin:8px auto 16px}
+.tool-section-head{display:flex;align-items:center;justify-content:space-between;padding:0 2px 8px;color:#b8a38a;font-size:8px;font-weight:800;letter-spacing:.13em}
+.tool-section-head span:last-child{font-weight:500;letter-spacing:0;color:#87745f}
+.tool-row{width:100%;margin:0;gap:7px;padding:2px 1px 7px;overflow-x:auto;scrollbar-width:none}
+.tool-row::-webkit-scrollbar{display:none}
+.tool-chip{padding:9px 13px;border-radius:10px;background:#ffffff06;border-color:#ffffff14;color:#cbbba7;font-size:10px}
+.tool-chip:hover,.tool-chip.active{background:#d4af3712;border-color:#d4af3788;color:#ffe9a8;box-shadow:inset 0 0 0 1px #d4af3710}
+.more-tools{margin-top:5px}
+.more-tools>summary{list-style:none;display:flex;align-items:center;gap:7px;width:max-content;cursor:pointer;color:#c6ad83;font-size:10px;font-weight:700;padding:7px 10px;border-radius:9px;border:1px solid #ffffff12;background:#ffffff04}
+.more-tools>summary::-webkit-details-marker{display:none}
+.more-tools>summary span{font-size:9px;font-weight:500;color:#9f8b73}
+.more-tools[open]>summary{border-color:#d4af3755;color:#ffe9a8}
+.extra-tool-row{flex-wrap:wrap;overflow:visible;padding:10px 1px 3px}
+.messages{gap:22px;padding-top:16px}
+.message{gap:12px}
+.avatar{width:30px;height:30px;flex-basis:30px;border-radius:10px;background:#d4af3714;border-color:#d4af3733;color:#f3d98e}
+.bubble{padding:16px 19px;border-radius:5px 16px 16px 16px;background:linear-gradient(145deg,#2b1119,#211016);border-color:#ffffff13;line-height:1.85}
+.user .bubble{background:#f1d995;color:#2b160e}
+.message-tools{margin-left:42px;gap:6px}
+.message-tools button{background:#ffffff05;border-color:#ffffff12;color:#a9957d;border-radius:8px}
+.composer-wrap{padding:12px clamp(18px,4vw,58px) 17px;background:linear-gradient(180deg,transparent,#140509 35%)}
+.composer{border:1px solid #d4af3744;border-radius:19px;background:rgba(42,17,25,.94);padding:9px 10px;box-shadow:0 16px 48px #0005,0 0 0 1px #ffffff05;transition:border-color .2s,box-shadow .2s}
+.composer:focus-within{border-color:#d4af37;box-shadow:0 0 0 4px #d4af3714,0 18px 50px #0006}
+textarea{padding:11px 10px;font-size:13px}
+.send{border-radius:13px;box-shadow:0 4px 16px #d4af3728}
+.composer-note{font-size:9px;color:#927d69}
+@media(max-width:800px){
+ .app{grid-template-columns:1fr}.sidebar{width:min(300px,88vw)}
+ .topbar{height:62px;padding:0 14px}.top-actions{gap:6px}.top-actions .status{display:none}
+ .content{padding:25px 15px 15px}.welcome{padding:25px 0 20px;margin-bottom:22px}
+ .control-drawer>summary{padding:10px 12px}
+ .settings .field{flex:1 1 calc(50% - 7px)}
+ .focus-drawer .study-strip{display:flex;flex-wrap:wrap}
+ .extra-tool-row{display:flex;flex-wrap:wrap}
+}
+@media(max-width:430px){
+ .top-actions .ghost-btn{display:inline-flex}.top-actions .primary-action{padding:8px 10px;font-size:9px}
+ .top-actions .theme-toggle{display:none}
+ .suggestions{grid-template-columns:1fr;max-width:360px}.suggestion{min-height:65px}
+ .settings .field{flex-basis:100%}.settings .field.topic{flex-basis:100%}
+ .more-tools>summary{font-size:9px}
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#fbf6ed,#f3eadc)}
+:root[data-theme="light"] .sidebar{background:rgba(255,250,241,.96);border-right-color:#e5d7c3}
+:root[data-theme="light"] .topbar{background:rgba(255,250,241,.9);border-bottom-color:#e5d7c3}
+:root[data-theme="light"] .control-drawer,:root[data-theme="light"] .suggestion,:root[data-theme="light"] .tool-chip{background:#fffaf1;border-color:#e5d7c3}
+:root[data-theme="light"] .control-drawer>summary strong{color:#4a2730}
+:root[data-theme="light"] .control-drawer>summary small{color:#8a7666}
+:root[data-theme="light"] .top-more-panel{background:#fffaf1;border-color:#e5d7c3;box-shadow:0 18px 50px #5b3c241f}
+:root[data-theme="light"] .top-more-panel .ghost-btn{color:#68434a}
+:root[data-theme="light"] .composer{background:rgba(255,250,241,.96)}
+:root[data-theme="light"] .bubble{background:#fffaf1;border-color:#e5d7c3;color:#432a2d}
+:root[data-theme="light"] .user .bubble{background:#f1d995;color:#2b160e}
+@media(prefers-reduced-motion:reduce){.suggestion,.tool-chip,.ghost-btn,.drawer-chevron{transition:none!important}}
 </style>
 </head>
 <body>
@@ -159,7 +260,7 @@
 <div class="side-footer">Built for curious minds.<br>Learn with clarity. Create with confidence.<br><a href="index.html" style="color:#d8b46b;text-decoration:none">← Back to Vidya Nirman</a></div>
 </aside>
 <main class="main">
-<header class="topbar"><div class="top-left"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button><div><div class="eyebrow">VIDYA NIRMAN AI</div><div style="font-size:10px;color:var(--muted);margin-top:3px">Your learning companion</div></div></div><div class="top-actions"><span class="status"><i class="dot"></i> AI workspace</span><button class="ghost-btn theme-toggle" id="themeBtn" title="Switch theme">☀ Light</button><button class="ghost-btn" id="practiceBtn">◎ Practice</button><button class="ghost-btn" id="savedBtn">♡ Saved</button><button class="ghost-btn" id="exportBtn">Export</button><button class="ghost-btn" id="stopBtn" disabled>Stop</button><button class="ghost-btn" id="clearBtn">Clear</button></div></header>
+<header class="topbar"><div class="top-left"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button><div><div class="eyebrow">VIDYA NIRMAN AI</div><div style="font-size:10px;color:var(--muted);margin-top:3px">Your learning companion</div></div></div><div class="top-actions"><span class="status"><i class="dot"></i> Ready to learn</span><button class="ghost-btn theme-toggle" id="themeBtn" title="Switch theme">☀ Light</button><button class="ghost-btn primary-action" id="practiceBtn">◎ Practice</button><details class="top-more"><summary aria-label="More conversation actions">•••</summary><div class="top-more-panel"><button class="ghost-btn" id="savedBtn">♡ Saved answers</button><button class="ghost-btn" id="exportBtn">Export chat</button><button class="ghost-btn" id="stopBtn" disabled>Stop response</button><button class="ghost-btn" id="clearBtn">Clear chat</button></div></details></div></header>
 <section class="content">
 <div class="welcome" id="welcome"><div class="welcome-mark">✧</div><div class="eyebrow" style="margin-bottom:12px">THINK · LEARN · CREATE</div><h1>What shall we <span class="gold">explore</span> today?</h1><p>Your ideas deserve clear answers. Ask a question, understand a difficult concept, prepare for an exam, or build something new — one step at a time.</p>
 <div class="suggestions">
@@ -168,8 +269,9 @@
 <button class="suggestion" data-prompt="Create 5 practice MCQs, ask one at a time, check my answer and explain it. Topic: "><b>◎ Practice questions</b><small>Test understanding with guided practice.</small></button>
 <button class="suggestion" data-prompt="Help me debug this code. Explain the issue and show a corrected version: "><b>⌘ Coding assistant</b><small>Understand errors and improve your code.</small></button>
 </div></div>
-<div class="settings"><div class="field"><label for="language">LANGUAGE</label><select id="language"><option value="hinglish">Hinglish</option><option value="english">English</option><option value="hindi">हिन्दी</option></select></div><div class="field"><label for="subject">SUBJECT</label><select id="subject"><option value="">Any subject</option><option>Science</option><option>Mathematics</option><option>Social Science</option><option>English</option><option>Hindi</option><option>Computer / Coding</option></select></div><div class="field topic"><label for="topic">TOPIC</label><input id="topic" placeholder="e.g. Motion, Tissues, Democracy"></div><div class="field"><label for="responseStyle">STYLE</label><select id="responseStyle"><option value="quick">Quick</option><option value="balanced" selected>Balanced</option><option value="detailed">Detailed</option></select></div><div class="field"><label for="speechRate">SPEECH SPEED</label><select id="speechRate"><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option></select></div><div class="field"><label for="speechVoice">VOICE</label><select id="speechVoice"><option value="">Auto voice</option></select></div></div>
-<div class="study-strip" id="studyStrip"><div><strong>◷ Focus session <span id="focusClock">25:00</span></strong><small id="focusStatus">25-minute focus · daily goal: 60 min</small><div class="study-progress"><span id="goalProgress"></span></div></div><div class="study-controls"><button type="button" id="focusStart">Start focus</button><button type="button" id="focusPause">Pause</button><button type="button" id="focusReset">Reset</button><span id="goalLabel">0 / 60 min</span></div></div><div class="tool-row" id="toolRow"><button class="tool-chip active" data-mode="general">✦ General</button><button class="tool-chip" data-mode="explain" data-prompt="Teach me this topic step by step with examples: ">◈ Explain</button><button class="tool-chip" data-mode="notes" data-prompt="Create organised study notes with headings, definitions, examples and recap: ">▤ Notes</button><button class="tool-chip" data-mode="quiz" data-prompt="Start an interactive quiz. Ask one question at a time and wait for my answer: ">◎ Quiz</button><button class="tool-chip" data-mode="flashcards" data-prompt="Create 10 revision flashcards in question and answer format: ">▣ Flashcards</button><button class="tool-chip" data-mode="coding" data-prompt="Act as a coding mentor. Explain the solution and show clean code: ">⌘ Coding</button><button class="tool-chip" data-mode="summary" data-prompt="Summarise this into key ideas and a quick recap: ">≡ Summarise</button><button class="tool-chip" data-mode="translate" data-prompt="Translate this accurately while preserving meaning and tone: ">文 Translate</button><button class="tool-chip" data-mode="examples" data-prompt="Teach this topic using 3 practical real-life examples: ">◇ Examples</button><button class="tool-chip" data-mode="exam" data-prompt="Prepare me for an exam on this topic with important concepts, common mistakes and exam-style questions: ">▤ Exam prep</button><button class="tool-chip" data-mode="analogy" data-prompt="Explain this topic through a memorable everyday analogy, then connect each part of the analogy to the actual concept: ">◇ Analogy</button><button class="tool-chip" data-mode="mindmap" data-prompt="Create a clear text-based mind map of this topic with a central idea, branches, sub-branches and important links: ">⌘ Mind map</button><button class="tool-chip" data-mode="studyplan" data-prompt="Create a realistic 7-day study plan for this topic with short daily goals, revision and self-testing: ">◷ Study plan</button><button class="tool-chip" data-mode="formula" data-prompt="Create a formula and key-facts sheet for this topic. Explain each formula, symbols, units and when to use it: ">∑ Formula sheet</button><button class="tool-chip" data-mode="check" data-prompt="Act as my teacher. I will paste my attempted answer next. Evaluate its accuracy, explain any gaps and show how to improve it: ">✓ Check my answer</button></div><div class="messages" id="messages" aria-live="polite"></div>
+<details class="control-drawer"><summary><span class="drawer-icon">⚙</span><span><strong>Personalize</strong><small>Language, subject, response style and voice</small></span><span class="drawer-chevron">⌄</span></summary><div class="settings"><div class="field"><label for="language">LANGUAGE</label><select id="language"><option value="hinglish">Hinglish</option><option value="english">English</option><option value="hindi">हिन्दी</option></select></div><div class="field"><label for="subject">SUBJECT</label><select id="subject"><option value="">Any subject</option><option>Science</option><option>Mathematics</option><option>Social Science</option><option>English</option><option>Hindi</option><option>Computer / Coding</option></select></div><div class="field topic"><label for="topic">TOPIC</label><input id="topic" placeholder="e.g. Motion, Tissues, Democracy"></div><div class="field"><label for="responseStyle">STYLE</label><select id="responseStyle"><option value="quick">Quick</option><option value="balanced" selected>Balanced</option><option value="detailed">Detailed</option></select></div><div class="field"><label for="speechRate">SPEECH SPEED</label><select id="speechRate"><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option></select></div><div class="field"><label for="speechVoice">VOICE</label><select id="speechVoice"><option value="">Auto voice</option></select></div></div></details>
+<details class="control-drawer focus-drawer"><summary><span class="drawer-icon">◷</span><span><strong>Focus session</strong><small>25-minute timer and daily study goal</small></span><span class="drawer-chevron">⌄</span></summary><div class="study-strip" id="studyStrip"><div><strong>◷ Focus session <span id="focusClock">25:00</span></strong><small id="focusStatus">25-minute focus · daily goal: 60 min</small><div class="study-progress"><span id="goalProgress"></span></div></div><div class="study-controls"><button type="button" id="focusStart">Start focus</button><button type="button" id="focusPause">Pause</button><button type="button" id="focusReset">Reset</button><span id="goalLabel">0 / 60 min</span></div></div></details>
+<div class="tool-section"><div class="tool-section-head"><span>START WITH A MODE</span><span>Choose what you need</span></div><div class="tool-row" id="toolRow"><button class="tool-chip active" data-mode="general">✦ General</button><button class="tool-chip" data-mode="explain" data-prompt="Teach me this topic step by step with examples: ">◈ Explain</button><button class="tool-chip" data-mode="notes" data-prompt="Create organised study notes with headings, definitions, examples and recap: ">▤ Notes</button><button class="tool-chip" data-mode="quiz" data-prompt="Start an interactive quiz. Ask one question at a time and wait for my answer: ">◎ Quiz</button><button class="tool-chip" data-mode="flashcards" data-prompt="Create 10 revision flashcards in question and answer format: ">▣ Flashcards</button></div><details class="more-tools"><summary>More study tools <span>+ 10 modes</span></summary><div class="tool-row extra-tool-row"><button class="tool-chip" data-mode="coding" data-prompt="Act as a coding mentor. Explain the solution and show clean code: ">⌘ Coding</button><button class="tool-chip" data-mode="summary" data-prompt="Summarise this into key ideas and a quick recap: ">≡ Summarise</button><button class="tool-chip" data-mode="translate" data-prompt="Translate this accurately while preserving meaning and tone: ">文 Translate</button><button class="tool-chip" data-mode="examples" data-prompt="Teach this topic using 3 practical real-life examples: ">◇ Examples</button><button class="tool-chip" data-mode="exam" data-prompt="Prepare me for an exam on this topic with important concepts, common mistakes and exam-style questions: ">▤ Exam prep</button><button class="tool-chip" data-mode="analogy" data-prompt="Explain this topic through a memorable everyday analogy, then connect each part of the analogy to the actual concept: ">◇ Analogy</button><button class="tool-chip" data-mode="mindmap" data-prompt="Create a clear text-based mind map of this topic with a central idea, branches, sub-branches and important links: ">⌘ Mind map</button><button class="tool-chip" data-mode="studyplan" data-prompt="Create a realistic 7-day study plan for this topic with short daily goals, revision and self-testing: ">◷ Study plan</button><button class="tool-chip" data-mode="formula" data-prompt="Create a formula and key-facts sheet for this topic. Explain each formula, symbols, units and when to use it: ">∑ Formula sheet</button><button class="tool-chip" data-mode="check" data-prompt="Act as my teacher. I will paste my attempted answer next. Evaluate its accuracy, explain any gaps and show how to improve it: ">✓ Check my answer</button></div></details></div><div class="messages" id="messages" aria-live="polite"></div>
 </section>
 <div class="composer-wrap"><form class="composer" id="chatForm"><textarea id="prompt" rows="1" maxlength="4000" placeholder="Ask anything you want to understand…" aria-label="Your message" required></textarea><button class="icon-btn" id="micBtn" type="button" aria-label="Voice input" title="Voice input">🎙</button><button class="send" id="sendBtn" aria-label="Send message" type="submit">↑</button></form><div class="composer-note">Vidya AI can make mistakes. Verify important information with your textbook or teacher.</div></div>
 </main>
