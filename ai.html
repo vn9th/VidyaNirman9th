@@ -239,8 +239,10 @@ function formatAnswer(raw){
  flushParagraph();flushList();return out.join('');
 }
 function showSaved(){const list=$('savedList');list.innerHTML='';if(!savedAnswers.length){list.textContent='No saved answers yet. Use “Save answer” under an AI response.';return}savedAnswers.forEach((item,index)=>{const box=document.createElement('div');box.className='saved-entry';const del=document.createElement('button');del.textContent='Remove';del.addEventListener('click',()=>{savedAnswers.splice(index,1);localStorage.setItem(SAVED,JSON.stringify(savedAnswers));showSaved()});const copy=document.createElement('button');copy.textContent='Copy';copy.style.marginRight='6px';copy.addEventListener('click',()=>navigator.clipboard?.writeText(item.text));box.append(del,copy,document.createTextNode(item.title+'\n'+item.text));list.appendChild(box)})}
-let activeSpeechButton=null;
+let activeSpeechButton=null,speechRunId=0;
 function speechLocale(){return $('language').value==='hindi'?'hi-IN':$('language').value==='english'?'en-IN':'hi-IN'}
+function resetSpeechButton(){if(activeSpeechButton)activeSpeechButton.textContent='▶ Read aloud';activeSpeechButton=null}
+function stopSpeech(){speechRunId++;if('speechSynthesis'in window)speechSynthesis.cancel();resetSpeechButton()}
 function loadSpeechVoices(){
  if(!('speechSynthesis'in window))return;
  const select=$('speechVoice'),previous=select.value,voices=speechSynthesis.getVoices();
@@ -248,26 +250,41 @@ function loadSpeechVoices(){
  voices.forEach((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=v.name+' · '+v.lang;select.appendChild(o)});
  if(previous&&[...select.options].some(o=>o.value===previous))select.value=previous;
 }
+function makeSpeechChunks(value,max=185){
+ const sentences=String(value).split(/(?<=[.!?।])\s+/u).filter(Boolean),chunks=[];let current='';
+ for(const sentence of sentences){
+  const words=sentence.split(/\s+/);for(const word of words){
+   if(!word)continue;
+   if(current&&(current.length+word.length+1)>max){chunks.push(current);current=word}
+   else current+=(current?' ':'')+word;
+  }
+  if(current&&current.length>=max*.55){chunks.push(current);current=''}
+ }
+ if(current)chunks.push(current);
+ return chunks.length?chunks:[String(value).slice(0,max)];
+}
 function speakAnswer(text,button){
  if(!('speechSynthesis'in window)){button.textContent='Audio unavailable';return}
- speechSynthesis.cancel();activeSpeechButton=button;
- const clean=String(text).replace(/\`{3}[\s\S]*?\`{3}/g,' Code block omitted. ').replace(/[#*_>]/g,' ').replace(/\s+/g,' ').trim();
- const chunks=clean.match(/[\s\S]{1,220}/g)||[clean];let index=0;
- button.textContent='Speaking…';
+ stopSpeech();const run=++speechRunId;activeSpeechButton=button;
+ const clean=String(text).replace(/\`{3}[\s\S]*?\`{3}/g,' Code block omitted. ').replace(/\|/g,' ').replace(/[#*_>]/g,' ').replace(/\s+/g,' ').trim();
+ const chunks=makeSpeechChunks(clean);let index=0;button.textContent='Preparing audio…';
  const speakNext=()=>{
+  if(run!==speechRunId)return;
   if(index>=chunks.length){button.textContent='▶ Read aloud';activeSpeechButton=null;return}
   const u=new SpeechSynthesisUtterance(chunks[index++]);u.lang=speechLocale();u.rate=Number($('speechRate').value)||1;
   const chosen=$('speechVoice').value,voices=speechSynthesis.getVoices();
   if(chosen!==''&&voices[Number(chosen)])u.voice=voices[Number(chosen)];
   else {const match=voices.find(v=>v.lang.toLowerCase()===u.lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(u.lang.slice(0,2)));if(match)u.voice=match}
-  u.onend=speakNext;u.onerror=()=>{button.textContent='▶ Try audio again';activeSpeechButton=null};speechSynthesis.speak(u);
+  u.onstart=()=>{if(run===speechRunId)button.textContent='Ⅱ Speaking'};
+  u.onend=speakNext;u.onerror=()=>{if(run===speechRunId){button.textContent='▶ Try audio again';activeSpeechButton=null}};
+  speechSynthesis.speak(u);
  };
  speakNext();
 }
 function addMessage(text,role){const row=document.createElement('div');row.className='message '+(role==='user'?'user':'assistant');const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=role==='user'?'You':'✦';const bubble=document.createElement('div');bubble.className='bubble';if(role==='assistant'){
  bubble.innerHTML=formatAnswer(text);
  bubble.querySelectorAll('pre').forEach(pre=>{const code=pre.querySelector('code');if(!code)return;const copyCode=document.createElement('button');copyCode.type='button';copyCode.className='code-copy';copyCode.textContent='Copy code';copyCode.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code.textContent);copyCode.textContent='Copied ✓'}catch(_){copyCode.textContent='Unavailable'}});pre.appendChild(copyCode)});
-}else bubble.textContent=text;row.append(avatar,bubble);messages.appendChild(row);if(role==='assistant'){const tools=document.createElement('div');tools.className='message-tools';const copy=document.createElement('button');copy.textContent='Copy answer';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);copy.textContent='Copied ✓'}catch(_){copy.textContent='Copy unavailable'} });const read=document.createElement('button');read.textContent='▶ Read aloud';read.title='Listen to this answer';read.addEventListener('click',()=>speakAnswer(text,read));const pause=document.createElement('button');pause.textContent='Ⅱ Pause';pause.addEventListener('click',()=>{if('speechSynthesis'in window&&speechSynthesis.speaking)speechSynthesis.pause()});const resume=document.createElement('button');resume.textContent='▶ Resume';resume.addEventListener('click',()=>{if('speechSynthesis'in window&&speechSynthesis.paused)speechSynthesis.resume()});const stopRead=document.createElement('button');stopRead.textContent='■ Stop audio';stopRead.addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();read.textContent='▶ Read aloud'});const save=document.createElement('button');save.textContent='♡ Save answer';save.addEventListener('click',()=>{if(!savedAnswers.some(x=>x.text===text)){savedAnswers.unshift({title:active().title||'Study answer',text,created:Date.now()});savedAnswers=savedAnswers.slice(0,80);localStorage.setItem(SAVED,JSON.stringify(savedAnswers));save.textContent='Saved ✓'}else save.textContent='Already saved'});const again=document.createElement('button');again.textContent='Regenerate';again.addEventListener('click',()=>{const ss=active();const lastUser=[...ss.messages].reverse().find(m=>m.role==='user');if(lastUser&&!busy)ask(lastUser.content,true)});const quick=[['Explain simpler','Explain the previous answer in simpler words, step by step.'],['More examples','Give me 3 more clear real-life examples of the previous explanation.'],['Make MCQs','Create 5 MCQs based on the previous answer. Ask one at a time and wait for my response.'],['Make notes','Turn the previous answer into clean, organised revision notes.'],['Create flashcards','Turn the previous answer into 8 useful question-and-answer flashcards.'],['Test me','Create a 5-question quiz based on the previous answer. Ask one question at a time and wait for my response.'],['Give an analogy','Explain the previous answer with a memorable everyday analogy.'],['Exam practice','Create exam-style short and long answer questions from the previous answer, with marking points.']];quick.forEach(([label,prompt])=>{const q=document.createElement('button');q.textContent=label;q.addEventListener('click',()=>{if(!busy)ask(prompt)});tools.appendChild(q)});tools.append(copy,read,pause,resume,stopRead,save,again);messages.appendChild(tools)}return row}function renderAll(){messages.innerHTML='';const s=active();welcome.classList.toggle('hidden',s.messages.length>0);s.messages.forEach(m=>addMessage(m.content,m.role));renderHistory();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
+}else bubble.textContent=text;row.append(avatar,bubble);messages.appendChild(row);if(role==='assistant'){const tools=document.createElement('div');tools.className='message-tools';const copy=document.createElement('button');copy.textContent='Copy answer';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);copy.textContent='Copied ✓'}catch(_){copy.textContent='Copy unavailable'} });const read=document.createElement('button');read.textContent='▶ Read aloud';read.title='Listen to this answer';read.addEventListener('click',()=>speakAnswer(text,read));const pause=document.createElement('button');pause.textContent='Ⅱ Pause';pause.addEventListener('click',()=>{if('speechSynthesis'in window&&speechSynthesis.speaking){speechSynthesis.pause();if(activeSpeechButton)activeSpeechButton.textContent='Ⅱ Paused'}});const resume=document.createElement('button');resume.textContent='▶ Resume';resume.addEventListener('click',()=>{if('speechSynthesis'in window&&speechSynthesis.paused){speechSynthesis.resume();if(activeSpeechButton)activeSpeechButton.textContent='Ⅱ Speaking'}});const stopRead=document.createElement('button');stopRead.textContent='■ Stop audio';stopRead.addEventListener('click',()=>stopSpeech());const save=document.createElement('button');save.textContent='♡ Save answer';save.addEventListener('click',()=>{if(!savedAnswers.some(x=>x.text===text)){savedAnswers.unshift({title:active().title||'Study answer',text,created:Date.now()});savedAnswers=savedAnswers.slice(0,80);localStorage.setItem(SAVED,JSON.stringify(savedAnswers));save.textContent='Saved ✓'}else save.textContent='Already saved'});const again=document.createElement('button');again.textContent='Regenerate';again.addEventListener('click',()=>{const ss=active();const lastUser=[...ss.messages].reverse().find(m=>m.role==='user');if(lastUser&&!busy)ask(lastUser.content,true)});const quick=[['Explain simpler','Explain the previous answer in simpler words, step by step.'],['More examples','Give me 3 more clear real-life examples of the previous explanation.'],['Make MCQs','Create 5 MCQs based on the previous answer. Ask one at a time and wait for my response.'],['Make notes','Turn the previous answer into clean, organised revision notes.'],['Create flashcards','Turn the previous answer into 8 useful question-and-answer flashcards.'],['Test me','Create a 5-question quiz based on the previous answer. Ask one question at a time and wait for my response.'],['Give an analogy','Explain the previous answer with a memorable everyday analogy.'],['Exam practice','Create exam-style short and long answer questions from the previous answer, with marking points.']];quick.forEach(([label,prompt])=>{const q=document.createElement('button');q.textContent=label;q.addEventListener('click',()=>{if(!busy)ask(prompt)});tools.appendChild(q)});tools.append(copy,read,pause,resume,stopRead,save,again);messages.appendChild(tools)}return row}function renderAll(){messages.innerHTML='';const s=active();welcome.classList.toggle('hidden',s.messages.length>0);s.messages.forEach(m=>addMessage(m.content,m.role));renderHistory();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
 function newSession(){const s={id:makeId(),title:'New conversation',messages:[],updated:Date.now()};sessions.unshift(s);activeId=s.id;persist();renderAll();input.focus()}
 function context(){const subject=$('subject').value,topic=$('topic').value.trim();try{localStorage.setItem(CTX,JSON.stringify({subject,chapter:topic}))}catch(_){}return subject||topic?'The student is studying'+(subject?' subject: '+subject:'')+(topic?'; topic: '+topic:'')+'. Keep relevant examples and explanations aligned with this context.':'Identify the topic from the question; do not assume a chapter.'}
 function languageInstruction(){const l=$('language').value;return l==='english'?'LANGUAGE LOCK: Answer entirely in English. Do not switch to Hindi or Hinglish unless explicitly requested.':l==='hindi'?'LANGUAGE LOCK: पूरा उत्तर केवल सरल हिन्दी (देवनागरी) में दें। Roman Hindi या Hinglish का प्रयोग न करें।':'LANGUAGE LOCK: पूरा उत्तर Hinglish में दें — Hindi को Roman script में और academic terms को English में रखें। केवल English या शुद्ध हिन्दी में न बदलें।'}
@@ -303,7 +320,8 @@ async function ask(question,retry=false){
    const av=document.createElement('div');av.className='avatar';av.textContent='✦';
    const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=' ';
    liveRow.append(av,bubble);messages.appendChild(liveRow);
-   const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',done=false;
+   const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',done=false,renderQueued=false;
+   const queueLiveRender=()=>{if(renderQueued)return;renderQueued=true;requestAnimationFrame(()=>{renderQueued=false;bubble.innerHTML=formatAnswer(answer);const nearBottom=window.innerHeight+window.scrollY>=document.body.scrollHeight-220;if(nearBottom)window.scrollTo({top:document.body.scrollHeight,behavior:'auto'})})};
    while(!done){
     const part=await reader.read();done=part.done;buffer+=decoder.decode(part.value||new Uint8Array(),{stream:!done});
     const events=buffer.split(/\n\n/);buffer=events.pop()||'';
@@ -312,7 +330,7 @@ async function ask(question,retry=false){
      const data=line.slice(5).trim();if(data==='[DONE]'){done=true;break}
      let item;try{item=JSON.parse(data)}catch(_){continue}
      if(item.error)throw new Error(item.error);
-     if(typeof item.content==='string'){answer+=item.content;bubble.innerHTML=formatAnswer(answer);window.scrollTo({top:document.body.scrollHeight,behavior:'auto'})}
+     if(typeof item.content==='string'){answer+=item.content;queueLiveRender()}
     }
    }
    if(buffer.trim()){
@@ -349,7 +367,7 @@ $('themeBtn').addEventListener('click',()=>applyTheme(document.documentElement.d
 $('savedBtn').addEventListener('click',()=>{showSaved();$('savedDialog').showModal()});$('closeSaved').addEventListener('click',()=>$('savedDialog').close());
 
 const practiceBtn=$('practiceBtn'),practiceDialog=$('practiceDialog'),practiceArea=$('practiceArea'),practiceStatus=$('practiceStatus');
-let practiceQuestions=[],practiceIndex=0,practiceScore=0,practiceAnswered=false;
+let practiceQuestions=[],practiceIndex=0,practiceScore=0,practiceAnswered=false,practiceTopicLabel='';const PRACTICE_HISTORY_KEY='vn_ai_practice_history_v1';let practiceHistory=[];try{practiceHistory=JSON.parse(localStorage.getItem(PRACTICE_HISTORY_KEY)||'[]');if(!Array.isArray(practiceHistory))practiceHistory=[]}catch(_){practiceHistory=[]}
 practiceBtn.addEventListener('click',()=>{practiceDialog.showModal();$('practiceTopic').value=$('topic').value||$('subject').value||'';$('practiceTopic').focus()});
 $('closePractice').addEventListener('click',()=>practiceDialog.close());
 function showPracticeQuestion(){
@@ -362,20 +380,20 @@ function showPracticeQuestion(){
  const next=document.createElement('button');next.type='button';next.className='practice-next';next.textContent=practiceIndex===practiceQuestions.length-1?'See results':'Next question →';next.hidden=true;next.addEventListener('click',()=>{if(practiceIndex<practiceQuestions.length-1){practiceIndex++;showPracticeQuestion()}else showPracticeResults()});
  practiceArea.append(meta,progress,question,options,feedback,next);practiceArea.classList.remove('hidden');
 }
-function showPracticeResults(){practiceArea.innerHTML='';const title=document.createElement('div');title.className='practice-question';title.textContent='Practice complete';const score=document.createElement('p');const percent=Math.round(practiceScore/practiceQuestions.length*100);score.textContent='Your score: '+practiceScore+' / '+practiceQuestions.length+' ('+percent+'%)';score.style.fontWeight='800';score.style.fontSize='18px';const note=document.createElement('p');note.style.cssText='font-size:12px;line-height:1.7;color:var(--muted)';note.textContent=practiceScore===practiceQuestions.length?'Excellent work. You got every question right.':practiceScore>=practiceQuestions.length*.6?'Good progress. Review the explanations for the questions you missed.':'Keep practising. Revisit the topic and try another round.';const again=document.createElement('button');again.className='practice-next';again.textContent='Try another quiz';again.addEventListener('click',()=>{$('generatePractice').click()});practiceArea.append(title,score,note,again)}
+function showPracticeResults(){practiceArea.innerHTML='';const percent=Math.round(practiceScore/practiceQuestions.length*100);practiceHistory.unshift({topic:practiceTopicLabel,score:practiceScore,total:practiceQuestions.length,percent,created:Date.now()});practiceHistory=practiceHistory.slice(0,10);try{localStorage.setItem(PRACTICE_HISTORY_KEY,JSON.stringify(practiceHistory))}catch(_){}const title=document.createElement('div');title.className='practice-question';title.textContent='Practice complete';const score=document.createElement('p');score.textContent='Your score: '+practiceScore+' / '+practiceQuestions.length+' ('+percent+'%)';score.style.fontWeight='800';score.style.fontSize='18px';const note=document.createElement('p');note.style.cssText='font-size:12px;line-height:1.7;color:var(--muted)';note.textContent=practiceScore===practiceQuestions.length?'Excellent work. You got every question right.':practiceScore>=practiceQuestions.length*.6?'Good progress. Review the explanations for the questions you missed.':'Keep practising. Revisit the topic and try another round.';const again=document.createElement('button');again.className='practice-next';again.textContent='Try another quiz';again.addEventListener('click',()=>{$('generatePractice').click()});const history=document.createElement('div');history.className='practice-status';history.textContent='Recent practice: '+practiceHistory.slice(0,3).map(x=>x.topic+' — '+x.score+'/'+x.total).join(' · ');practiceArea.append(title,score,note,again,history)}
 $('generatePractice').addEventListener('click',async()=>{
  const topic=$('practiceTopic').value.trim()||$('subject').value||$('topic').value.trim();
  if(!topic){practiceStatus.textContent='Enter a topic first.';$('practiceTopic').focus();return}
- const count=Number($('practiceCount').value)||5,button=$('generatePractice');button.disabled=true;button.textContent='Creating…';practiceStatus.textContent='Creating a fresh quiz with explanations…';practiceArea.classList.add('hidden');
+ practiceTopicLabel=topic;const count=Number($('practiceCount').value)||5,button=$('generatePractice');button.disabled=true;button.textContent='Creating…';practiceStatus.textContent='Creating a fresh quiz with explanations…';practiceArea.classList.add('hidden');
  const lang=$('language').value;const langRule=lang==='hindi'?'Use Hindi in Devanagari.':lang==='english'?'Use English.':'Use simple Hinglish.';
  try{
-  const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:'Create a reliable educational multiple-choice quiz. Return ONLY valid JSON, no Markdown fences, with this exact shape: {"questions":[{"question":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}. Make exactly '+count+' questions. Each question must have exactly four distinct options and correctIndex must be an integer from 0 to 3. Ensure one unambiguously correct answer, age-appropriate difficulty, no trick wording, and useful concise explanations. '+langRule},{role:'user',content:'Create a '+count+' question quiz for a Class 9 learner on: '+topic+'. Cover a mix of foundational understanding and application.'}],stream:false})});
+  const quizController=new AbortController(),quizTimer=setTimeout(()=>quizController.abort(),60000);const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:quizController.signal,body:JSON.stringify({messages:[{role:'system',content:'Create a reliable educational multiple-choice quiz. Return ONLY valid JSON, no Markdown fences, with this exact shape: {"questions":[{"question":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}. Make exactly '+count+' questions. Each question must have exactly four distinct options and correctIndex must be an integer from 0 to 3. Ensure one unambiguously correct answer, age-appropriate difficulty, no trick wording, and useful concise explanations. '+langRule},{role:'user',content:'Create a '+count+' question quiz for a Class 9 learner on: '+topic+'. Cover a mix of foundational understanding and application.'}],stream:false})});
   if(!res.ok){let err={};try{err=await res.json()}catch(_){}throw new Error(err.error||'Quiz generation failed ('+res.status+').')}
   const data=await res.json();let raw=String(data.answer||'').trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();let parsed;try{parsed=JSON.parse(raw)}catch(_){const first=raw.indexOf('{'),last=raw.lastIndexOf('}');if(first<0||last<=first)throw new Error('The AI returned an invalid quiz format. Please try again.');parsed=JSON.parse(raw.slice(first,last+1))}
-  const qs=parsed.questions;if(!Array.isArray(qs)||qs.length!==count||qs.some(q=>!q||typeof q.question!=='string'||!Array.isArray(q.options)||q.options.length!==4||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3||typeof q.explanation!=='string'))throw new Error('The generated quiz did not pass quality checks. Please generate it again.');
+  const qs=parsed.questions;if(!Array.isArray(qs)||qs.length!==count||qs.some(q=>!q||typeof q.question!=='string'||!q.question.trim()||!Array.isArray(q.options)||q.options.length!==4||q.options.some(o=>typeof o!=='string'||!o.trim())||new Set(q.options.map(o=>o.trim().toLowerCase())).size!==4||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3||typeof q.explanation!=='string'||!q.explanation.trim()))throw new Error('The generated quiz did not pass quality checks. Please generate it again.');
   practiceQuestions=qs;practiceIndex=0;practiceScore=0;practiceStatus.textContent='Quiz ready · '+topic;showPracticeQuestion();
- }catch(err){practiceStatus.textContent=err.message||'Could not create the quiz. Please try again.'}
- finally{button.disabled=false;button.textContent='Generate quiz ✦'}
+ }catch(err){practiceStatus.textContent=err.name==='AbortError'?'Quiz generation took too long. Please try again.':(err.message||'Could not create the quiz. Please try again.')}
+ finally{clearTimeout(quizTimer);button.disabled=false;button.textContent='Generate quiz ✦'}
 });
 
 const focusDuration=25*60;let focusRemaining=focusDuration,focusInterval=null,focusRunning=false;const dayKey='vn_ai_focus_'+new Date().toLocaleDateString('en-CA');let focusSeconds=0;try{focusSeconds=Number(localStorage.getItem(dayKey)||0)||0}catch(_){}
