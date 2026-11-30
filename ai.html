@@ -550,6 +550,47 @@ body:after{inset:0;background-image:radial-gradient(circle at 18% 18%,#ffb85b22 
 @media(max-width:800px){.studio-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.studio-nav .nav-label{grid-column:1/-1}.studio-nav-link{font-size:10px;padding:8px}.welcome-mark.orbital-emblem{margin-bottom:25px}}
 @media(prefers-reduced-motion:reduce){body:before,body:after,.orbital-emblem,.orbital-emblem:before,.orbit,.orbit-particle{animation:none!important}}
 
+
+/* Mobile-first reliability patch: prevent clipped chat and keep the composer usable. */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.app,.main,.content,.messages{min-width:0;max-width:100%}
+.message{width:100%;min-width:0;max-width:100%}
+.message .bubble{flex:1 1 0;min-width:0;max-width:calc(100% - 43px);overflow-wrap:anywhere;word-break:normal}
+.message-tools{width:calc(100% - 43px);max-width:calc(100% - 43px);min-width:0;margin-left:43px}
+.message-tools button{max-width:100%;white-space:normal}
+.bubble pre,.bubble table,.answer-table-wrap{max-width:100%}
+.answer-table-wrap{overflow-x:auto}
+.composer{width:100%;min-width:0;gap:6px}
+.composer textarea{width:0;min-width:0;flex:1 1 auto}
+.composer .icon-btn,.composer .send{flex:0 0 40px;width:40px;min-width:40px}
+.composer-wrap{width:100%;min-width:0}
+.topbar,.top-actions{min-width:0;gap:6px}
+.top-actions .status{font-size:9px;white-space:nowrap}
+@media(max-width:560px){
+ .topbar{padding-left:10px;padding-right:10px}
+ .top-actions .status{display:none}
+ .top-actions .primary-action{display:none}
+ .content{padding-left:12px;padding-right:12px;padding-bottom:22px}
+ .messages{gap:14px;padding-bottom:24px}
+ .message .bubble{font-size:13px;line-height:1.65;padding:12px}
+ .message-tools{gap:6px}
+ .message-tools button{font-size:10px;padding:7px 8px}
+ .composer-wrap{padding-left:9px;padding-right:9px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ .composer{border-radius:14px;padding:7px}
+ .composer textarea{font-size:16px}
+ .suggestions{grid-template-columns:1fr}
+ .settings .field{max-width:100%}
+ .tool-row{max-width:100%}
+ .practice-modal{width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:88dvh;overflow:auto}
+}
+@media(max-width:360px){
+ .top-left{gap:7px}
+ .eyebrow{font-size:8px;letter-spacing:.12em}
+ .composer .icon-btn,.composer .send{flex-basis:36px;width:36px;min-width:36px;height:38px}
+ .message .avatar{width:28px;flex-basis:28px;height:28px}
+ .message .bubble{max-width:calc(100% - 39px)}
+ .message-tools{margin-left:39px;width:calc(100% - 39px);max-width:calc(100% - 39px)}
+}
 </style>
 </head>
 <body>
@@ -745,15 +786,52 @@ async function ask(question,retry=false){
   const styleGuide=responseStyle==='quick'?'Keep the answer concise and direct, around 100–160 words.':responseStyle==='detailed'?'Give a thorough structured explanation with examples, worked steps where relevant, and a short recap; avoid repetition.':'Give a clear, well-structured answer with enough explanation and at least one useful example when it helps.';
   const payload=[{role:'system',content:instruction+' '+modeGuide+' '+styleGuide+' Study context: '+ctx+' The selected language applies to the entire current conversation, including after a language switch. Teach accurately at the learner level. For calculations, show formula, substitution, units and final answer. For science, distinguish established facts from simplified models. For history/civics, avoid invented dates, quotations or textbook claims. If the question is ambiguous, state the assumption or ask one concise clarification. Never fabricate sources, live checks or certainty. Use meaningful headings, short paragraphs, properly formatted lists and readable code blocks. Use Markdown tables whenever they genuinely improve comparison or organise structured information (for example, differences, timelines, classifications, formula summaries or pros and cons); do not force tables for simple explanations. When the learner asks for flashcards, create 6–10 concise cards in this exact format under a Flashcards heading: **Front:** question or term on one line, then **Back:** concise answer on the next line, with a blank line between cards. Keep each card focused on one fact and make the answer self-contained. End with a concise takeaway when useful.'},...s.messages.slice(-8).map(m=>({role:m.role,content:m.content}))];
   let answer='';
-  // Stable non-streaming mode: keep the user's message and typing indicator
-  // visible, then render the complete reply from the backend JSON response.
-  const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:payload,stream:false}),signal:controller.signal});
-  if(!response.ok){
-   let err={};try{err=await response.json()}catch(_){}
-   throw new Error(typeof err.error==='string'?err.error:'Request failed ('+response.status+').');
+  try{
+   const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:payload,stream:true}),signal:controller.signal});
+   if(!response.ok){
+    let err={};try{err=await response.json()}catch(_){}
+    throw new Error(typeof err.error==='string'?err.error:'Request failed ('+response.status+').');
+   }
+   const type=response.headers.get('content-type')||'';
+   if(type.includes('text/event-stream')&&response.body){
+    pending.remove();pending=null;
+    liveRow=document.createElement('div');liveRow.className='message assistant';
+    const av=document.createElement('div');av.className='avatar';av.textContent='✦';
+    const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=' ';
+    liveRow.append(av,bubble);messages.appendChild(liveRow);
+    const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',done=false,renderQueued=false,streamFailure='';
+    const queueLiveRender=()=>{if(renderQueued)return;renderQueued=true;requestAnimationFrame(()=>{renderQueued=false;bubble.innerHTML=formatAnswer(answer);const nearBottom=window.innerHeight+window.scrollY>=document.body.scrollHeight-220;if(nearBottom)window.scrollTo({top:document.body.scrollHeight,behavior:'auto'})})};
+    while(!done){
+     const part=await reader.read();done=part.done;buffer+=decoder.decode(part.value||new Uint8Array(),{stream:!done});
+     const events=buffer.split(/\r?\n\r?\n/);buffer=events.pop()||'';
+     for(const event of events){
+      const line=event.split(/\r?\n/).find(x=>x.startsWith('data:'));if(!line)continue;
+      const data=line.slice(5).trim();if(data==='[DONE]'){done=true;break}
+      let item;try{item=JSON.parse(data)}catch(_){continue}
+      if(item.error){streamFailure=item.error;done=true;break}
+      if(typeof item.content==='string'){answer+=item.content;queueLiveRender()}
+     }
+    }
+    if(streamFailure)throw new Error(streamFailure);
+    if(buffer.trim()){
+     const line=buffer.split(/\n/).find(x=>x.startsWith('data:'));
+     if(line){const data=line.slice(5).trim();if(data!=='[DONE]'){try{const item=JSON.parse(data);if(item.error)throw new Error(item.error);if(item.content)answer+=item.content}catch(e){if(e.message)throw e}}}
+    }
+   }else{
+    const data=await response.json();answer=typeof data.answer==='string'?data.answer:'';
+   }
+  }catch(streamError){
+   if(streamError.name==='AbortError')throw streamError;
+   if(liveRow){liveRow.remove();liveRow=null}
+   if(pending){pending.remove();pending=null}
+   pending=typing();
+   const fallback=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:payload,stream:false}),signal:controller.signal});
+   if(!fallback.ok){
+    let err={};try{err=await fallback.json()}catch(_){}
+    throw new Error(typeof err.error==='string'?err.error:(streamError.message||'The AI service could not complete the request.'));
+   }
+   const data=await fallback.json();answer=typeof data.answer==='string'?data.answer:'';
   }
-  const data=await response.json();
-  answer=typeof data.answer==='string'?data.answer:'';
   if(!answer.trim())throw new Error('The AI service returned an empty answer. Please try again.');
   if(liveRow)liveRow.remove();else if(pending)pending.remove();
   lastAssistant=answer;s.messages.push({role:'assistant',content:answer});s.updated=Date.now();persist();renderAll();
