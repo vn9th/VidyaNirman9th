@@ -18,6 +18,44 @@
 @keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@keyframes pulse{to{opacity:.3;transform:translateY(-3px)}}
 @media(max-width:800px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:0;top:0;bottom:0;width:min(290px,85vw);height:100dvh;transform:translateX(-105%);transition:transform .25s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-flex}.topbar{height:61px;padding:0 14px}.content{padding:25px 16px 17px}.welcome{padding-top:24px}.composer-wrap{padding:11px 12px calc(12px + env(safe-area-inset-bottom))}.suggestions{gap:8px}.suggestion{padding:12px}.settings{gap:7px}.field{padding:8px}.bubble{max-width:calc(100% - 43px);font-size:12px}.message-tools{margin-left:43px}}
 @media(max-width:430px){.suggestions{grid-template-columns:1fr}.welcome p{font-size:12px}.top-actions .ghost-btn{display:none}.field.topic{flex-basis:100%}.bubble{max-width:calc(100% - 43px)}}
+/* Dashboard-inspired learning workspace */
+:root{--bg:#10090b;--surface:#1b1114;--surface2:#24171b;--surface3:#322025}
+body{background:radial-gradient(ellipse at 88% 8%,#7b3c1f66 0,transparent 30%),radial-gradient(ellipse at 45% 55%,#4a172133 0,transparent 48%),linear-gradient(135deg,#10090b,#170b10 58%,#10090b);background-attachment:fixed}
+.sidebar{background:linear-gradient(180deg,#100d0fef,#170c10f5);border-right:1px solid #d4af3733;box-shadow:16px 0 55px #0003}
+.brand-mark{box-shadow:0 0 24px #d8792b30,inset 0 0 15px #d4af3718}
+.main{min-width:0}.topbar{background:#100b0de8;border-bottom:1px solid #d4af3726;backdrop-filter:blur(22px)}
+.content{width:min(100%,1240px);padding-top:clamp(26px,4vw,54px)}
+.welcome{margin:0 auto 24px;padding:20px 0 8px}
+.welcome-mark{width:72px;height:72px;border-radius:22px;background:radial-gradient(circle at 35% 25%,#b95d2c,#4b1720 68%);box-shadow:0 0 35px #c66c3438,0 0 80px #d4af3715;animation:welcomeFloat 5s ease-in-out infinite}
+.welcome h1{font-size:clamp(32px,4.4vw,54px)}
+.suggestions{width:min(100%,800px);gap:12px}.suggestion{background:linear-gradient(145deg,#21171aee,#171014ee);border-color:#d4af3730;min-height:92px}.suggestion:hover{border-color:#e0a14caa;box-shadow:0 14px 30px #0004}
+.learning-dashboard{width:min(100%,920px);margin:8px auto 25px}
+.dashboard-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:0 0 13px;text-align:left}
+.dashboard-heading h2{font-size:18px;letter-spacing:-.03em;margin:5px 0}.dashboard-heading p{font-size:11px;color:var(--muted);margin:0}
+.live-pill{display:flex;align-items:center;gap:7px;border:1px solid #d4af3733;background:#d4af370c;border-radius:30px;padding:7px 10px;color:#e8c77d;font-size:8px;letter-spacing:.12em;white-space:nowrap}
+.live-pill i{width:6px;height:6px;border-radius:50%;background:#c4a04a;box-shadow:0 0 10px #d4af37;animation:statusPulse 1.8s infinite}
+.dashboard-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:11px;text-align:left}
+.dashboard-card{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:222px;padding:16px;border:1px solid #d4af3733;border-radius:17px;background:linear-gradient(145deg,#24191ceF,#171014f5);color:var(--text);text-align:left;overflow:hidden;box-shadow:0 15px 38px #0003;transition:transform .28s,border-color .28s,box-shadow .28s}
+.dashboard-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 0%,#b45a2b20,transparent 46%);pointer-events:none}
+.dashboard-card:hover{transform:translateY(-5px);border-color:#d4af3788;box-shadow:0 22px 45px #0006,0 0 28px #d4af3712}
+.dash-card-top{position:relative;display:flex;align-items:center;gap:8px;margin-bottom:15px}
+.dash-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#d4af3715;border:1px solid #d4af3744;color:#f3c46c;font-size:16px}
+.dash-kicker{font-size:8px;letter-spacing:.13em;color:#d9b66e;font-weight:800}.dash-arrow{margin-left:auto;color:#d4af37;font-size:16px}
+.dashboard-card>strong{font-size:14px;line-height:1.35;max-width:260px}.dashboard-card>small{font-size:10px;line-height:1.55;color:var(--muted);margin-top:7px;max-width:280px}
+.board-preview{height:82px;margin:13px 0 7px;padding:5px 8px;border-radius:11px;background:linear-gradient(130deg,#100f19,#20141b);border:1px solid #d4af3725}.board-preview svg{width:100%;height:100%}
+.dash-cta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:11px;color:#f0cb80;font-size:10px;font-weight:700}.dash-cta b{font-size:16px}
+.practice-stats{display:flex;gap:25px;margin:19px 0 10px}.practice-stats div{display:flex;flex-direction:column;gap:3px}.practice-stats b{font-size:25px;line-height:1;color:#f2d18b}.practice-stats span{font-size:8px;letter-spacing:.1em;color:var(--muted)}
+.mini-bars{height:34px;display:flex;align-items:flex-end;gap:5px;margin:0 0 6px}.mini-bars i{flex:1;height:var(--bar,35%);border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#f0c46b,#8e4c32);opacity:.8}
+.library-visual{display:flex;gap:8px;margin:19px 0 14px}.library-visual span{width:34px;height:34px;border:1px solid #d4af3744;border-radius:10px;background:#d4af3710;display:grid;place-items:center;color:#edc875;font-size:15px}
+@keyframes statusPulse{50%{opacity:.35;box-shadow:0 0 2px #d4af37}}
+@media(max-width:950px){.dashboard-grid{grid-template-columns:1fr 1fr}.visual-board-card{grid-column:span 2}.dashboard-card{min-height:205px}}
+@media(max-width:560px){.dashboard-grid{grid-template-columns:1fr}.visual-board-card{grid-column:auto}.dashboard-card{min-height:190px}.dashboard-heading{align-items:flex-start;flex-direction:column}.live-pill{display:none}.content{padding-top:22px}.welcome{margin-bottom:17px}}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 88% 8%,#f2c99d 0,transparent 32%),linear-gradient(135deg,#f8f1e8,#f4e9dc)}
+:root[data-theme="light"] .dashboard-card{background:linear-gradient(145deg,#fffaf2,#f3e8dc);color:#3b1017;border-color:#c8a76c88}
+:root[data-theme="light"] .dashboard-card>small,:root[data-theme="light"] .dashboard-heading p{color:#806d61}
+:root[data-theme="light"] .board-preview{background:#20141b}
+:root[data-theme="light"] .suggestion{background:linear-gradient(145deg,#fffaf2,#f3e8dc);color:#3b1017}
+@media(prefers-reduced-motion:reduce){.dashboard-card,.welcome-mark{animation:none!important;transition:none!important}}
 /* Rich learning visuals: readable tables, tactile flashcards and stronger ambient motion */
 .answer-table-wrap{width:100%;overflow-x:auto;margin:15px 0 18px;border:1px solid #d4af3755;border-radius:14px;background:linear-gradient(145deg,#321018,#20070c);box-shadow:0 12px 32px #0004;animation:tableEnter .55s cubic-bezier(.2,.8,.2,1) both}
 .answer-table{width:100%;border-collapse:separate;border-spacing:0;min-width:360px;font-size:12px;line-height:1.6}
@@ -459,7 +497,38 @@ h1{ text-shadow:0 8px 35px #0005}
 <button class="suggestion" data-prompt="Create concise but complete revision notes with definitions, key points and examples for: "><b>▤ Make study notes</b><small>Organised notes for effective revision.</small></button>
 <button class="suggestion" data-prompt="Create 5 practice MCQs, ask one at a time, check my answer and explain it. Topic: "><b>◎ Practice questions</b><small>Test understanding with guided practice.</small></button>
 <button class="suggestion" data-prompt="Help me debug this code. Explain the issue and show a corrected version: "><b>⌘ Coding assistant</b><small>Understand errors and improve your code.</small></button>
-</div></div>
+</div>
+<section class="learning-dashboard" aria-label="Learning dashboard">
+ <div class="dashboard-heading"><div><span class="eyebrow">YOUR STUDY SPACE</span><h2>Learning command centre</h2><p>Explore concepts, practise skills and track your progress.</p></div><span class="live-pill"><i></i> PERSONAL WORKSPACE</span></div>
+ <div class="dashboard-grid">
+  <button class="dashboard-card visual-board-card" id="visualBoardBtn" type="button">
+   <div class="dash-card-top"><span class="dash-icon">✧</span><span class="dash-kicker">VISUAL LEARNING BOARD</span><span class="dash-arrow">↗</span></div>
+   <strong>See ideas, not just words.</strong><small>Explore graphs, geometry and biology diagrams with guided AI explanations.</small>
+   <div class="board-preview" aria-hidden="true">
+    <svg viewBox="0 0 420 104" role="img">
+     <g opacity=".32" stroke="#d4af37" stroke-width=".7"><path d="M8 15H412M8 42H412M8 69H412M8 96H412M45 5V99M90 5V99M135 5V99M180 5V99M225 5V99M270 5V99M315 5V99M360 5V99"/></g>
+     <path d="M20 78H145M82 10V91" stroke="#ffe9a8" stroke-width="1.5" opacity=".8"/><path d="M32 18Q82 120 132 18" fill="none" stroke="#f1bd56" stroke-width="3" stroke-linecap="round"/><circle cx="82" cy="78" r="3" fill="#fff0b3"/>
+     <path d="M174 78L226 18L278 78Z" fill="#d4af3710" stroke="#f1bd56" stroke-width="2"/><path d="M226 18V78H278" stroke="#fff0b3" stroke-width="1.5" stroke-dasharray="3 3"/><text x="222" y="91" fill="#f6d98b" font-size="9">GEOMETRY</text>
+     <rect x="315" y="12" width="75" height="78" rx="12" fill="#3b1017" stroke="#d4af3788"/><circle cx="352" cy="48" r="23" fill="#d4af3718" stroke="#ffe9a8" stroke-width="2"/><circle cx="352" cy="48" r="8" fill="#d4af37"/><g fill="#f1bd56"><circle cx="337" cy="31" r="3"/><circle cx="370" cy="34" r="3"/><circle cx="336" cy="65" r="3"/><circle cx="369" cy="65" r="3"/></g>
+    </svg>
+   </div>
+   <span class="dash-cta">Explore a concept <b>→</b></span>
+  </button>
+  <button class="dashboard-card practice-dash-card" id="practiceDashBtn" type="button">
+   <div class="dash-card-top"><span class="dash-icon">◎</span><span class="dash-kicker">PRACTICE ANALYTICS</span><span class="dash-arrow">↗</span></div>
+   <strong>Build mastery, one round at a time.</strong><small>Your quiz activity is saved on this device.</small>
+   <div class="practice-stats"><div><b id="dashRounds">0</b><span>ROUNDS</span></div><div><b id="dashBest">—</b><span>BEST SCORE</span></div></div>
+   <div class="mini-bars" id="dashBars" aria-label="Recent quiz scores"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <span class="dash-cta">Open Practice Studio <b>→</b></span>
+  </button>
+  <button class="dashboard-card library-dash-card" id="libraryDashBtn" type="button">
+   <div class="dash-card-top"><span class="dash-icon">▤</span><span class="dash-kicker">YOUR KNOWLEDGE LIBRARY</span><span class="dash-arrow">↗</span></div>
+   <strong>Keep your best explanations close.</strong><small>Revisit saved answers, revision notes and important concepts whenever you need them.</small>
+   <div class="library-visual"><span>✦</span><span>▤</span><span>⌁</span><span>◈</span></div>
+   <span class="dash-cta">Open saved answers <b>→</b></span>
+  </button>
+ </div>
+</section>
 <details class="control-drawer"><summary><span class="drawer-icon">⚙</span><span><strong>Personalize</strong><small>Language, subject, response style and voice</small></span><span class="drawer-chevron">⌄</span></summary><div class="settings"><div class="field"><label for="language">LANGUAGE</label><select id="language"><option value="hinglish">Hinglish</option><option value="english">English</option><option value="hindi">हिन्दी</option></select></div><div class="field"><label for="subject">SUBJECT</label><select id="subject"><option value="">Any subject</option><option>Science</option><option>Mathematics</option><option>Social Science</option><option>English</option><option>Hindi</option><option>Computer / Coding</option></select></div><div class="field topic"><label for="topic">TOPIC</label><input id="topic" placeholder="e.g. Motion, Tissues, Democracy"></div><div class="field"><label for="responseStyle">STYLE</label><select id="responseStyle"><option value="quick">Quick</option><option value="balanced" selected>Balanced</option><option value="detailed">Detailed</option></select></div><div class="field"><label for="speechRate">SPEECH SPEED</label><select id="speechRate"><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option></select></div><div class="field"><label for="speechVoice">VOICE</label><select id="speechVoice"><option value="">Auto voice</option></select></div></div></details>
 <details class="control-drawer focus-drawer"><summary><span class="drawer-icon">◷</span><span><strong>Focus session</strong><small>25-minute timer and daily study goal</small></span><span class="drawer-chevron">⌄</span></summary><div class="study-strip" id="studyStrip"><div><strong>◷ Focus session <span id="focusClock">25:00</span></strong><small id="focusStatus">25-minute focus · daily goal: 60 min</small><div class="study-progress"><span id="goalProgress"></span></div></div><div class="study-controls"><button type="button" id="focusStart">Start focus</button><button type="button" id="focusPause">Pause</button><button type="button" id="focusReset">Reset</button><span id="goalLabel">0 / 60 min</span></div></div></details>
 <div class="style-switcher" role="group" aria-label="Answer length"><span class="style-label">ANSWER STYLE</span><button type="button" data-style="quick">Quick</button><button type="button" data-style="balanced" class="selected" aria-pressed="true">Balanced</button><button type="button" data-style="detailed">Detailed</button></div>
@@ -662,6 +731,16 @@ $('themeBtn').addEventListener('click',()=>applyTheme(document.documentElement.d
 $('savedBtn').addEventListener('click',()=>{showSaved();$('savedDialog').showModal()});$('closeSaved').addEventListener('click',()=>$('savedDialog').close());
 
 const practiceBtn=$('practiceBtn'),practiceDialog=$('practiceDialog'),practiceArea=$('practiceArea'),practiceStatus=$('practiceStatus');
+function refreshLearningDashboard(){
+ const rounds=practiceHistory.length,best=rounds?Math.max(...practiceHistory.map(x=>Number(x.percent)||0)):null;
+ $('dashRounds').textContent=rounds;$('dashBest').textContent=best===null?'—':best+'%';
+ const bars=[...$('dashBars').children];bars.forEach((bar,i)=>{const item=practiceHistory[7-i];const score=item?Math.max(10,Number(item.percent)||0):12;bar.style.setProperty('--bar',score+'%');bar.title=item?item.topic+': '+score+'%':'No quiz yet'});
+}
+refreshLearningDashboard();
+$('practiceDashBtn').addEventListener('click',()=>practiceBtn.click());
+$('libraryDashBtn').addEventListener('click',()=>$('savedBtn').click());
+$('visualBoardBtn').addEventListener('click',()=>{input.value='Teach me a concept visually using clear labelled diagrams, a worked example and a step-by-step explanation. Topic: ';input.focus();input.setSelectionRange(input.value.length,input.value.length);input.dispatchEvent(new Event('input',{bubbles:true}))});
+
 let practiceQuestions=[],practiceIndex=0,practiceScore=0,practiceAnswered=false,practiceTopicLabel='';const PRACTICE_HISTORY_KEY='vn_ai_practice_history_v1';let practiceHistory=[];try{practiceHistory=JSON.parse(localStorage.getItem(PRACTICE_HISTORY_KEY)||'[]');if(!Array.isArray(practiceHistory))practiceHistory=[]}catch(_){practiceHistory=[]}
 practiceBtn.addEventListener('click',()=>{practiceDialog.showModal();$('practiceTopic').value=$('topic').value||$('subject').value||'';$('practiceTopic').focus()});
 $('closePractice').addEventListener('click',()=>practiceDialog.close());
@@ -675,7 +754,7 @@ function showPracticeQuestion(){
  const next=document.createElement('button');next.type='button';next.className='practice-next';next.textContent=practiceIndex===practiceQuestions.length-1?'See results':'Next question →';next.hidden=true;next.addEventListener('click',()=>{if(practiceIndex<practiceQuestions.length-1){practiceIndex++;showPracticeQuestion()}else showPracticeResults()});
  practiceArea.append(meta,progress,question,options,feedback,next);practiceArea.classList.remove('hidden');
 }
-function showPracticeResults(){practiceArea.innerHTML='';const percent=Math.round(practiceScore/practiceQuestions.length*100);practiceHistory.unshift({topic:practiceTopicLabel,score:practiceScore,total:practiceQuestions.length,percent,created:Date.now()});practiceHistory=practiceHistory.slice(0,10);try{localStorage.setItem(PRACTICE_HISTORY_KEY,JSON.stringify(practiceHistory))}catch(_){}const title=document.createElement('div');title.className='practice-question';title.textContent='Practice complete';const score=document.createElement('p');score.textContent='Your score: '+practiceScore+' / '+practiceQuestions.length+' ('+percent+'%)';score.style.fontWeight='800';score.style.fontSize='18px';const note=document.createElement('p');note.style.cssText='font-size:12px;line-height:1.7;color:var(--muted)';note.textContent=practiceScore===practiceQuestions.length?'Excellent work. You got every question right.':practiceScore>=practiceQuestions.length*.6?'Good progress. Review the explanations for the questions you missed.':'Keep practising. Revisit the topic and try another round.';const again=document.createElement('button');again.className='practice-next';again.textContent='Try another quiz';again.addEventListener('click',()=>{$('generatePractice').click()});const history=document.createElement('div');history.className='practice-status';history.textContent='Recent practice: '+practiceHistory.slice(0,3).map(x=>x.topic+' — '+x.score+'/'+x.total).join(' · ');practiceArea.append(title,score,note,again,history)}
+function showPracticeResults(){practiceArea.innerHTML='';const percent=Math.round(practiceScore/practiceQuestions.length*100);practiceHistory.unshift({topic:practiceTopicLabel,score:practiceScore,total:practiceQuestions.length,percent,created:Date.now()});practiceHistory=practiceHistory.slice(0,10);try{localStorage.setItem(PRACTICE_HISTORY_KEY,JSON.stringify(practiceHistory))}catch(_){}refreshLearningDashboard();const title=document.createElement('div');title.className='practice-question';title.textContent='Practice complete';const score=document.createElement('p');score.textContent='Your score: '+practiceScore+' / '+practiceQuestions.length+' ('+percent+'%)';score.style.fontWeight='800';score.style.fontSize='18px';const note=document.createElement('p');note.style.cssText='font-size:12px;line-height:1.7;color:var(--muted)';note.textContent=practiceScore===practiceQuestions.length?'Excellent work. You got every question right.':practiceScore>=practiceQuestions.length*.6?'Good progress. Review the explanations for the questions you missed.':'Keep practising. Revisit the topic and try another round.';const again=document.createElement('button');again.className='practice-next';again.textContent='Try another quiz';again.addEventListener('click',()=>{$('generatePractice').click()});const history=document.createElement('div');history.className='practice-status';history.textContent='Recent practice: '+practiceHistory.slice(0,3).map(x=>x.topic+' — '+x.score+'/'+x.total).join(' · ');practiceArea.append(title,score,note,again,history)}
 $('generatePractice').addEventListener('click',async()=>{
  const topic=$('practiceTopic').value.trim()||$('subject').value||$('topic').value.trim();
  if(!topic){practiceStatus.textContent='Enter a topic first.';$('practiceTopic').focus();return}
