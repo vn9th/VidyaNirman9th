@@ -1339,7 +1339,7 @@
 <style id="vn-ai-premium-styles">
 #vnAiLauncher{position:fixed;left:22px;right:auto;bottom:22px;z-index:10000;display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#ffe39a,#d4af37 58%,#b8860b);color:#220308;border:1px solid #fff0a6;border-radius:999px;padding:13px 18px;font-weight:900;box-shadow:0 10px 34px #d4af3755;cursor:pointer;transition:transform .2s}
 #vnAiLauncher:hover{transform:translateY(-3px)}
-.vn-ai-launch-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#220308;color:#ffd978}
+.vn-ai-launch-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#220308;color:#ffd978}.vn-ai-launch-icon img{display:block;width:100%;height:100%;max-width:none;aspect-ratio:1/1;object-fit:contain;border-radius:50%}.vn-ai-brand-mark img{display:block;width:100%;height:100%;max-width:none;aspect-ratio:1/1;object-fit:contain;border-radius:50%}
 #vnAiChatPanel{position:fixed;left:22px;right:auto;bottom:88px;z-index:10000;width:min(430px,calc(100vw - 28px));height:min(650px,calc(100dvh - 112px));min-height:420px;display:none;flex-direction:column;background:linear-gradient(160deg,#21060d,#100105 72%);border:1px solid #d4af37;border-radius:22px;overflow:hidden;box-shadow:0 24px 85px #000d;color:#fff9e6}
 #vnAiChatPanel.vn-open{display:flex}
 .vn-ai-head{padding:15px 16px;background:linear-gradient(120deg,#4a0c17,#1b0309);border-bottom:1px solid #d4af3755;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -1417,7 +1417,7 @@ img,svg,video,canvas{max-width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 </style>
-<button id="vnAiLauncher" type="button" aria-controls="vnAiChatPanel" aria-expanded="false"><span class="vn-ai-launch-icon vn-ai-orb" aria-hidden="true"><img src="logo.png" alt="" class="h-9 w-9 rounded-full object-contain"></span><span>Ask Vidya AI</span></button>
+<button id="vnAiLauncher" type="button" aria-controls="vnAiChatPanel" aria-expanded="false"><span class="vn-ai-launch-icon vn-ai-orb" aria-hidden="true"><img src="logo.png" alt="" class="h-full w-full rounded-full object-contain"></span><span>Ask Vidya AI</span></button>
 <section id="vnAiChatPanel" role="dialog" aria-label="Vidya Nirman AI study assistant" aria-modal="false">
 <div class="vn-ai-head"><div class="vn-ai-brand"><div class="vn-ai-brand-mark vn-ai-brand-orb" aria-hidden="true"><img src="logo.png" alt="" class="h-9 w-9 rounded-full object-contain"></div><div><div class="vn-ai-brand-title">VIDYA NIRMAN AI</div><div class="vn-ai-brand-sub">Your Class 9 learning companion</div></div></div>
 <div class="vn-ai-head-actions"><button id="vnAiNewChat" class="vn-ai-icon-btn" type="button" aria-label="Start a new chat" title="New chat"><i class="fa-solid fa-rotate-left"></i></button><button id="vnAiClose" class="vn-ai-icon-btn" type="button" aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button></div></div>
