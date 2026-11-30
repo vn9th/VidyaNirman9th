@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#170307"><meta name="description" content="Vidya Nirman AI — a premium learning and productivity assistant for students.">
+<meta name="theme-color" content="#170307"><meta name="description" content="Vidya Nirman AI 2.0 — a simple, reliable learning assistant for students.">
 <title>Vidya Nirman AI 2.0</title>
 <link rel="icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -591,6 +591,63 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
  .message .bubble{max-width:calc(100% - 39px)}
  .message-tools{margin-left:39px;width:calc(100% - 39px);max-width:calc(100% - 39px)}
 }
+
+/* VIDYA NIRMAN AI 2.0 — clean, stable, animation-free layout */
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body{background:linear-gradient(145deg,#170307 0%,#21080e 58%,#120609 100%)!important;background-attachment:scroll!important}
+body:before,body:after,.main:before,.welcome:before,.topbar:after,.welcome-mark:before,.welcome-mark:after,.suggestion:before,.suggestion:after,.style-switcher:before{display:none!important;content:none!important}
+.backdrop,.sidebar,.topbar,.dashboard-card,.practice-modal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.welcome-mark,.welcome-mark.orbital-emblem{animation:none!important;transform:none!important;box-shadow:none!important;border-radius:18px!important;background:#3b1017!important}
+.orbit,.orbit-particle{display:none!important}
+.brand-mark,.dashboard-card,.suggestion,.tool-chip,.tool-chip.active,.send,.message,.message-tools button{animation:none!important;transition:none!important;transform:none!important}
+.dashboard-card,.suggestion{box-shadow:none!important}
+.tool-chip.active{box-shadow:none!important}
+.main{min-width:0;width:100%;max-width:100%}
+.content{min-width:0;max-width:100%;width:min(100%,1120px)}
+.messages{width:100%;max-width:800px;min-width:0}
+.message{width:100%;min-width:0;max-width:100%}
+.message .bubble{min-width:0;max-width:calc(100% - 43px);overflow-wrap:anywhere;word-break:normal}
+.message-tools{width:calc(100% - 43px);max-width:calc(100% - 43px);min-width:0;margin-left:43px}
+.message-tools button{white-space:normal;max-width:100%}
+.bubble pre,.bubble table,.answer-table-wrap{max-width:100%}
+.answer-table-wrap{overflow-x:auto}
+.composer-wrap{width:100%;min-width:0}
+.composer{width:min(100%,800px);min-width:0}
+.composer textarea{min-width:0;flex:1 1 auto;font-size:16px}
+@media(max-width:800px){
+ .app{display:block;width:100%;min-height:100dvh}
+ .main{width:100%;min-height:100dvh}
+ .topbar{height:58px;padding:0 12px}
+ .content{width:100%;padding:18px 12px 18px}
+ .welcome{padding:12px 0 12px;margin-bottom:14px}
+ .welcome-mark{width:54px;height:54px;margin-bottom:12px}
+ h1,.welcome h1{font-size:clamp(27px,8vw,38px)}
+ .welcome p{font-size:12px;line-height:1.6}
+ .settings{width:100%;gap:6px}
+ .field{max-width:100%;padding:8px}
+ .field.topic{flex:1 1 100%}
+ .tool-row,.style-switcher{width:100%;max-width:100%}
+ .messages{width:100%;gap:14px;padding:8px 0 18px}
+ .message .bubble{font-size:13px;line-height:1.65;padding:11px 12px}
+ .composer-wrap{padding:8px 9px calc(9px + env(safe-area-inset-bottom));}
+ .composer{padding:6px;border-radius:13px;gap:5px}
+ .composer .icon-btn,.composer .send{flex:0 0 38px;width:38px;min-width:38px;height:40px;padding:0}
+ .composer textarea{width:0;font-size:16px;padding:8px 5px}
+ .suggestions{grid-template-columns:1fr;gap:8px}
+ .suggestion{min-height:0;padding:12px}
+ .dashboard-grid{grid-template-columns:1fr}
+ .visual-board-card{grid-column:auto}
+ .practice-modal{width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:88dvh;overflow:auto;padding:14px}
+ .practice-config,.practice-options,.practice-result-grid{grid-template-columns:1fr}
+ .practice-config .new-chat{grid-column:auto}
+}
+@media(max-width:360px){
+ .topbar{padding:0 8px}
+ .eyebrow{font-size:8px;letter-spacing:.08em}
+ .message .avatar{width:28px;flex-basis:28px;height:28px}
+ .message .bubble{max-width:calc(100% - 37px)}
+ .message-tools{margin-left:37px;width:calc(100% - 37px);max-width:calc(100% - 37px)}
+}
 </style>
 </head>
 <body>
@@ -786,58 +843,21 @@ async function ask(question,retry=false){
   const styleGuide=responseStyle==='quick'?'Keep the answer concise and direct, around 100–160 words.':responseStyle==='detailed'?'Give a thorough structured explanation with examples, worked steps where relevant, and a short recap; avoid repetition.':'Give a clear, well-structured answer with enough explanation and at least one useful example when it helps.';
   const payload=[{role:'system',content:instruction+' '+modeGuide+' '+styleGuide+' Study context: '+ctx+' The selected language applies to the entire current conversation, including after a language switch. Teach accurately at the learner level. For calculations, show formula, substitution, units and final answer. For science, distinguish established facts from simplified models. For history/civics, avoid invented dates, quotations or textbook claims. If the question is ambiguous, state the assumption or ask one concise clarification. Never fabricate sources, live checks or certainty. Use meaningful headings, short paragraphs, properly formatted lists and readable code blocks. Use Markdown tables whenever they genuinely improve comparison or organise structured information (for example, differences, timelines, classifications, formula summaries or pros and cons); do not force tables for simple explanations. When the learner asks for flashcards, create 6–10 concise cards in this exact format under a Flashcards heading: **Front:** question or term on one line, then **Back:** concise answer on the next line, with a blank line between cards. Keep each card focused on one fact and make the answer self-contained. End with a concise takeaway when useful.'},...s.messages.slice(-8).map(m=>({role:m.role,content:m.content}))];
   let answer='';
-  try{
-   const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:payload,stream:true}),signal:controller.signal});
-   if(!response.ok){
-    let err={};try{err=await response.json()}catch(_){}
-    throw new Error(typeof err.error==='string'?err.error:'Request failed ('+response.status+').');
-   }
-   const type=response.headers.get('content-type')||'';
-   if(type.includes('text/event-stream')&&response.body){
-    pending.remove();pending=null;
-    liveRow=document.createElement('div');liveRow.className='message assistant';
-    const av=document.createElement('div');av.className='avatar';av.textContent='✦';
-    const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=' ';
-    liveRow.append(av,bubble);messages.appendChild(liveRow);
-    const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',done=false,renderQueued=false,streamFailure='';
-    const queueLiveRender=()=>{if(renderQueued)return;renderQueued=true;requestAnimationFrame(()=>{renderQueued=false;bubble.innerHTML=formatAnswer(answer);const nearBottom=window.innerHeight+window.scrollY>=document.body.scrollHeight-220;if(nearBottom)window.scrollTo({top:document.body.scrollHeight,behavior:'auto'})})};
-    while(!done){
-     const part=await reader.read();done=part.done;buffer+=decoder.decode(part.value||new Uint8Array(),{stream:!done});
-     const events=buffer.split(/\r?\n\r?\n/);buffer=events.pop()||'';
-     for(const event of events){
-      const line=event.split(/\r?\n/).find(x=>x.startsWith('data:'));if(!line)continue;
-      const data=line.slice(5).trim();if(data==='[DONE]'){done=true;break}
-      let item;try{item=JSON.parse(data)}catch(_){continue}
-      if(item.error){streamFailure=item.error;done=true;break}
-      if(typeof item.content==='string'){answer+=item.content;queueLiveRender()}
-     }
-    }
-    if(streamFailure)throw new Error(streamFailure);
-    if(buffer.trim()){
-     const line=buffer.split(/\n/).find(x=>x.startsWith('data:'));
-     if(line){const data=line.slice(5).trim();if(data!=='[DONE]'){try{const item=JSON.parse(data);if(item.error)throw new Error(item.error);if(item.content)answer+=item.content}catch(e){if(e.message)throw e}}}
-    }
-   }else{
-    const data=await response.json();answer=typeof data.answer==='string'?data.answer:'';
-   }
-  }catch(streamError){
-   if(streamError.name==='AbortError')throw streamError;
-   if(liveRow){liveRow.remove();liveRow=null}
-   if(pending){pending.remove();pending=null}
-   pending=typing();
-   const fallback=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:payload,stream:false}),signal:controller.signal});
-   if(!fallback.ok){
-    let err={};try{err=await fallback.json()}catch(_){}
-    throw new Error(typeof err.error==='string'?err.error:(streamError.message||'The AI service could not complete the request.'));
-   }
-   const data=await fallback.json();answer=typeof data.answer==='string'?data.answer:'';
+  // Stable non-streaming mode: keep the user's message and typing indicator
+  // visible, then render the complete reply from the backend JSON response.
+  const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({messages:payload,stream:false}),signal:controller.signal});
+  if(!response.ok){
+   let err={};try{err=await response.json()}catch(_){}
+   throw new Error(typeof err.error==='string'?err.error:'Request failed ('+response.status+').');
   }
+  const data=await response.json();
+  answer=typeof data.answer==='string'?data.answer:'';
   if(!answer.trim())throw new Error('The AI service returned an empty answer. Please try again.');
   if(liveRow)liveRow.remove();else if(pending)pending.remove();
   lastAssistant=answer;s.messages.push({role:'assistant',content:answer});s.updated=Date.now();persist();renderAll();
  }catch(e){
   if(liveRow)liveRow.remove();if(pending)pending.remove();
-  if(e.name==='AbortError'&&activeController===null){const stopped='Response stopped. You can ask a follow-up whenever you are ready.';s.messages.push({role:'assistant',content:stopped});s.updated=Date.now();persist();if(activeId===s.id)addMessage(stopped,'assistant');else renderAll()}
+  if(e.name==='AbortError'&&activeController===null){const stopped='Response stopped. You can ask a follow-up whenever you are ready.';s.messages.push({role:'assistant',content:stopped});s.updated=Date.now();persist();renderAll()}
   else{
    const detail=e.name==='AbortError'?'The request took too long. Please try again.':(e.message||'Unable to reach the AI service.');
    const errorText='I could not complete that request. '+detail;s.messages.push({role:'assistant',content:errorText});s.updated=Date.now();persist();renderAll();if(activeId===s.id){const rows=messages.querySelectorAll('.message.assistant');const row=rows[rows.length-1];if(row){const retryBtn=document.createElement('button');retryBtn.className='ghost-btn';retryBtn.textContent='↻ Try again';retryBtn.style.marginTop='10px';retryBtn.addEventListener('click',()=>ask(lastQuestion,true));row.querySelector('.bubble').appendChild(retryBtn)}}
