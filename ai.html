@@ -68,6 +68,23 @@
 .saved-entry{white-space:pre-wrap;border:1px solid var(--line);background:var(--surface2);border-radius:11px;padding:12px;margin:9px 0;font-size:12px;line-height:1.6}
 .saved-entry button{float:right;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text);padding:5px 8px;font-size:10px}
 @media(max-width:600px){.study-strip{align-items:flex-start;flex-direction:column}.study-progress{width:190px}.study-controls{width:100%}}
+.practice-modal{width:min(720px,calc(100vw - 28px))}
+.practice-config{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin:16px 0}
+.practice-config input,.practice-config select{min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px;background:var(--surface2);color:var(--text);font:inherit;font-size:12px}
+.practice-config .new-chat{width:auto;padding:10px 14px}
+.practice-status{font-size:11px;color:var(--muted);padding:10px 0}
+.practice-area{border:1px solid var(--line);border-radius:14px;background:var(--surface2);padding:16px;margin-top:8px}
+.practice-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px;margin-bottom:13px}
+.practice-question{font-size:16px;font-weight:800;line-height:1.5;margin-bottom:14px}
+.practice-options{display:grid;gap:8px}
+.practice-option{width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--surface);color:var(--text);font-size:12px;line-height:1.5}
+.practice-option:hover:not(:disabled){border-color:var(--accent)}
+.practice-option.correct{border-color:#39865c;background:#39865c18}
+.practice-option.incorrect{border-color:#bd625d;background:#bd625d18}
+.practice-feedback{font-size:12px;line-height:1.7;margin-top:13px;padding:12px;border-radius:10px;background:var(--surface);color:var(--text)}
+.practice-next{margin-top:13px;border:0;border-radius:9px;padding:10px 14px;background:linear-gradient(120deg,#ffe9a8,#d4af37);color:#220308;font-weight:800;font-size:11px}
+@media(max-width:600px){.practice-config{grid-template-columns:1fr 1fr}.practice-config input{grid-column:1/-1}.practice-config .new-chat{grid-column:1/-1}.practice-question{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -79,7 +96,7 @@
 <div class="side-footer">Built for curious minds.<br>Learn with clarity. Create with confidence.<br><a href="index.html" style="color:#d8b46b;text-decoration:none">← Back to Vidya Nirman</a></div>
 </aside>
 <main class="main">
-<header class="topbar"><div class="top-left"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button><div><div class="eyebrow">VIDYA NIRMAN AI</div><div style="font-size:10px;color:var(--muted);margin-top:3px">Your learning companion</div></div></div><div class="top-actions"><span class="status"><i class="dot"></i> AI workspace</span><button class="ghost-btn theme-toggle" id="themeBtn" title="Switch theme">☀ Light</button><button class="ghost-btn" id="savedBtn">♡ Saved</button><button class="ghost-btn" id="exportBtn">Export</button><button class="ghost-btn" id="stopBtn" disabled>Stop</button><button class="ghost-btn" id="clearBtn">Clear</button></div></header>
+<header class="topbar"><div class="top-left"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button><div><div class="eyebrow">VIDYA NIRMAN AI</div><div style="font-size:10px;color:var(--muted);margin-top:3px">Your learning companion</div></div></div><div class="top-actions"><span class="status"><i class="dot"></i> AI workspace</span><button class="ghost-btn theme-toggle" id="themeBtn" title="Switch theme">☀ Light</button><button class="ghost-btn" id="practiceBtn">◎ Practice</button><button class="ghost-btn" id="savedBtn">♡ Saved</button><button class="ghost-btn" id="exportBtn">Export</button><button class="ghost-btn" id="stopBtn" disabled>Stop</button><button class="ghost-btn" id="clearBtn">Clear</button></div></header>
 <section class="content">
 <div class="welcome" id="welcome"><div class="welcome-mark">✧</div><div class="eyebrow" style="margin-bottom:12px">THINK · LEARN · CREATE</div><h1>What shall we <span class="gold">explore</span> today?</h1><p>Your ideas deserve clear answers. Ask a question, understand a difficult concept, prepare for an exam, or build something new — one step at a time.</p>
 <div class="suggestions">
@@ -94,6 +111,13 @@
 <div class="composer-wrap"><form class="composer" id="chatForm"><textarea id="prompt" rows="1" maxlength="4000" placeholder="Ask anything you want to understand…" aria-label="Your message" required></textarea><button class="icon-btn" id="micBtn" type="button" aria-label="Voice input" title="Voice input">🎙</button><button class="send" id="sendBtn" aria-label="Send message" type="submit">↑</button></form><div class="composer-note">Vidya AI can make mistakes. Verify important information with your textbook or teacher.</div></div>
 </main>
 </div>
+<dialog class="saved-modal practice-modal" id="practiceDialog">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div class="eyebrow">ACTIVE RECALL · PRACTICE STUDIO</div><h2 style="margin:5px 0 0;font-size:21px">Test your understanding</h2></div><button class="ghost-btn" id="closePractice">Close ✕</button></div>
+ <p style="font-size:11px;color:var(--muted)">Generate a topic-based quiz with explanations. Your score is calculated in this browser; answers are not sent back for grading.</p>
+ <div class="practice-config"><input id="practiceTopic" aria-label="Quiz topic" placeholder="Enter a topic, e.g. Motion or Democracy"><select id="practiceCount" aria-label="Number of questions"><option value="5">5 questions</option><option value="10">10 questions</option></select><button class="new-chat" id="generatePractice" type="button">Generate quiz ✦</button></div>
+ <div id="practiceStatus" class="practice-status" aria-live="polite">Choose a topic to begin.</div>
+ <div id="practiceArea" class="practice-area hidden"></div>
+</dialog>
 <dialog class="saved-modal" id="savedDialog"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div class="eyebrow">YOUR LIBRARY</div><h2 style="margin:5px 0 0;font-size:21px">Saved answers</h2></div><button class="ghost-btn" id="closeSaved">Close ✕</button></div><p style="font-size:11px;color:var(--muted)">Keep useful explanations here for quick revision. Saved locally in this browser.</p><div id="savedList"></div></dialog>
 <script>
 (()=> {
@@ -224,6 +248,37 @@ $('newChat').addEventListener('click',newSession);$('stopBtn').addEventListener(
 $('menuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
 $('themeBtn').addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));applyTheme(initialTheme);
 $('savedBtn').addEventListener('click',()=>{showSaved();$('savedDialog').showModal()});$('closeSaved').addEventListener('click',()=>$('savedDialog').close());
+
+const practiceBtn=$('practiceBtn'),practiceDialog=$('practiceDialog'),practiceArea=$('practiceArea'),practiceStatus=$('practiceStatus');
+let practiceQuestions=[],practiceIndex=0,practiceScore=0,practiceAnswered=false;
+practiceBtn.addEventListener('click',()=>{practiceDialog.showModal();$('practiceTopic').value=$('topic').value||$('subject').value||'';$('practiceTopic').focus()});
+$('closePractice').addEventListener('click',()=>practiceDialog.close());
+function showPracticeQuestion(){
+ const q=practiceQuestions[practiceIndex];practiceAnswered=false;practiceArea.innerHTML='';
+ const meta=document.createElement('div');meta.className='practice-meta';meta.textContent='QUESTION '+(practiceIndex+1)+' OF '+practiceQuestions.length+' · SCORE '+practiceScore;
+ const question=document.createElement('div');question.className='practice-question';question.textContent=q.question;
+ const options=document.createElement('div');options.className='practice-options';
+ const feedback=document.createElement('div');feedback.className='practice-feedback hidden';
+ q.options.forEach((option,index)=>{const btn=document.createElement('button');btn.type='button';btn.className='practice-option';btn.textContent=String.fromCharCode(65+index)+'. '+option;btn.addEventListener('click',()=>{if(practiceAnswered)return;practiceAnswered=true;const correct=index===q.correctIndex;if(correct)practiceScore++;[...options.children].forEach((node,i)=>{node.disabled=true;if(i===q.correctIndex)node.classList.add('correct');else if(i===index)node.classList.add('incorrect')});feedback.classList.remove('hidden');feedback.textContent=(correct?'Correct! ':'Not quite. The correct answer is '+String.fromCharCode(65+q.correctIndex)+'. ')+q.explanation;next.hidden=false;meta.textContent='QUESTION '+(practiceIndex+1)+' OF '+practiceQuestions.length+' · SCORE '+practiceScore});options.appendChild(btn)});
+ const next=document.createElement('button');next.type='button';next.className='practice-next';next.textContent=practiceIndex===practiceQuestions.length-1?'See results':'Next question →';next.hidden=true;next.addEventListener('click',()=>{if(practiceIndex<practiceQuestions.length-1){practiceIndex++;showPracticeQuestion()}else showPracticeResults()});
+ practiceArea.append(meta,question,options,feedback,next);practiceArea.classList.remove('hidden');
+}
+function showPracticeResults(){practiceArea.innerHTML='';const title=document.createElement('div');title.className='practice-question';title.textContent='Practice complete';const score=document.createElement('p');score.textContent='Your score: '+practiceScore+' / '+practiceQuestions.length+' ('+Math.round(practiceScore/practiceQuestions.length*100)+'%)';const note=document.createElement('p');note.style.cssText='font-size:12px;line-height:1.7;color:var(--muted)';note.textContent=practiceScore===practiceQuestions.length?'Excellent work. You got every question right.':practiceScore>=practiceQuestions.length*.6?'Good progress. Review the explanations for the questions you missed.':'Keep practising. Revisit the topic and try another round.';const again=document.createElement('button');again.className='practice-next';again.textContent='Try another quiz';again.addEventListener('click',()=>{$('generatePractice').click()});practiceArea.append(title,score,note,again)}
+$('generatePractice').addEventListener('click',async()=>{
+ const topic=$('practiceTopic').value.trim()||$('subject').value||$('topic').value.trim();
+ if(!topic){practiceStatus.textContent='Enter a topic first.';$('practiceTopic').focus();return}
+ const count=Number($('practiceCount').value)||5,button=$('generatePractice');button.disabled=true;button.textContent='Creating…';practiceStatus.textContent='Creating a fresh quiz with explanations…';practiceArea.classList.add('hidden');
+ const lang=$('language').value;const langRule=lang==='hindi'?'Use Hindi in Devanagari.':lang==='english'?'Use English.':'Use simple Hinglish.';
+ try{
+  const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:'Create a reliable educational multiple-choice quiz. Return ONLY valid JSON, no Markdown fences, with this exact shape: {"questions":[{"question":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}. Make exactly '+count+' questions. Each question must have exactly four distinct options and correctIndex must be an integer from 0 to 3. Ensure one unambiguously correct answer, age-appropriate difficulty, no trick wording, and useful concise explanations. '+langRule},{role:'user',content:'Create a '+count+' question quiz for a Class 9 learner on: '+topic+'. Cover a mix of foundational understanding and application.'}],stream:false})});
+  if(!res.ok){let err={};try{err=await res.json()}catch(_){}throw new Error(err.error||'Quiz generation failed ('+res.status+').')}
+  const data=await res.json();let raw=String(data.answer||'').trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();let parsed;try{parsed=JSON.parse(raw)}catch(_){const first=raw.indexOf('{'),last=raw.lastIndexOf('}');if(first<0||last<=first)throw new Error('The AI returned an invalid quiz format. Please try again.');parsed=JSON.parse(raw.slice(first,last+1))}
+  const qs=parsed.questions;if(!Array.isArray(qs)||qs.length!==count||qs.some(q=>!q||typeof q.question!=='string'||!Array.isArray(q.options)||q.options.length!==4||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3||typeof q.explanation!=='string'))throw new Error('The generated quiz did not pass quality checks. Please generate it again.');
+  practiceQuestions=qs;practiceIndex=0;practiceScore=0;practiceStatus.textContent='Quiz ready · '+topic;showPracticeQuestion();
+ }catch(err){practiceStatus.textContent=err.message||'Could not create the quiz. Please try again.'}
+ finally{button.disabled=false;button.textContent='Generate quiz ✦'}
+});
+
 const focusDuration=25*60;let focusRemaining=focusDuration,focusInterval=null,focusRunning=false;const dayKey='vn_ai_focus_'+new Date().toLocaleDateString('en-CA');let focusSeconds=0;try{focusSeconds=Number(localStorage.getItem(dayKey)||0)||0}catch(_){}
 function drawFocus(){const m=Math.floor(focusRemaining/60),s=focusRemaining%60;$('focusClock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');const mins=Math.floor(focusSeconds/60);$('goalLabel').textContent=mins+' / 60 min';$('goalProgress').style.width=Math.min(100,mins/60*100)+'%';$('focusStatus').textContent=focusRunning?'Focus session running · stay on one task':'25-minute focus · daily goal: 60 min'}
 function pauseFocus(){if(focusInterval)clearInterval(focusInterval);focusInterval=null;focusRunning=false;drawFocus()}
