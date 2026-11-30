@@ -744,10 +744,11 @@ async function ask(question,retry=false){
   const modeGuide={general:'Answer helpfully and naturally.',examples:'Use concrete, relatable real-life examples to explain the topic.',exam:'Focus on exam readiness, key terms, common mistakes and practice.',explain:'Teach step by step and use examples.',notes:'Use headings, useful bullet points and a recap.',quiz:'Ask one question at a time and wait for the student response.',flashcards:'Create 6–10 concise, accurate flashcards under a ## Flashcards heading. For every card, write **Front:** followed by the question on one line, then **Back:** followed by the answer on the next line, with a blank line between cards. Keep each side brief and test one idea.',coding:'Explain code and provide readable code blocks.',summary:'Prioritise main ideas and remove repetition.',translate:'Preserve meaning, tone and terminology.',analogy:'Build a memorable analogy and explicitly map it back to the real concept.',mindmap:'Use a readable hierarchical text mind map with clear indentation and connections.',studyplan:'Make a realistic, manageable plan with daily targets and revision checkpoints.',formula:'Prioritise accurate formulas, symbol meanings, SI units and use cases.',check:'Evaluate the student’s own attempt constructively; distinguish correct points from missing or incorrect reasoning.'}[activeMode];
   const styleGuide=responseStyle==='quick'?'Keep the answer concise and direct, around 100–160 words.':responseStyle==='detailed'?'Give a thorough structured explanation with examples, worked steps where relevant, and a short recap; avoid repetition.':'Give a clear, well-structured answer with enough explanation and at least one useful example when it helps.';
   const payload=[{role:'system',content:instruction+' '+modeGuide+' '+styleGuide+' Study context: '+ctx+' The selected language applies to the entire current conversation, including after a language switch. Teach accurately at the learner level. For calculations, show formula, substitution, units and final answer. For science, distinguish established facts from simplified models. For history/civics, avoid invented dates, quotations or textbook claims. If the question is ambiguous, state the assumption or ask one concise clarification. Never fabricate sources, live checks or certainty. Use meaningful headings, short paragraphs, properly formatted lists and readable code blocks. Use Markdown tables whenever they genuinely improve comparison or organise structured information (for example, differences, timelines, classifications, formula summaries or pros and cons); do not force tables for simple explanations. When the learner asks for flashcards, create 6–10 concise cards in this exact format under a Flashcards heading: **Front:** question or term on one line, then **Back:** concise answer on the next line, with a blank line between cards. Keep each card focused on one fact and make the answer self-contained. End with a concise takeaway when useful.'},...s.messages.slice(-8).map(m=>({role:m.role,content:m.content}))];
-  let answer='',usedFallback=false;
+  let answer='',usedFallback=false,isApiError=false;
   try{
    const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:payload,stream:true}),signal:controller.signal});
    if(!response.ok){
+    isApiError=true;
     let err={};try{err=await response.json()}catch(_){}
     throw new Error(typeof err.error==='string'?err.error:'Request failed ('+response.status+').');
    }
@@ -771,16 +772,16 @@ async function ask(question,retry=false){
       if(typeof item.content==='string'){answer+=item.content;queueLiveRender()}
      }
     }
-    if(streamFailure)throw new Error(streamFailure);
+    if(streamFailure){isApiError=true;throw new Error(streamFailure)}
     if(buffer.trim()){
      const line=buffer.split(/\n/).find(x=>x.startsWith('data:'));
-     if(line){const data=line.slice(5).trim();if(data!=='[DONE]'){try{const item=JSON.parse(data);if(item.error)throw new Error(item.error);if(item.content)answer+=item.content}catch(e){if(e.message)throw e}}}
+     if(line){const data=line.slice(5).trim();if(data!=='[DONE]'){try{const item=JSON.parse(data);if(item.error){isApiError=true;throw new Error(item.error)}if(item.content)answer+=item.content}catch(e){if(e.message)throw e}}}
     }
    }else{
     const data=await response.json();answer=typeof data.answer==='string'?data.answer:'';
    }
   }catch(streamError){
-   if(streamError.name==='AbortError')throw streamError;
+   if(streamError.name==='AbortError'||isApiError)throw streamError;
    if(liveRow){liveRow.remove();liveRow=null}
    if(pending){pending.remove();pending=null}
    pending=typing();usedFallback=true;
