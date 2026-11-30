@@ -122,6 +122,32 @@
  .suggestion,.tool-chip,.icon-btn,.ghost-btn,.message-tools button{touch-action:manipulation}
 }
 
+
+/* Refined answer reading experience */
+.bubble{font-size:13px;line-height:1.82;letter-spacing:.002em}
+.bubble h1,.bubble h2,.bubble h3{font-family:'DM Sans',sans-serif;letter-spacing:-.025em}
+.bubble h1{font-size:1.28em}.bubble h2{font-size:1.17em;padding-bottom:5px;border-bottom:1px solid #d4af3733}
+.bubble h3{font-size:1.06em}
+.bubble ul,.bubble ol{padding-left:22px;margin:8px 0 13px}
+.bubble li{padding:2px 0 2px 3px}
+.bubble blockquote{margin:10px 0;padding:9px 13px;border-left:3px solid var(--accent);background:#d4af3710;border-radius:0 8px 8px 0;color:var(--muted)}
+.bubble hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.bubble pre{position:relative;white-space:pre;overflow:auto;max-width:100%;font-size:12px;line-height:1.65;padding:14px}
+.bubble pre code{white-space:pre}
+.answer-table-wrap{max-width:100%;overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+.answer-table{border-collapse:collapse;width:100%;min-width:360px;font-size:11px;line-height:1.55}
+.answer-table th,.answer-table td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.answer-table th{background:#d4af3718;color:var(--accent2);font-weight:800}
+.answer-table tr:last-child td{border-bottom:0}
+.code-copy{position:absolute;top:7px;right:7px;border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:var(--surface2);color:var(--muted);font-size:9px}
+.answer-progress{height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin:-3px 0 14px}
+.answer-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.practice-option:focus-visible,.practice-next:focus-visible,.code-copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:600px){.bubble{font-size:13px;line-height:1.75}.bubble pre{font-size:11px}.answer-table{font-size:10px}.answer-table th,.answer-table td{padding:8px}}
+:root[data-theme="light"] .bubble blockquote{background:#8a26320d;color:#765b4d}
+:root[data-theme="light"] .answer-table th{color:#8a2632;background:#8a26320d}
+:root[data-theme="light"] .code-copy{background:#fffaf1;color:#765b4d}
+
 </style>
 </head>
 <body>
@@ -173,15 +199,46 @@ try{const c=JSON.parse(localStorage.getItem(CTX)||'{}');$('subject').value=c.sub
 const active=()=>sessions.find(s=>s.id===activeId)||sessions[0];
 function persist(){try{sessions.sort((a,b)=>b.updated-a.updated);localStorage.setItem(STORE,JSON.stringify(sessions.slice(0,30)))}catch(_){}}
 function renderHistory(){historyList.innerHTML='';const term=($('historySearch')?.value||'').trim().toLowerCase();sessions.filter(s=>(s.title||'').toLowerCase().includes(term)).forEach(s=>{const b=document.createElement('button');b.className='history-item'+(s.id===activeId?' active':'');b.innerHTML='<span aria-hidden="true">◷</span>';const t=document.createElement('span');t.textContent=s.title||'New conversation';b.appendChild(t);b.addEventListener('click',()=>{activeId=s.id;renderAll();$('sidebar').classList.remove('open')});historyList.appendChild(b)})}
+function escapeAnswerHtml(value){
+ return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function inlineAnswer(value){
+ let t=escapeAnswerHtml(value);
+ t=t.replace(/`([^`]+)`/g,'<code>$1</code>');
+ t=t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(?!\s)([^*]+?)\*/g,'<em>$1</em>');
+ return t;
+}
 function formatAnswer(raw){
- let t=String(raw||'').replace(/\r/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
- t=t.replace(/```([\s\S]*?)```/g,(_,code)=>'<pre><code>'+code.replace(/\n$/,'')+'</code></pre>');
- t=t.replace(/^### (.+)$/gm,'<h3>$1</h3>').replace(/^## (.+)$/gm,'<h2>$1</h2>');
- t=t.replace(/^\s*[-*+]\s+(.+)$/gm,'<li>$1</li>').replace(/(?:<li>[\s\S]*?<\/li>)(?:\n<li>[\s\S]*?<\/li>)*/g,m=>'<ul>'+m.replace(/\n/g,'')+'</ul>');
- t=t.replace(/^\s*\d+[.)]\s+(.+)$/gm,'<li>$1</li>');
- t=t.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
- return t.split(/\n{2,}/).map(p=>/^(<h2>|<h3>|<ul>|<pre>)/.test(p)?p:'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('')
-}function showSaved(){const list=$('savedList');list.innerHTML='';if(!savedAnswers.length){list.textContent='No saved answers yet. Use “Save answer” under an AI response.';return}savedAnswers.forEach((item,index)=>{const box=document.createElement('div');box.className='saved-entry';const del=document.createElement('button');del.textContent='Remove';del.addEventListener('click',()=>{savedAnswers.splice(index,1);localStorage.setItem(SAVED,JSON.stringify(savedAnswers));showSaved()});const copy=document.createElement('button');copy.textContent='Copy';copy.style.marginRight='6px';copy.addEventListener('click',()=>navigator.clipboard?.writeText(item.text));box.append(del,copy,document.createTextNode(item.title+'\n'+item.text));list.appendChild(box)})}
+ const lines=String(raw||'').replace(/\r/g,'').split('\n');
+ const out=[];let paragraph=[],listType='',codeLines=[],inCode=false,codeLang='';
+ const flushParagraph=()=>{if(paragraph.length){out.push('<p>'+paragraph.map(inlineAnswer).join('<br>')+'</p>');paragraph=[]}};
+ const flushList=()=>{if(listType){out.push('</'+listType+'>');listType=''}};
+ const isTableRow=line=>/^\s*\|.*\|\s*$/.test(line);
+ const cells=line=>line.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
+ const isDivider=line=>/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line);
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i],trim=line.trim();
+  if(inCode){if(/^\`\`\`/.test(trim)){out.push('<pre><code>'+escapeAnswerHtml(codeLines.join('\n'))+'</code></pre>');codeLines=[];inCode=false;codeLang=''}else codeLines.push(line);continue}
+  const fence=trim.match(/^\`\`\`([\w+-]*)/);
+  if(fence){flushParagraph();flushList();inCode=true;codeLang=fence[1]||'';continue}
+  if(!trim){flushParagraph();flushList();continue}
+  if(isTableRow(line)&&i+1<lines.length&&isDivider(lines[i+1])){
+   flushParagraph();flushList();const heads=cells(line),rows=[];i+=2;
+   while(i<lines.length&&isTableRow(lines[i])){rows.push(cells(lines[i]));i++}i--;
+   out.push('<div class="answer-table-wrap"><table class="answer-table"><thead><tr>'+heads.map(x=>'<th>'+inlineAnswer(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+heads.map((_,j)=>'<td>'+inlineAnswer(row[j]||'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');continue;
+  }
+  const heading=trim.match(/^(#{1,3})\s+(.+)$/);
+  if(heading){flushParagraph();flushList();const level=heading[1].length;out.push('<h'+level+'>'+inlineAnswer(heading[2])+'</h'+level+'>');continue}
+  if(/^(-{3,}|\*{3,}|_{3,})$/.test(trim)){flushParagraph();flushList();out.push('<hr>');continue}
+  const bullet=trim.match(/^[-*+]\s+(.+)$/),numbered=trim.match(/^\d+[.)]\s+(.+)$/);
+  if(bullet||numbered){flushParagraph();const type=bullet?'ul':'ol';if(listType!==type){flushList();out.push('<'+type+'>');listType=type}out.push('<li>'+inlineAnswer((bullet||numbered)[1])+'</li>');continue}
+  if(trim.startsWith('>')){flushParagraph();flushList();out.push('<blockquote>'+inlineAnswer(trim.replace(/^>\s?/,''))+'</blockquote>');continue}
+  flushList();paragraph.push(line);
+ }
+ if(inCode)out.push('<pre><code>'+escapeAnswerHtml(codeLines.join('\n'))+'</code></pre>');
+ flushParagraph();flushList();return out.join('');
+}
+function showSaved(){const list=$('savedList');list.innerHTML='';if(!savedAnswers.length){list.textContent='No saved answers yet. Use “Save answer” under an AI response.';return}savedAnswers.forEach((item,index)=>{const box=document.createElement('div');box.className='saved-entry';const del=document.createElement('button');del.textContent='Remove';del.addEventListener('click',()=>{savedAnswers.splice(index,1);localStorage.setItem(SAVED,JSON.stringify(savedAnswers));showSaved()});const copy=document.createElement('button');copy.textContent='Copy';copy.style.marginRight='6px';copy.addEventListener('click',()=>navigator.clipboard?.writeText(item.text));box.append(del,copy,document.createTextNode(item.title+'\n'+item.text));list.appendChild(box)})}
 let activeSpeechButton=null;
 function speechLocale(){return $('language').value==='hindi'?'hi-IN':$('language').value==='english'?'en-IN':'hi-IN'}
 function loadSpeechVoices(){
@@ -207,7 +264,10 @@ function speakAnswer(text,button){
  };
  speakNext();
 }
-function addMessage(text,role){const row=document.createElement('div');row.className='message '+(role==='user'?'user':'assistant');const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=role==='user'?'You':'✦';const bubble=document.createElement('div');bubble.className='bubble';if(role==='assistant')bubble.innerHTML=formatAnswer(text);else bubble.textContent=text;row.append(avatar,bubble);messages.appendChild(row);if(role==='assistant'){const tools=document.createElement('div');tools.className='message-tools';const copy=document.createElement('button');copy.textContent='Copy answer';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);copy.textContent='Copied ✓'}catch(_){copy.textContent='Copy unavailable'} });const read=document.createElement('button');read.textContent='▶ Read aloud';read.title='Listen to this answer';read.addEventListener('click',()=>speakAnswer(text,read));const pause=document.createElement('button');pause.textContent='Ⅱ Pause';pause.addEventListener('click',()=>{if('speechSynthesis'in window&&speechSynthesis.speaking)speechSynthesis.pause()});const resume=document.createElement('button');resume.textContent='▶ Resume';resume.addEventListener('click',()=>{if('speechSynthesis'in window&&speechSynthesis.paused)speechSynthesis.resume()});const stopRead=document.createElement('button');stopRead.textContent='■ Stop audio';stopRead.addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();read.textContent='▶ Read aloud'});const save=document.createElement('button');save.textContent='♡ Save answer';save.addEventListener('click',()=>{if(!savedAnswers.some(x=>x.text===text)){savedAnswers.unshift({title:active().title||'Study answer',text,created:Date.now()});savedAnswers=savedAnswers.slice(0,80);localStorage.setItem(SAVED,JSON.stringify(savedAnswers));save.textContent='Saved ✓'}else save.textContent='Already saved'});const again=document.createElement('button');again.textContent='Regenerate';again.addEventListener('click',()=>{const ss=active();const lastUser=[...ss.messages].reverse().find(m=>m.role==='user');if(lastUser&&!busy)ask(lastUser.content,true)});const quick=[['Explain simpler','Explain the previous answer in simpler words, step by step.'],['More examples','Give me 3 more clear real-life examples of the previous explanation.'],['Make MCQs','Create 5 MCQs based on the previous answer. Ask one at a time and wait for my response.'],['Make notes','Turn the previous answer into clean, organised revision notes.'],['Create flashcards','Turn the previous answer into 8 useful question-and-answer flashcards.'],['Test me','Create a 5-question quiz based on the previous answer. Ask one question at a time and wait for my response.'],['Give an analogy','Explain the previous answer with a memorable everyday analogy.'],['Exam practice','Create exam-style short and long answer questions from the previous answer, with marking points.']];quick.forEach(([label,prompt])=>{const q=document.createElement('button');q.textContent=label;q.addEventListener('click',()=>{if(!busy)ask(prompt)});tools.appendChild(q)});tools.append(copy,read,pause,resume,stopRead,save,again);messages.appendChild(tools)}return row}function renderAll(){messages.innerHTML='';const s=active();welcome.classList.toggle('hidden',s.messages.length>0);s.messages.forEach(m=>addMessage(m.content,m.role));renderHistory();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
+function addMessage(text,role){const row=document.createElement('div');row.className='message '+(role==='user'?'user':'assistant');const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=role==='user'?'You':'✦';const bubble=document.createElement('div');bubble.className='bubble';if(role==='assistant'){
+ bubble.innerHTML=formatAnswer(text);
+ bubble.querySelectorAll('pre').forEach(pre=>{const code=pre.querySelector('code');if(!code)return;const copyCode=document.createElement('button');copyCode.type='button';copyCode.className='code-copy';copyCode.textContent='Copy code';copyCode.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code.textContent);copyCode.textContent='Copied ✓'}catch(_){copyCode.textContent='Unavailable'}});pre.appendChild(copyCode)});
+}else bubble.textContent=text;row.append(avatar,bubble);messages.appendChild(row);if(role==='assistant'){const tools=document.createElement('div');tools.className='message-tools';const copy=document.createElement('button');copy.textContent='Copy answer';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);copy.textContent='Copied ✓'}catch(_){copy.textContent='Copy unavailable'} });const read=document.createElement('button');read.textContent='▶ Read aloud';read.title='Listen to this answer';read.addEventListener('click',()=>speakAnswer(text,read));const pause=document.createElement('button');pause.textContent='Ⅱ Pause';pause.addEventListener('click',()=>{if('speechSynthesis'in window&&speechSynthesis.speaking)speechSynthesis.pause()});const resume=document.createElement('button');resume.textContent='▶ Resume';resume.addEventListener('click',()=>{if('speechSynthesis'in window&&speechSynthesis.paused)speechSynthesis.resume()});const stopRead=document.createElement('button');stopRead.textContent='■ Stop audio';stopRead.addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();read.textContent='▶ Read aloud'});const save=document.createElement('button');save.textContent='♡ Save answer';save.addEventListener('click',()=>{if(!savedAnswers.some(x=>x.text===text)){savedAnswers.unshift({title:active().title||'Study answer',text,created:Date.now()});savedAnswers=savedAnswers.slice(0,80);localStorage.setItem(SAVED,JSON.stringify(savedAnswers));save.textContent='Saved ✓'}else save.textContent='Already saved'});const again=document.createElement('button');again.textContent='Regenerate';again.addEventListener('click',()=>{const ss=active();const lastUser=[...ss.messages].reverse().find(m=>m.role==='user');if(lastUser&&!busy)ask(lastUser.content,true)});const quick=[['Explain simpler','Explain the previous answer in simpler words, step by step.'],['More examples','Give me 3 more clear real-life examples of the previous explanation.'],['Make MCQs','Create 5 MCQs based on the previous answer. Ask one at a time and wait for my response.'],['Make notes','Turn the previous answer into clean, organised revision notes.'],['Create flashcards','Turn the previous answer into 8 useful question-and-answer flashcards.'],['Test me','Create a 5-question quiz based on the previous answer. Ask one question at a time and wait for my response.'],['Give an analogy','Explain the previous answer with a memorable everyday analogy.'],['Exam practice','Create exam-style short and long answer questions from the previous answer, with marking points.']];quick.forEach(([label,prompt])=>{const q=document.createElement('button');q.textContent=label;q.addEventListener('click',()=>{if(!busy)ask(prompt)});tools.appendChild(q)});tools.append(copy,read,pause,resume,stopRead,save,again);messages.appendChild(tools)}return row}function renderAll(){messages.innerHTML='';const s=active();welcome.classList.toggle('hidden',s.messages.length>0);s.messages.forEach(m=>addMessage(m.content,m.role));renderHistory();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
 function newSession(){const s={id:makeId(),title:'New conversation',messages:[],updated:Date.now()};sessions.unshift(s);activeId=s.id;persist();renderAll();input.focus()}
 function context(){const subject=$('subject').value,topic=$('topic').value.trim();try{localStorage.setItem(CTX,JSON.stringify({subject,chapter:topic}))}catch(_){}return subject||topic?'The student is studying'+(subject?' subject: '+subject:'')+(topic?'; topic: '+topic:'')+'. Keep relevant examples and explanations aligned with this context.':'Identify the topic from the question; do not assume a chapter.'}
 function languageInstruction(){const l=$('language').value;return l==='english'?'LANGUAGE LOCK: Answer entirely in English. Do not switch to Hindi or Hinglish unless explicitly requested.':l==='hindi'?'LANGUAGE LOCK: पूरा उत्तर केवल सरल हिन्दी (देवनागरी) में दें। Roman Hindi या Hinglish का प्रयोग न करें।':'LANGUAGE LOCK: पूरा उत्तर Hinglish में दें — Hindi को Roman script में और academic terms को English में रखें। केवल English या शुद्ध हिन्दी में न बदलें।'}
@@ -295,14 +355,14 @@ $('closePractice').addEventListener('click',()=>practiceDialog.close());
 function showPracticeQuestion(){
  const q=practiceQuestions[practiceIndex];practiceAnswered=false;practiceArea.innerHTML='';
  const meta=document.createElement('div');meta.className='practice-meta';meta.textContent='QUESTION '+(practiceIndex+1)+' OF '+practiceQuestions.length+' · SCORE '+practiceScore;
- const question=document.createElement('div');question.className='practice-question';question.textContent=q.question;
+ const progress=document.createElement('div');progress.className='answer-progress';const progressFill=document.createElement('span');progressFill.style.width=(practiceIndex/practiceQuestions.length*100)+'%';progress.appendChild(progressFill);const question=document.createElement('div');question.className='practice-question';question.textContent=q.question;
  const options=document.createElement('div');options.className='practice-options';
  const feedback=document.createElement('div');feedback.className='practice-feedback hidden';
- q.options.forEach((option,index)=>{const btn=document.createElement('button');btn.type='button';btn.className='practice-option';btn.textContent=String.fromCharCode(65+index)+'. '+option;btn.addEventListener('click',()=>{if(practiceAnswered)return;practiceAnswered=true;const correct=index===q.correctIndex;if(correct)practiceScore++;[...options.children].forEach((node,i)=>{node.disabled=true;if(i===q.correctIndex)node.classList.add('correct');else if(i===index)node.classList.add('incorrect')});feedback.classList.remove('hidden');feedback.textContent=(correct?'Correct! ':'Not quite. The correct answer is '+String.fromCharCode(65+q.correctIndex)+'. ')+q.explanation;next.hidden=false;meta.textContent='QUESTION '+(practiceIndex+1)+' OF '+practiceQuestions.length+' · SCORE '+practiceScore});options.appendChild(btn)});
+ q.options.forEach((option,index)=>{const btn=document.createElement('button');btn.type='button';btn.className='practice-option';btn.textContent=String.fromCharCode(65+index)+'. '+option;btn.addEventListener('click',()=>{if(practiceAnswered)return;practiceAnswered=true;const correct=index===q.correctIndex;if(correct)practiceScore++;progressFill.style.width=((practiceIndex+1)/practiceQuestions.length*100)+'%';[...options.children].forEach((node,i)=>{node.disabled=true;if(i===q.correctIndex)node.classList.add('correct');else if(i===index)node.classList.add('incorrect')});feedback.classList.remove('hidden');feedback.textContent=(correct?'Correct! ':'Not quite. The correct answer is '+String.fromCharCode(65+q.correctIndex)+'. ')+q.explanation;next.hidden=false;meta.textContent='QUESTION '+(practiceIndex+1)+' OF '+practiceQuestions.length+' · SCORE '+practiceScore});options.appendChild(btn)});
  const next=document.createElement('button');next.type='button';next.className='practice-next';next.textContent=practiceIndex===practiceQuestions.length-1?'See results':'Next question →';next.hidden=true;next.addEventListener('click',()=>{if(practiceIndex<practiceQuestions.length-1){practiceIndex++;showPracticeQuestion()}else showPracticeResults()});
- practiceArea.append(meta,question,options,feedback,next);practiceArea.classList.remove('hidden');
+ practiceArea.append(meta,progress,question,options,feedback,next);practiceArea.classList.remove('hidden');
 }
-function showPracticeResults(){practiceArea.innerHTML='';const title=document.createElement('div');title.className='practice-question';title.textContent='Practice complete';const score=document.createElement('p');score.textContent='Your score: '+practiceScore+' / '+practiceQuestions.length+' ('+Math.round(practiceScore/practiceQuestions.length*100)+'%)';const note=document.createElement('p');note.style.cssText='font-size:12px;line-height:1.7;color:var(--muted)';note.textContent=practiceScore===practiceQuestions.length?'Excellent work. You got every question right.':practiceScore>=practiceQuestions.length*.6?'Good progress. Review the explanations for the questions you missed.':'Keep practising. Revisit the topic and try another round.';const again=document.createElement('button');again.className='practice-next';again.textContent='Try another quiz';again.addEventListener('click',()=>{$('generatePractice').click()});practiceArea.append(title,score,note,again)}
+function showPracticeResults(){practiceArea.innerHTML='';const title=document.createElement('div');title.className='practice-question';title.textContent='Practice complete';const score=document.createElement('p');const percent=Math.round(practiceScore/practiceQuestions.length*100);score.textContent='Your score: '+practiceScore+' / '+practiceQuestions.length+' ('+percent+'%)';score.style.fontWeight='800';score.style.fontSize='18px';const note=document.createElement('p');note.style.cssText='font-size:12px;line-height:1.7;color:var(--muted)';note.textContent=practiceScore===practiceQuestions.length?'Excellent work. You got every question right.':practiceScore>=practiceQuestions.length*.6?'Good progress. Review the explanations for the questions you missed.':'Keep practising. Revisit the topic and try another round.';const again=document.createElement('button');again.className='practice-next';again.textContent='Try another quiz';again.addEventListener('click',()=>{$('generatePractice').click()});practiceArea.append(title,score,note,again)}
 $('generatePractice').addEventListener('click',async()=>{
  const topic=$('practiceTopic').value.trim()||$('subject').value||$('topic').value.trim();
  if(!topic){practiceStatus.textContent='Enter a topic first.';$('practiceTopic').focus();return}
