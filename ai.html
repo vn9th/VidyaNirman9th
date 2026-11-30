@@ -85,6 +85,43 @@
 .practice-next{margin-top:13px;border:0;border-radius:9px;padding:10px 14px;background:linear-gradient(120deg,#ffe9a8,#d4af37);color:#220308;font-weight:800;font-size:11px}
 @media(max-width:600px){.practice-config{grid-template-columns:1fr 1fr}.practice-config input{grid-column:1/-1}.practice-config .new-chat{grid-column:1/-1}.practice-question{font-size:14px}}
 
+
+/* Mobile usability pass */
+@media(max-width:800px){
+ .topbar{gap:10px;min-width:0}.top-left{flex:0 0 auto}
+ .top-actions{flex:1 1 auto;min-width:0;max-width:calc(100vw - 175px);overflow-x:auto;overflow-y:hidden;white-space:nowrap;flex-wrap:nowrap;justify-content:flex-start;padding:5px 1px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .top-actions::-webkit-scrollbar{display:none}.top-actions .status{display:none}
+ .top-actions .ghost-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:40px}
+ .content{min-height:calc(100dvh - 61px);padding-top:clamp(18px,4vh,34px)}.welcome{margin-top:8px}
+ .settings{width:100%;align-items:stretch}.field{min-height:40px}
+ .tool-row{width:100%;scroll-snap-type:x proximity}.tool-chip{min-height:40px;scroll-snap-align:start}
+ .suggestion{min-height:76px}.message{gap:8px}.avatar{width:30px;height:30px;flex-basis:30px}
+ .bubble{max-width:calc(100% - 38px);padding:12px 13px;line-height:1.7}.message-tools{margin-left:38px}
+ .message-tools button{min-height:36px}.composer-wrap{padding-left:10px;padding-right:10px}
+ .composer{gap:6px;border-radius:15px}textarea{font-size:16px;max-height:min(32dvh,190px)}
+ .send{width:44px;height:44px;flex:0 0 44px}.icon-btn,.ghost-btn,.study-strip button{min-height:40px}
+ .saved-modal,.practice-modal{width:calc(100vw - 20px);max-width:none;max-height:88dvh;border-radius:16px;padding:16px}
+}
+@media(max-width:430px){
+ .topbar{padding:0 9px;gap:7px}.top-left{gap:7px}
+ .top-left .eyebrow{font-size:8px;letter-spacing:.12em}.top-left>div>div:last-child{font-size:9px!important}
+ .top-actions{max-width:calc(100vw - 145px);gap:6px}.top-actions .ghost-btn{padding:8px 10px;font-size:10px}
+ .content{padding-left:12px;padding-right:12px}
+ .suggestions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .suggestion{padding:11px;min-height:84px}.suggestion b{font-size:11px}.suggestion small{font-size:9px}
+ .settings .field{flex:1 1 calc(50% - 7px);min-width:0}.settings .field.topic{flex-basis:100%}
+ .composer-note{font-size:8px}.practice-config{grid-template-columns:1fr 1fr}
+ .practice-config input,.practice-config .new-chat{grid-column:1/-1}
+}
+@media(max-width:360px){
+ .top-left>div>div:last-child{display:none}.top-actions{max-width:calc(100vw - 112px)}
+ .suggestions{grid-template-columns:1fr}.settings .field{flex-basis:100%}
+}
+@media(hover:none){
+ .suggestion:hover,.new-chat:hover{transform:none}
+ .suggestion,.tool-chip,.icon-btn,.ghost-btn,.message-tools button{touch-action:manipulation}
+}
+
 </style>
 </head>
 <body>
@@ -246,6 +283,8 @@ input.addEventListener('input',()=>{input.style.height='auto';input.style.height
 document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.prompt;input.focus();input.setSelectionRange(input.value.length,input.value.length)}));
 $('newChat').addEventListener('click',newSession);$('stopBtn').addEventListener('click',()=>{if(activeController){const controller=activeController;activeController=null;controller.abort()}});$('clearBtn').addEventListener('click',()=>{if(busy)return;active().messages=[];active().title='New conversation';active().updated=Date.now();persist();renderAll()});
 $('menuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+document.addEventListener('click',e=>{const side=$('sidebar'),menu=$('menuBtn');if(side.classList.contains('open')&&!side.contains(e.target)&&!menu.contains(e.target))side.classList.remove('open')});
+$('sidebar').querySelectorAll('a,.history-item').forEach(el=>el.addEventListener('click',()=>{if(window.matchMedia('(max-width:800px)').matches)$('sidebar').classList.remove('open')}));
 $('themeBtn').addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));applyTheme(initialTheme);
 $('savedBtn').addEventListener('click',()=>{showSaved();$('savedDialog').showModal()});$('closeSaved').addEventListener('click',()=>$('savedDialog').close());
 
