@@ -759,6 +759,7 @@ $('themeBtn').addEventListener('click',()=>applyTheme(document.documentElement.d
 $('savedBtn').addEventListener('click',()=>{showSaved();$('savedDialog').showModal()});$('closeSaved').addEventListener('click',()=>$('savedDialog').close());
 
 const practiceBtn=$('practiceBtn'),practiceDialog=$('practiceDialog'),practiceArea=$('practiceArea'),practiceStatus=$('practiceStatus');
+const PRACTICE_HISTORY_KEY='vn_ai_practice_history_v1';let practiceHistory=[];try{practiceHistory=JSON.parse(localStorage.getItem(PRACTICE_HISTORY_KEY)||'[]');if(!Array.isArray(practiceHistory))practiceHistory=[]}catch(_){practiceHistory=[]}
 function refreshLearningDashboard(){
  const rounds=practiceHistory.length,best=rounds?Math.max(...practiceHistory.map(x=>Number(x.percent)||0)):null;
  $('dashRounds').textContent=rounds;$('dashBest').textContent=best===null?'—':best+'%';
@@ -769,7 +770,7 @@ $('practiceDashBtn').addEventListener('click',()=>practiceBtn.click());
 $('libraryDashBtn').addEventListener('click',()=>$('savedBtn').click());
 $('visualBoardBtn').addEventListener('click',()=>{input.value='Teach me a concept visually using clear labelled diagrams, a worked example and a step-by-step explanation. Topic: ';input.focus();input.setSelectionRange(input.value.length,input.value.length);input.dispatchEvent(new Event('input',{bubbles:true}))});
 
-let practiceQuestions=[],practiceIndex=0,practiceScore=0,practiceAnswered=false,practiceTopicLabel='';const PRACTICE_HISTORY_KEY='vn_ai_practice_history_v1';let practiceHistory=[];try{practiceHistory=JSON.parse(localStorage.getItem(PRACTICE_HISTORY_KEY)||'[]');if(!Array.isArray(practiceHistory))practiceHistory=[]}catch(_){practiceHistory=[]}
+let practiceQuestions=[],practiceIndex=0,practiceScore=0,practiceAnswered=false,practiceTopicLabel='';
 practiceBtn.addEventListener('click',()=>{practiceDialog.showModal();$('practiceTopic').value=$('topic').value||$('subject').value||'';$('practiceTopic').focus()});
 $('closePractice').addEventListener('click',()=>practiceDialog.close());
 function showPracticeQuestion(){
