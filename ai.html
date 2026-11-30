@@ -506,6 +506,50 @@ h1{ text-shadow:0 8px 35px #0005}
 @media(max-width:800px){.main:before{inset:61px 0 0 0}.welcome-mark{width:68px;height:68px}}
 @media(prefers-reduced-motion:reduce){body,.brand-mark,.welcome:before,.welcome-mark,.suggestion,.tool-chip.active,.typing i{animation:none!important}}
 
+
+/* Unified reference-led Studio visual system */
+body{position:relative;isolation:isolate;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;will-change:transform,opacity}
+body:before{background:conic-gradient(from 35deg at 48% 48%,transparent 0deg,#8d2d281c 48deg,transparent 105deg,#713a8c18 170deg,transparent 230deg,#d28a361b 295deg,transparent 360deg);filter:blur(42px);animation:vnAurora 24s ease-in-out infinite alternate}
+body:after{inset:0;background-image:radial-gradient(circle at 18% 18%,#ffb85b22 0 1px,transparent 2px),radial-gradient(circle at 72% 24%,#d58cff22 0 1px,transparent 2px),radial-gradient(circle at 48% 76%,#ffb85b18 0 1px,transparent 2px);background-size:170px 170px,230px 230px,190px 190px;opacity:.65;animation:vnParticles 28s linear infinite}
+@keyframes vnAurora{0%{transform:translate3d(-3%,1%,0) rotate(-7deg) scale(.96);opacity:.55}50%{opacity:1}100%{transform:translate3d(3%,-2%,0) rotate(8deg) scale(1.08);opacity:.72}}
+@keyframes vnParticles{to{background-position:170px 340px,-230px 230px,190px -380px}}
+.sidebar{background:linear-gradient(180deg,#100b0df5,#190d12f4 65%,#100b0df8);border-right-color:#d4af3744}
+.studio-nav{display:grid;gap:5px;padding:2px 0 13px;border-bottom:1px solid #d4af3725}
+.studio-nav .nav-label{margin-bottom:3px}
+.studio-nav-link{display:flex;align-items:center;gap:11px;width:100%;min-height:38px;padding:9px 11px;border:1px solid transparent;border-radius:10px;background:transparent;color:#c8b8b4;text-decoration:none;text-align:left;font-size:11px;font-weight:600;cursor:pointer;transition:background .22s,border-color .22s,color .22s,transform .22s}
+.studio-nav-link span{width:20px;text-align:center;color:#e6ae62;font-size:15px}
+.studio-nav-link:hover,.studio-nav-link.active{background:linear-gradient(100deg,#ffffff13,#d4af370b);border-color:#d4af3738;color:#fff0d2;transform:translateX(2px)}
+.welcome{position:relative}
+.welcome:before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:min(760px,95vw);height:300px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 18%,#b85a3038,transparent 48%),radial-gradient(ellipse at 70% 40%,#633c8a24,transparent 50%);filter:blur(25px);pointer-events:none}
+.welcome-mark.orbital-emblem{position:relative;isolation:isolate;overflow:visible;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff0c9 0,#b86b38 9%,#451822 34%,#130c18 72%);border:1px solid #f2cb805c;box-shadow:0 0 22px #f5b85b55,0 0 70px #d85c3538,inset 0 0 26px #ffdc8b30;transform:none;animation:orbBreathe 4.2s ease-in-out infinite}
+.orbital-emblem:before{content:"";position:absolute;inset:-13px;border:1px solid #e9bd725c;border-radius:50%;box-shadow:0 0 18px #d4af3728;animation:orbRing 12s linear infinite}
+.orb-core{position:relative;z-index:3;font:800 19px 'Playfair Display',serif;letter-spacing:.08em;color:#fff0c8;text-shadow:0 0 14px #ffd27b}
+.orbit{position:absolute;z-index:2;inset:8px;border:1.5px solid #f7ca7c;border-radius:50%;box-shadow:0 0 12px #e4a74d77;pointer-events:none}
+.orbit-one{transform:rotate(0deg) scaleY(.38);animation:orbRing 7s linear infinite}
+.orbit-two{transform:rotate(60deg) scaleY(.38);border-color:#e4a5dc;animation:orbRingReverse 9s linear infinite}
+.orbit-three{transform:rotate(120deg) scaleY(.38);border-color:#f6dfaa;animation:orbRing 11s linear infinite}
+.orbit-particle{position:absolute;z-index:4;top:5px;left:50%;width:7px;height:7px;border-radius:50%;background:#fff1b4;box-shadow:0 0 13px 4px #f4b65b;transform-origin:0 31px;animation:orbRing 3.8s linear infinite}
+@keyframes orbRing{to{transform:rotate(360deg)}}
+@keyframes orbRingReverse{to{transform:rotate(-360deg) scaleY(.38)}}
+@keyframes orbBreathe{50%{box-shadow:0 0 35px #f5b85b88,0 0 90px #d85c3555,inset 0 0 35px #ffdc8b44;filter:saturate(1.2)}}
+.dashboard-card{backdrop-filter:blur(15px)}
+.visual-board-card{background:linear-gradient(145deg,#071a35f2,#0b1024f2);border-color:#399bff66;box-shadow:0 14px 38px #001c4838,inset 0 0 30px #1478d015}
+.visual-board-card:before{background:radial-gradient(circle at 88% 5%,#168eff30,transparent 52%)}
+.visual-board-card .dash-kicker,.visual-board-card .dash-cta{color:#78c8ff}
+.visual-board-card .dash-icon{color:#71c7ff;background:#168eff1c;border-color:#3e9eff77}
+.visual-board-card .board-preview{background:linear-gradient(130deg,#07142a,#0b2140);border-color:#329bff66;box-shadow:inset 0 0 25px #178dff19}
+.practice-dash-card{background:linear-gradient(145deg,#fbf7ee,#eee3ce);color:#302a25;border-color:#e8d7b8;box-shadow:0 15px 38px #0002}
+.practice-dash-card:before{background:radial-gradient(circle at 90% 0%,#d9b86d38,transparent 50%)}
+.practice-dash-card>small,.practice-dash-card .practice-stats span{color:#796c5d}
+.practice-dash-card .practice-stats b{color:#4a9567}
+.practice-dash-card .dash-kicker,.practice-dash-card .dash-cta{color:#80613c}
+.practice-dash-card .dash-icon{background:#e8dfcb;color:#4b8d61;border-color:#c9d7bb}
+.library-dash-card{background:linear-gradient(145deg,#28171f,#170f17);border-color:#c28a6844}
+.answer-table-wrap{backdrop-filter:blur(12px)}
+@media(max-width:800px){.studio-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.studio-nav .nav-label{grid-column:1/-1}.studio-nav-link{font-size:10px;padding:8px}.welcome-mark.orbital-emblem{margin-bottom:25px}}
+@media(prefers-reduced-motion:reduce){body:before,body:after,.orbital-emblem,.orbital-emblem:before,.orbit,.orbit-particle{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -513,20 +557,21 @@ h1{ text-shadow:0 8px 35px #0005}
 <aside class="sidebar" id="sidebar">
 <div class="brand"><div class="brand-mark"><img src="logo.png" alt="Vidya Nirman logo"></div><div><div class="brand-name">VIDYA NIRMAN</div><div class="brand-sub">AI LEARNING STUDIO · 2.0</div></div></div>
 <button class="new-chat" id="newChat">＋ &nbsp; New conversation</button>
+<nav class="studio-nav" aria-label="Studio navigation"><div class="nav-label">WORKSPACE</div><a class="studio-nav-link active" href="#prompt"><span>✦</span> AI Chat</a><a class="studio-nav-link" href="#learningDashboard"><span>▦</span> Learning Dashboard</a><a class="studio-nav-link" href="#visualBoardBtn"><span>⌁</span> Visual Learning Board</a><button class="studio-nav-link" type="button" id="navPracticeBtn"><span>◎</span> Practice Studio</button><button class="studio-nav-link" type="button" id="navLibraryBtn"><span>▤</span> Knowledge Library</button></nav>
 <div class="history"><div class="nav-label">RECENT CONVERSATIONS</div><input id="historySearch" placeholder="Search conversations..." aria-label="Search conversations" style="width:100%;margin:0 0 9px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#220308;color:var(--text);font-size:11px"><div id="historyList"></div></div>
 <div class="side-footer">Built for curious minds.<br>Learn with clarity. Create with confidence.<br><a href="index.html" style="color:#d8b46b;text-decoration:none">← Back to Vidya Nirman</a></div>
 </aside>
 <main class="main">
 <header class="topbar"><div class="top-left"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button><div><div class="eyebrow">VIDYA NIRMAN AI</div><div style="font-size:10px;color:var(--muted);margin-top:3px">Your learning companion</div></div></div><div class="top-actions"><span class="status"><i class="dot"></i> Ready to learn</span><button class="ghost-btn theme-toggle" id="themeBtn" title="Switch theme">☀ Light</button><button class="ghost-btn primary-action" id="practiceBtn">◎ Practice</button><details class="top-more"><summary aria-label="More conversation actions">•••</summary><div class="top-more-panel"><button class="ghost-btn" id="savedBtn">♡ Saved answers</button><button class="ghost-btn" id="exportBtn">Export chat</button><button class="ghost-btn" id="stopBtn" disabled>Stop response</button><button class="ghost-btn" id="clearBtn">Clear chat</button></div></details></div></header>
 <section class="content">
-<div class="welcome" id="welcome"><div class="welcome-mark">✧</div><div class="eyebrow" style="margin-bottom:12px">THINK · LEARN · CREATE</div><h1>What shall we <span class="gold">explore</span> today?</h1><p>Your ideas deserve clear answers. Ask a question, understand a difficult concept, prepare for an exam, or build something new — one step at a time.</p>
+<div class="welcome" id="welcome"><div class="welcome-mark orbital-emblem" aria-label="Vidya Nirman AI animated orbital emblem"><span class="orb-core">VN</span><i class="orbit orbit-one"></i><i class="orbit orbit-two"></i><i class="orbit orbit-three"></i><i class="orbit-particle"></i></div><div class="eyebrow" style="margin-bottom:12px">THINK · LEARN · CREATE</div><h1>What shall we <span class="gold">explore</span> today?</h1><p>Your ideas deserve clear answers. Ask a question, understand a difficult concept, prepare for an exam, or build something new — one step at a time.</p>
 <div class="suggestions">
 <button class="suggestion" data-prompt="Explain a difficult Class 9 concept step by step with a simple real-life example: "><b>✦ Explain a concept</b><small>Break down a topic into simple, clear steps.</small></button>
 <button class="suggestion" data-prompt="Create concise but complete revision notes with definitions, key points and examples for: "><b>▤ Make study notes</b><small>Organised notes for effective revision.</small></button>
 <button class="suggestion" data-prompt="Create 5 practice MCQs, ask one at a time, check my answer and explain it. Topic: "><b>◎ Practice questions</b><small>Test understanding with guided practice.</small></button>
 <button class="suggestion" data-prompt="Help me debug this code. Explain the issue and show a corrected version: "><b>⌘ Coding assistant</b><small>Understand errors and improve your code.</small></button>
 </div>
-<section class="learning-dashboard" aria-label="Learning dashboard">
+<section class="learning-dashboard" id="learningDashboard" aria-label="Learning dashboard">
  <div class="dashboard-heading"><div><span class="eyebrow">YOUR STUDY SPACE</span><h2>Learning command centre</h2><p>Explore concepts, practise skills and track your progress.</p></div><span class="live-pill"><i></i> PERSONAL WORKSPACE</span></div>
  <div class="dashboard-grid">
   <button class="dashboard-card visual-board-card" id="visualBoardBtn" type="button">
@@ -818,6 +863,7 @@ try{setResponseStyle(localStorage.getItem('vn_ai2_style')||'balanced')}catch(_){
 $('responseStyle').addEventListener('change',()=>setResponseStyle($('responseStyle').value));
 document.querySelectorAll('[data-style]').forEach(btn=>btn.addEventListener('click',()=>setResponseStyle(btn.dataset.style)));
 $('language').addEventListener('change',()=>{try{localStorage.setItem('vn_ai2_language',$('language').value)}catch(_){}const status=document.querySelector('.status');if(status){const names={hinglish:'Hinglish selected',english:'English selected',hindi:'हिन्दी चुनी गई'};status.innerHTML='<i class="dot"></i> '+names[$('language').value]}});
+const navPractice=$('navPracticeBtn');if(navPractice)navPractice.addEventListener('click',()=>$('practiceBtn').click());const navLibrary=$('navLibraryBtn');if(navLibrary)navLibrary.addEventListener('click',()=>$('savedBtn').click());document.querySelectorAll('.studio-nav-link[href]').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.studio-nav-link').forEach(x=>x.classList.remove('active'));link.classList.add('active');if(window.innerWidth<=800)$('sidebar').classList.remove('open')}));
 function setActiveMode(mode){
  activeMode=mode;
  document.querySelectorAll('[data-mode]').forEach(btn=>{const selected=btn.dataset.mode===mode;btn.classList.toggle('active',selected);btn.setAttribute('aria-pressed',String(selected))});
