@@ -756,13 +756,13 @@ async function ask(question,retry=false){
   answer=typeof data.answer==='string'?data.answer:'';
   if(!answer.trim())throw new Error('The AI service returned an empty answer. Please try again.');
   if(liveRow)liveRow.remove();else if(pending)pending.remove();
-  lastAssistant=answer;s.messages.push({role:'assistant',content:answer});s.updated=Date.now();persist();if(activeId===s.id)addMessage(answer,'assistant');else renderAll();
+  lastAssistant=answer;s.messages.push({role:'assistant',content:answer});s.updated=Date.now();persist();renderAll();
  }catch(e){
   if(liveRow)liveRow.remove();if(pending)pending.remove();
   if(e.name==='AbortError'&&activeController===null){const stopped='Response stopped. You can ask a follow-up whenever you are ready.';s.messages.push({role:'assistant',content:stopped});s.updated=Date.now();persist();if(activeId===s.id)addMessage(stopped,'assistant');else renderAll()}
   else{
    const detail=e.name==='AbortError'?'The request took too long. Please try again.':(e.message||'Unable to reach the AI service.');
-   const errorText='I could not complete that request. '+detail;s.messages.push({role:'assistant',content:errorText});s.updated=Date.now();persist();if(activeId===s.id){const row=addMessage(errorText,'assistant');const retryBtn=document.createElement('button');retryBtn.className='ghost-btn';retryBtn.textContent='↻ Try again';retryBtn.style.marginTop='10px';retryBtn.addEventListener('click',()=>ask(lastQuestion,true));row.querySelector('.bubble').appendChild(retryBtn)}else renderAll();
+   const errorText='I could not complete that request. '+detail;s.messages.push({role:'assistant',content:errorText});s.updated=Date.now();persist();renderAll();if(activeId===s.id){const rows=messages.querySelectorAll('.message.assistant');const row=rows[rows.length-1];if(row){const retryBtn=document.createElement('button');retryBtn.className='ghost-btn';retryBtn.textContent='↻ Try again';retryBtn.style.marginTop='10px';retryBtn.addEventListener('click',()=>ask(lastQuestion,true));row.querySelector('.bubble').appendChild(retryBtn)}}
   }
  }finally{
   clearTimeout(timer);busy=false;activeController=null;send.disabled=false;$('stopBtn').disabled=true;input.focus();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
