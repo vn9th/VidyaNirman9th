@@ -552,62 +552,82 @@
 @media(prefers-reduced-motion:reduce){.vn-quick-tile,.vn-quick-tile i{transition:none}}
 </style>
 
-    <!-- Student Notice Board: refreshed, accessible and mobile-first -->
-    <section id="notices" class="relative z-10 overflow-hidden border-y border-amber-500/30 bg-[#220308] py-8 sm:py-10" aria-labelledby="noticeBoardTitle">
+    <!-- Student Notice Board: premium heritage-metal edition -->
+    <style id="vn-premium-notice-board">
+      #notices.vn-notice-premium{position:relative;isolation:isolate;padding:clamp(38px,5vw,66px) 0;background:
+        radial-gradient(ellipse at 8% 0%,rgba(212,175,55,.13),transparent 35%),
+        radial-gradient(ellipse at 94% 85%,rgba(130,28,42,.28),transparent 38%),
+        linear-gradient(135deg,#170307 0%,#2b070e 48%,#130206 100%);border-top:1px solid rgba(229,190,103,.42);border-bottom:1px solid rgba(229,190,103,.32)}
+      #notices.vn-notice-premium:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+      #notices .vn-notice-shell{position:relative;padding:clamp(18px,3vw,30px);border:1px solid rgba(218,180,95,.34);border-radius:26px;background:linear-gradient(145deg,rgba(76,22,30,.72),rgba(24,4,10,.88) 62%,rgba(44,9,17,.8));box-shadow:0 25px 70px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,240,196,.09),inset 0 -1px 0 rgba(0,0,0,.5);backdrop-filter:blur(16px)}
+      #notices .vn-notice-shell:before{content:"";position:absolute;inset:7px;border:1px solid rgba(224,187,107,.12);border-radius:20px;pointer-events:none}
+      #notices .vn-notice-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:23px;position:relative}
+      #notices .vn-notice-eyebrow{display:inline-flex;align-items:center;gap:9px;color:#e8c879;font-size:9px;font-weight:900;letter-spacing:.24em;text-transform:uppercase}
+      #notices .vn-notice-eyebrow:before{content:"";width:24px;height:1px;background:linear-gradient(90deg,#f3d58a,transparent)}
+      #notices #noticeBoardTitle{margin-top:9px;font-family:'Cinzel',serif;font-size:clamp(23px,3vw,36px);font-weight:900;letter-spacing:.015em;line-height:1.15;color:#fff0c8;text-shadow:0 4px 25px rgba(232,190,91,.13)}
+      #notices .vn-notice-intro{margin-top:8px;color:rgba(255,238,209,.65);font-size:12px;line-height:1.65;max-width:560px}
+      #notices .vn-notice-status{display:inline-flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid rgba(224,190,113,.24);border-radius:999px;background:linear-gradient(135deg,rgba(212,175,55,.13),rgba(212,175,55,.035));color:#f4dda4;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+      #notices .vn-notice-status i{color:#78d99a;font-size:8px;filter:drop-shadow(0 0 6px #78d99a)}
+      #notices .vn-notice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+      #notices .vn-notice-card{--notice-accent:#d9b45f;--notice-tint:rgba(217,180,95,.12);position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;min-height:218px;padding:19px 17px 16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--notice-accent) 34%,transparent);border-radius:19px;background:linear-gradient(148deg,rgba(91,31,39,.74),rgba(31,6,13,.94) 72%);box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,244,218,.075);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+      #notices .vn-notice-card:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 92% 5%,var(--notice-tint),transparent 48%),linear-gradient(120deg,rgba(255,255,255,.035),transparent 35%);pointer-events:none}
+      #notices .vn-notice-card:after{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:linear-gradient(90deg,transparent,var(--notice-accent),transparent);opacity:.8}
+      #notices .vn-notice-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--notice-accent) 72%,white);box-shadow:0 20px 38px rgba(0,0,0,.3),0 0 24px color-mix(in srgb,var(--notice-accent) 12%,transparent),inset 0 1px 0 rgba(255,244,218,.12)}
+      #notices .vn-notice-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+      #notices .vn-notice-tag{display:inline-flex;align-items:center;padding:6px 9px;border:1px solid color-mix(in srgb,var(--notice-accent) 30%,transparent);border-radius:999px;background:var(--notice-tint);color:var(--notice-accent);font-size:8px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+      #notices .vn-notice-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;border:1px solid color-mix(in srgb,var(--notice-accent) 35%,transparent);background:var(--notice-tint);color:var(--notice-accent);font-size:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 18px rgba(0,0,0,.16)}
+      #notices .vn-notice-card h3{margin-top:18px;color:#fff0cf;font-family:'Cinzel',serif;font-size:14px;font-weight:900;line-height:1.45}
+      #notices .vn-notice-card p{margin-top:8px;flex:1;color:rgba(255,239,216,.66);font-size:10px;line-height:1.75}
+      #notices .vn-notice-link{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:17px;padding-top:12px;border-top:1px solid rgba(255,237,202,.1);color:var(--notice-accent);font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+      #notices .vn-notice-link i{transition:transform .2s ease}
+      #notices .vn-notice-link:hover i{transform:translateX(4px)}
+      #notices .vn-notice-card:focus-within{outline:2px solid var(--notice-accent);outline-offset:3px}
+      #notices .vn-notice-card.notice-challenge{--notice-accent:#f2ce78;--notice-tint:rgba(242,206,120,.13)}
+      #notices .vn-notice-card.notice-biology{--notice-accent:#83d7a0;--notice-tint:rgba(131,215,160,.12)}
+      #notices .vn-notice-card.notice-physics{--notice-accent:#82c9f3;--notice-tint:rgba(130,201,243,.12)}
+      #notices .vn-notice-card.notice-chemistry{--notice-accent:#d7a2ef;--notice-tint:rgba(215,162,239,.12)}
+      @media(max-width:900px){#notices .vn-notice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(max-width:560px){#notices.vn-notice-premium{padding:30px 0}#notices .vn-notice-shell{padding:17px 13px;border-radius:20px}#notices .vn-notice-shell:before{inset:5px;border-radius:15px}#notices .vn-notice-heading{align-items:flex-start;flex-direction:column;gap:13px;margin-bottom:17px}#notices .vn-notice-status{padding:8px 11px}#notices .vn-notice-grid{gap:10px}#notices .vn-notice-card{min-height:205px;padding:14px 12px 12px;border-radius:16px}#notices .vn-notice-card h3{font-size:12px;margin-top:14px}#notices .vn-notice-card p{font-size:9px;line-height:1.65}#notices .vn-notice-icon{width:34px;height:34px;font-size:14px}#notices .vn-notice-tag{font-size:7px;padding:5px 7px}#notices .vn-notice-link{font-size:8px;margin-top:13px}}
+      @media(max-width:350px){#notices .vn-notice-grid{grid-template-columns:1fr}#notices .vn-notice-card{min-height:175px}}
+      @media(prefers-reduced-motion:reduce){#notices .vn-notice-card,#notices .vn-notice-link i{transition:none!important}}
+    </style>
+    <section id="notices" class="vn-notice-premium relative z-10 overflow-hidden" aria-labelledby="noticeBoardTitle">
       <div class="mx-auto max-w-7xl px-4 sm:px-6">
-        <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p class="mb-1 flex items-center gap-2 text-[10px] font-black uppercase tracking-[.22em] text-amber-400">
-              <i class="fa-solid fa-bullhorn" aria-hidden="true"></i> Vidya Nirman Updates
-            </p>
-            <h2 id="noticeBoardTitle" class="text-2xl font-black tracking-tight text-amber-50 sm:text-3xl">Student Notice Board</h2>
-            <p class="mt-1 max-w-2xl text-sm text-amber-100/70">Useful updates and direct access to learning spaces — all in one place.</p>
+        <div class="vn-notice-shell">
+          <div class="vn-notice-heading">
+            <div>
+              <p class="vn-notice-eyebrow"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> Vidya Nirman • Student Bulletin</p>
+              <h2 id="noticeBoardTitle">Student Notice Board</h2>
+              <p class="vn-notice-intro">Your learning hub, important destinations and academic highlights — curated in one elegant space.</p>
+            </div>
+            <span class="vn-notice-status"><i class="fa-solid fa-circle" aria-hidden="true"></i> Learning updates</span>
           </div>
-          <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-200">
-            <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span> Learning updates
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <article class="group flex min-h-[174px] flex-col rounded-2xl border border-amber-400/25 bg-gradient-to-br from-[#4b1420] to-[#2b080f] p-4 shadow-lg transition duration-200 hover:-translate-y-1 hover:border-amber-300/60 hover:shadow-amber-950/40">
-            <div class="mb-3 flex items-center justify-between">
-              <span class="rounded-full bg-amber-400/15 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-300">Challenge</span>
-              <i class="fa-solid fa-crown text-lg text-amber-400" aria-hidden="true"></i>
-            </div>
-            <h3 class="text-base font-extrabold text-amber-50">Grand Quest Championship</h3>
-            <p class="mt-1 flex-1 text-xs leading-relaxed text-amber-100/70">Explore the Class 9 all-subject quiz arena and test your learning.</p>
-            <a href="grand-quest.html" class="mt-4 inline-flex items-center gap-2 text-xs font-bold text-amber-300 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">Enter arena <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></a>
-          </article>
-
-          <article class="group flex min-h-[174px] flex-col rounded-2xl border border-amber-400/25 bg-gradient-to-br from-[#4b1420] to-[#2b080f] p-4 shadow-lg transition duration-200 hover:-translate-y-1 hover:border-amber-300/60 hover:shadow-amber-950/40">
-            <div class="mb-3 flex items-center justify-between">
-              <span class="rounded-full bg-emerald-400/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-emerald-300">Biology</span>
-              <i class="fa-solid fa-dna text-lg text-amber-400" aria-hidden="true"></i>
-            </div>
-            <h3 class="text-base font-extrabold text-amber-50">Interactive Biology</h3>
-            <p class="mt-1 flex-1 text-xs leading-relaxed text-amber-100/70">Explore cell organelles, tissues and visual learning modules.</p>
-            <a href="vidyanirman_bio_class_9th_interactive_biology_portal.html" class="mt-4 inline-flex items-center gap-2 text-xs font-bold text-amber-300 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">Open Biology <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></a>
-          </article>
-
-          <article class="group flex min-h-[174px] flex-col rounded-2xl border border-amber-400/25 bg-gradient-to-br from-[#4b1420] to-[#2b080f] p-4 shadow-lg transition duration-200 hover:-translate-y-1 hover:border-amber-300/60 hover:shadow-amber-950/40">
-            <div class="mb-3 flex items-center justify-between">
-              <span class="rounded-full bg-sky-400/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-sky-300">Physics</span>
-              <i class="fa-solid fa-atom text-lg text-amber-400" aria-hidden="true"></i>
-            </div>
-            <h3 class="text-base font-extrabold text-amber-50">Physics Learning Portal</h3>
-            <p class="mt-1 flex-1 text-xs leading-relaxed text-amber-100/70">Revise motion, Newton's laws and numerical practice.</p>
-            <a href="physics.html" class="mt-4 inline-flex items-center gap-2 text-xs font-bold text-amber-300 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">Open Physics <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></a>
-          </article>
-
-          <article class="group flex min-h-[174px] flex-col rounded-2xl border border-amber-400/25 bg-gradient-to-br from-[#4b1420] to-[#2b080f] p-4 shadow-lg transition duration-200 hover:-translate-y-1 hover:border-amber-300/60 hover:shadow-amber-950/40">
-            <div class="mb-3 flex items-center justify-between">
-              <span class="rounded-full bg-violet-400/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-violet-300">Chemistry</span>
-              <i class="fa-solid fa-flask text-lg text-amber-400" aria-hidden="true"></i>
-            </div>
-            <h3 class="text-base font-extrabold text-amber-50">Chemistry Study Space</h3>
-            <p class="mt-1 flex-1 text-xs leading-relaxed text-amber-100/70">Explore atom structure, the Bohr model and concept notes.</p>
-            <a href="Chem.html" class="mt-4 inline-flex items-center gap-2 text-xs font-bold text-amber-300 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">Open Chemistry <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></a>
-          </article>
+          <div class="vn-notice-grid">
+            <article class="vn-notice-card notice-challenge">
+              <div class="vn-notice-card-top"><span class="vn-notice-tag">Featured challenge</span><span class="vn-notice-icon"><i class="fa-solid fa-crown" aria-hidden="true"></i></span></div>
+              <h3>Grand Quest Championship</h3>
+              <p>Step into the all-subject Class 9 quiz arena and put your concepts to the test.</p>
+              <a href="grand-quest.html" class="vn-notice-link">Enter championship <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </article>
+            <article class="vn-notice-card notice-biology">
+              <div class="vn-notice-card-top"><span class="vn-notice-tag">Life sciences</span><span class="vn-notice-icon"><i class="fa-solid fa-dna" aria-hidden="true"></i></span></div>
+              <h3>Interactive Biology</h3>
+              <p>Explore cell organelles, tissues and visual learning modules through the Biology portal.</p>
+              <a href="vidyanirman_bio_class_9th_interactive_biology_portal.html" class="vn-notice-link">Open Biology <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </article>
+            <article class="vn-notice-card notice-physics">
+              <div class="vn-notice-card-top"><span class="vn-notice-tag">Physical science</span><span class="vn-notice-icon"><i class="fa-solid fa-atom" aria-hidden="true"></i></span></div>
+              <h3>Physics Learning Portal</h3>
+              <p>Build confidence in motion, Newton's laws, energy and numerical practice.</p>
+              <a href="physics.html" class="vn-notice-link">Open Physics <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </article>
+            <article class="vn-notice-card notice-chemistry">
+              <div class="vn-notice-card-top"><span class="vn-notice-tag">Chemical science</span><span class="vn-notice-icon"><i class="fa-solid fa-flask" aria-hidden="true"></i></span></div>
+              <h3>Chemistry Study Space</h3>
+              <p>Explore atomic structure, the Bohr model and clear concept-building resources.</p>
+              <a href="Chem.html" class="vn-notice-link">Open Chemistry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
