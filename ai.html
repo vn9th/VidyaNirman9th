@@ -857,7 +857,16 @@ async function ask(question,retry=false){
   lastAssistant=answer;s.messages.push({role:'assistant',content:answer});s.updated=Date.now();persist();
   // Append the completed reply directly. Avoid rebuilding the whole transcript
   // after every response, so a successful API answer is always visible at once.
-  addMessage(answer,'assistant');renderHistory();welcome.classList.add('hidden');
+  try{addMessage(answer,'assistant');}
+  catch(renderError){
+   console.error('Rich answer renderer failed; using plain-text fallback:',renderError);
+   const row=document.createElement('div');row.className='message assistant';
+   const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent='✦';
+   const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=answer;
+   row.append(avatar,bubble);messages.appendChild(row);
+  }
+  messages.style.display='flex';messages.style.visibility='visible';messages.style.opacity='1';
+  messages.scrollIntoView({block:'end',behavior:'auto'});renderHistory();welcome.classList.add('hidden');
  }catch(e){
   if(liveRow)liveRow.remove();if(pending)pending.remove();
   if(e.name==='AbortError'&&activeController===null){const stopped='Response stopped. You can ask a follow-up whenever you are ready.';s.messages.push({role:'assistant',content:stopped});s.updated=Date.now();persist();renderAll()}
