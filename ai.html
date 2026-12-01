@@ -854,7 +854,10 @@ async function ask(question,retry=false){
   answer=typeof data.answer==='string'?data.answer:'';
   if(!answer.trim())throw new Error('The AI service returned an empty answer. Please try again.');
   if(liveRow)liveRow.remove();else if(pending)pending.remove();
-  lastAssistant=answer;s.messages.push({role:'assistant',content:answer});s.updated=Date.now();persist();renderAll();
+  lastAssistant=answer;s.messages.push({role:'assistant',content:answer});s.updated=Date.now();persist();
+  // Append the completed reply directly. Avoid rebuilding the whole transcript
+  // after every response, so a successful API answer is always visible at once.
+  addMessage(answer,'assistant');renderHistory();welcome.classList.add('hidden');
  }catch(e){
   if(liveRow)liveRow.remove();if(pending)pending.remove();
   if(e.name==='AbortError'&&activeController===null){const stopped='Response stopped. You can ask a follow-up whenever you are ready.';s.messages.push({role:'assistant',content:stopped});s.updated=Date.now();persist();renderAll()}
