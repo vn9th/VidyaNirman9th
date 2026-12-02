@@ -648,6 +648,22 @@ body:before,body:after,.main:before,.welcome:before,.topbar:after,.welcome-mark:
  .message .bubble{max-width:calc(100% - 37px)}
  .message-tools{margin-left:37px;width:calc(100% - 37px);max-width:calc(100% - 37px)}
 }
+
+/* Chat viewport fix: keep the transcript in a real scrollable area above the composer. */
+html,body{height:100%;min-height:100%;overflow:hidden}
+.app{height:100dvh;min-height:100dvh;overflow:hidden}
+.main{height:100dvh;min-height:0;overflow:hidden}
+.content{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.messages{display:flex!important;flex:0 0 auto!important;min-height:160px!important;width:min(100%,800px);visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important}
+.message{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important}
+.composer-wrap{position:relative;bottom:auto;flex:0 0 auto}
+@media(max-width:800px){
+ .app{display:block;height:100dvh;min-height:100dvh;overflow:hidden}
+ .main{height:100dvh;min-height:0;overflow:hidden}
+ .content{height:auto;min-height:0;flex:1 1 auto;overflow-x:hidden;overflow-y:auto;padding-bottom:18px}
+ .composer-wrap{position:relative;bottom:auto}
+}
+
 </style>
 </head>
 <body>
