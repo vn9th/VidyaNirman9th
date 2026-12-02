@@ -508,27 +508,37 @@ function persist(){try{sessions.sort((a,b)=>b.updated-a.updated);localStorage.se
 function renderHistory(){const term=($('historySearch')?.value||'').trim().toLowerCase();const frag=document.createDocumentFragment();sessions.filter(s=>(s.title||'').toLowerCase().includes(term)).forEach(s=>{const item=document.createElement('div');item.className='history-entry';const b=document.createElement('button');b.type='button';b.className='history-item'+(s.id===activeId?' active':'');const mark=document.createElement('span');mark.className='history-clock';mark.textContent='◷';const t=document.createElement('span');t.className='history-title';t.textContent=s.title||'New conversation';b.append(mark,t);b.addEventListener('click',()=>{if(activeId===s.id)return;activeId=s.id;renderAll();$('sidebar').classList.remove('open')});const del=document.createElement('button');del.type='button';del.className='delete-chat';del.title='Delete conversation';del.setAttribute('aria-label','Delete '+(s.title||'conversation'));del.textContent='×';del.addEventListener('click',e=>{e.stopPropagation();deleteChat(s.id)});item.append(b,del);frag.appendChild(item)});historyList.replaceChildren(frag)}
 function deleteChat(id){const target=sessions.find(s=>s.id===id);if(!target)return;if(!confirm('Delete this conversation? This cannot be undone.'))return;if(id===activeId&&busy&&activeController){activeController.abort();activeController=null;busy=false;send.disabled=false;$('stopBtn').disabled=true}sessions=sessions.filter(s=>s.id!==id);if(!sessions.length){const fresh={id:makeId(),title:'New conversation',messages:[],updated:Date.now()};sessions=[fresh];activeId=fresh.id}else if(activeId===id){activeId=sessions[0].id}persist();renderAll()}
 function decodeAnswerEntities(value){
- const box=document.createElement('textarea');
- box.innerHTML=String(value??'');
- return box.value;
-}
-function cleanAnswerSource(raw){
- let text=decodeAnswerEntities(raw).replace(/\r/g,'').replace(/[\u200B-\u200D\uFEFF]/g,'');
- const latex=s=>s
-  .replace(/\\text\s*\{([^{}]*)\}/g,'$1')
-  .replace(/\\times/g,'×').replace(/\\cdot/g,'·')
-  .replace(/\\approx/g,'≈').replace(/\\theta/g,'θ')
-  .replace(/\\degree/g,'°').replace(/\\,/g,' ')
-  .replace(/\\;/g,' ').replace(/\\!/g,'')
-  .replace(/\^\{?\\circ\}?/g,'°')
-  .replace(/\\left|\\right/g,'')
-  .replace(/\\(?![a-zA-Z])/g,'');
- text=text.replace(/\$\$([\s\S]*?)\$\$/g,(_,formula)=>'\n'+latex(formula.trim())+'\n');
- text=text.replace(/\$([^\n$]+)\$/g,(_,formula)=>latex(formula.trim()));
- text=text.replace(/^[ \t]*Copy code[ \t]*$/gim,'');
- return text.trim();
-}
-function escapeAnswerHtml(value){
+  let text=String(value??'');
+  // Decode nested entities too; some responses arrive double-escaped.
+  for(let i=0;i<3&&/&(?:amp|#\d+|#x[\da-f]+);/i.test(text);i++){
+   const box=document.createElement('textarea');
+   box.innerHTML=text;
+   const decoded=box.value;
+   if(decoded===text)break;
+   text=decoded;
+  }
+  return text;
+ }
+ function cleanAnswerSource(raw){
+  let text=decodeAnswerEntities(raw).replace(/\r\n?/g,'\n').replace(/[\u200B-\u200D\uFEFF]/g,'');
+  const latex=s=>s
+   .replace(/\\text\s*\{([^{}]*)\}/g,'$1')
+   .replace(/\\times/g,'×').replace(/\\cdot/g,'·')
+   .replace(/\\approx/g,'≈').replace(/\\theta/g,'θ')
+   .replace(/\\degree/g,'°').replace(/\\,/g,' ')
+   .replace(/\\;/g,' ').replace(/\\!/g,'')
+   .replace(/\^\{?\\circ\}?/g,'°')
+   .replace(/\\left|\\right/g,'')
+   .replace(/\\(?![a-zA-Z])/g,'');
+  text=text.replace(/\$\$([\s\S]*?)\$\$/g,(_,formula)=>'\n'+latex(formula.trim())+'\n');
+  text=text.replace(/\$([^\n$]+)\$/g,(_,formula)=>latex(formula.trim()));
+  // Remove copy-button labels appended to code or output lines.
+  text=text.replace(/[ \t]*Copy code\b[ \t]*(?=\n|$)/gi,'');
+  // A trailing backslash is a Markdown hard-break marker, not visible text.
+  text=text.replace(/\\[ \t]*(?=\n|$)/g,'');
+  return text.trim();
+ }
+ function escapeAnswerHtml(value){
  return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 function inlineAnswer(value){
@@ -654,9 +664,9 @@ async function ask(question,retry=false){
    const queueLiveRender=()=>{if(renderQueued)return;renderQueued=true;requestAnimationFrame(()=>{renderQueued=false;bubble.innerHTML=formatAnswer(answer);const nearBottom=window.innerHeight+window.scrollY>=document.body.scrollHeight-220;if(nearBottom)window.scrollTo({top:document.body.scrollHeight,behavior:'auto'})})};
    while(!done){
     const part=await reader.read();done=part.done;buffer+=decoder.decode(part.value||new Uint8Array(),{stream:!done});
-    const events=buffer.split(/\n\n/);buffer=events.pop()||'';
+    const events=buffer.split(/\r?\n\r?\n/);buffer=events.pop()||'';
     for(const event of events){
-     const line=event.split(/\n/).find(x=>x.startsWith('data:'));if(!line)continue;
+     const dataLines=event.split(/\r?\n/).filter(x=>x.startsWith('data:'));if(!dataLines.length)continue;const line=dataLines.join('\n');
      const data=line.slice(5).trim();if(data==='[DONE]'){done=true;break}
      let item;try{item=JSON.parse(data)}catch(_){continue}
      if(item.error)throw new Error(item.error);
@@ -664,7 +674,7 @@ async function ask(question,retry=false){
     }
    }
    if(buffer.trim()){
-    const line=buffer.split(/\n/).find(x=>x.startsWith('data:'));
+    const line=buffer.split(/\r?\n/).find(x=>x.startsWith('data:'));
     if(line){const data=line.slice(5).trim();if(data!=='[DONE]'){try{const item=JSON.parse(data);if(item.error)throw new Error(item.error);if(item.content)answer+=item.content}catch(e){if(e.message)throw e}}}
    }
   }else{
