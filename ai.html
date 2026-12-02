@@ -666,7 +666,7 @@ async function ask(question,retry=false){
     const part=await reader.read();done=part.done;buffer+=decoder.decode(part.value||new Uint8Array(),{stream:!done});
     const events=buffer.split(/\r?\n\r?\n/);buffer=events.pop()||'';
     for(const event of events){
-     const dataLines=event.split(/\r?\n/).filter(x=>x.startsWith('data:'));if(!dataLines.length)continue;const line=dataLines.join('\n');
+     const dataLines=event.split(/\r?\n/).filter(x=>x.startsWith('data:'));if(!dataLines.length)continue;const line='data:'+dataLines.map(x=>x.slice(5).trimStart()).join('\n');
      const data=line.slice(5).trim();if(data==='[DONE]'){done=true;break}
      let item;try{item=JSON.parse(data)}catch(_){continue}
      if(item.error)throw new Error(item.error);
