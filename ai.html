@@ -448,6 +448,10 @@ h1{ text-shadow:0 8px 35px #0005}
 .delete-chat{flex:0 0 28px;width:28px;height:28px;border:1px solid transparent;border-radius:8px;background:transparent;color:#b99a79;font-size:18px;line-height:1;cursor:pointer;opacity:.72}
 .delete-chat:hover,.delete-chat:focus-visible{opacity:1;color:#ffb4a8;background:#64202a;border-color:#a85c4a;outline:none}
 .history-entry:hover .delete-chat{opacity:1}
+
+/* Use the official Vidya Nirman mark for AI assistant identity */
+.avatar.ai-avatar{overflow:hidden;padding:3px;background:linear-gradient(145deg,#5b1b20,#2b080e);border-color:#d4af3788}
+.avatar.ai-avatar img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px}
 </style>
 </head>
 <body>
@@ -584,7 +588,7 @@ function speakAnswer(text,button){
  };
  speakNext();
 }
-function addMessage(text,role){const row=document.createElement('div');row.className='message '+(role==='user'?'user':'assistant');const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=role==='user'?'You':'✦';const bubble=document.createElement('div');bubble.className='bubble';if(role==='assistant'){
+function addMessage(text,role){const row=document.createElement('div');row.className='message '+(role==='user'?'user':'assistant');const avatar=document.createElement('div');avatar.className='avatar'+(role==='assistant'?' ai-avatar':'');if(role==='user')avatar.textContent='You';else{const logo=document.createElement('img');logo.src='logo.png';logo.alt='Vidya Nirman AI';avatar.appendChild(logo)}const bubble=document.createElement('div');bubble.className='bubble';if(role==='assistant'){
  bubble.innerHTML=formatAnswer(text);
  bubble.querySelectorAll('.answer-flashcard').forEach(card=>card.addEventListener('click',()=>{const revealed=card.classList.toggle('revealed');card.setAttribute('aria-pressed',String(revealed))}));
  bubble.querySelectorAll('pre').forEach(pre=>{const code=pre.querySelector('code');if(!code)return;const copyCode=document.createElement('button');copyCode.type='button';copyCode.className='code-copy';copyCode.textContent='Copy code';copyCode.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code.textContent);copyCode.textContent='Copied ✓'}catch(_){copyCode.textContent='Unavailable'}});pre.appendChild(copyCode)});
@@ -592,7 +596,7 @@ function addMessage(text,role){const row=document.createElement('div');row.class
 function newSession(){const s={id:makeId(),title:'New conversation',messages:[],updated:Date.now()};sessions.unshift(s);activeId=s.id;persist();renderAll();input.focus()}
 function context(){const subject=$('subject').value,topic=$('topic').value.trim();try{localStorage.setItem(CTX,JSON.stringify({subject,chapter:topic}))}catch(_){}return subject||topic?'The student is studying'+(subject?' subject: '+subject:'')+(topic?'; topic: '+topic:'')+'. Keep relevant examples and explanations aligned with this context.':'Identify the topic from the question; do not assume a chapter.'}
 function languageInstruction(){const l=$('language').value;return l==='english'?'LANGUAGE LOCK: Answer entirely in English. Do not switch to Hindi or Hinglish unless explicitly requested.':l==='hindi'?'LANGUAGE LOCK: पूरा उत्तर केवल सरल हिन्दी (देवनागरी) में दें। Roman Hindi या Hinglish का प्रयोग न करें।':'LANGUAGE LOCK: पूरा उत्तर Hinglish में दें — Hindi को Roman script में और academic terms को English में रखें। केवल English या शुद्ध हिन्दी में न बदलें।'}
-function typing(){const row=document.createElement('div');row.className='message assistant';const av=document.createElement('div');av.className='avatar';av.textContent='✦';const b=document.createElement('div');b.className='bubble';b.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';row.append(av,b);messages.appendChild(row);return row}
+function typing(){const row=document.createElement('div');row.className='message assistant';const av=document.createElement('div');av.className='avatar ai-avatar';const logo=document.createElement('img');logo.src='logo.png';logo.alt='Vidya Nirman AI';av.appendChild(logo);const b=document.createElement('div');b.className='bubble';b.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';row.append(av,b);messages.appendChild(row);return row}
 async function ask(question,retry=false){
  if(!question||busy)return;
  lastQuestion=question;
@@ -621,7 +625,7 @@ async function ask(question,retry=false){
   if(type.includes('text/event-stream')&&response.body){
    pending.remove();pending=null;
    liveRow=document.createElement('div');liveRow.className='message assistant';
-   const av=document.createElement('div');av.className='avatar';av.textContent='✦';
+   const av=document.createElement('div');av.className='avatar ai-avatar';const logo=document.createElement('img');logo.src='logo.png';logo.alt='Vidya Nirman AI';av.appendChild(logo);
    const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=' ';
    liveRow.append(av,bubble);messages.appendChild(liveRow);
    const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',done=false,renderQueued=false;
