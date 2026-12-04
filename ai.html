@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#170307"><meta name="description" content="Vidya Nirman AI — a premium learning and productivity assistant for students.">
 <title>Vidya Nirman AI 2.0</title>
 <link rel="icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -466,6 +466,29 @@ h1{ text-shadow:0 8px 35px #0005}
 .avatar.ai-avatar{overflow:hidden;padding:3px;background:linear-gradient(145deg,#5b1b20,#2b080e);border-color:#d4af3788}
 .avatar.ai-avatar img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px}
 .welcome-mark img{display:block;width:74%;height:74%;object-fit:contain;border-radius:15px;position:relative;z-index:1}
+
+/* Mobile viewport fit: keep the AI app at the device width without browser shrink-to-fit. */
+@media(max-width:800px){
+ html,body{width:100%;max-width:100%;min-width:0;margin:0;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+ .app,.main{width:100%;max-width:100%;min-width:0}
+ .main{min-height:100vh;min-height:100dvh}
+ .topbar,.content,.composer-wrap{width:100%;max-width:100%;min-width:0}
+ .content{box-sizing:border-box}
+ .welcome,.settings,.style-switcher,.study-strip,.tool-section,.messages,.composer{max-width:100%;min-width:0}
+ .settings>*{max-width:100%;min-width:0}
+ .top-actions{min-width:0}
+ .suggestions{width:100%;max-width:100%;min-width:0}
+ .message,.bubble{min-width:0}
+ .bubble{overflow-wrap:anywhere}
+ .composer textarea{min-width:0;width:100%}
+ .main:before{left:0;right:0}
+}
+@media(max-width:430px){
+ .topbar{padding-left:10px;padding-right:10px}
+ .content{padding-left:12px;padding-right:12px}
+ .composer-wrap{padding-left:10px;padding-right:10px}
+ .top-actions{max-width:calc(100vw - 118px)}
+}
 </style>
 </head>
 <body>
