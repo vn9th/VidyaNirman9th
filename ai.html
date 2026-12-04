@@ -511,7 +511,7 @@ const STORE='vn_ai2_sessions_v1',CTX='vn_vidya_ai_study_context_v1',SAVED='vn_ai
 let savedAnswers=[];try{savedAnswers=JSON.parse(localStorage.getItem(SAVED)||'[]');if(!Array.isArray(savedAnswers))savedAnswers=[]}catch(_){savedAnswers=[]}
 function applyTheme(theme){document.documentElement.dataset.theme=theme;$('themeBtn').textContent=theme==='dark'?'☀ Light':'☾ Dark';$('themeBtn').title='Switch to '+(theme==='dark'?'light':'dark')+' theme';const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='dark'?'#170307':'#f7f0e4';try{localStorage.setItem(THEME,theme)}catch(_){}}
 const initialTheme=(()=>{try{return localStorage.getItem(THEME)||'dark'}catch(_){return'dark'}})();
-let sessions=[],activeId=null,busy=false,lastQuestion='',activeMode='general',responseStyle='balanced',activeController=null,lastAssistant='';
+let sessions=[],activeId=null,busy=false,lastQuestion='',activeMode='general',responseStyle='balanced',activeController=null,activeRequestSessionId=null,lastAssistant='';
 const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 try{const saved=JSON.parse(localStorage.getItem(STORE)||'[]');if(Array.isArray(saved))sessions=saved.filter(s=>s&&Array.isArray(s.messages)).slice(0,30)}catch(_){}
 if(!sessions.length){const s={id:makeId(),title:'New conversation',messages:[],updated:Date.now()};sessions=[s];activeId=s.id}else activeId=sessions[0].id;
@@ -519,7 +519,7 @@ try{const c=JSON.parse(localStorage.getItem(CTX)||'{}');$('subject').value=c.sub
 const active=()=>sessions.find(s=>s.id===activeId)||sessions[0];
 function persist(){try{sessions.sort((a,b)=>b.updated-a.updated);localStorage.setItem(STORE,JSON.stringify(sessions.slice(0,30)))}catch(_){}}
 function renderHistory(){const term=($('historySearch')?.value||'').trim().toLowerCase();const frag=document.createDocumentFragment();sessions.filter(s=>(s.title||'').toLowerCase().includes(term)).forEach(s=>{const item=document.createElement('div');item.className='history-entry';const b=document.createElement('button');b.type='button';b.className='history-item'+(s.id===activeId?' active':'');const mark=document.createElement('span');mark.className='history-clock';mark.textContent='◷';const t=document.createElement('span');t.className='history-title';t.textContent=s.title||'New conversation';b.append(mark,t);b.addEventListener('click',()=>{if(activeId===s.id)return;activeId=s.id;renderAll();$('sidebar').classList.remove('open')});const del=document.createElement('button');del.type='button';del.className='delete-chat';del.title='Delete conversation';del.setAttribute('aria-label','Delete '+(s.title||'conversation'));del.textContent='×';del.addEventListener('click',e=>{e.stopPropagation();deleteChat(s.id)});item.append(b,del);frag.appendChild(item)});historyList.replaceChildren(frag)}
-function deleteChat(id){const target=sessions.find(s=>s.id===id);if(!target)return;if(!confirm('Delete this conversation? This cannot be undone.'))return;if(id===activeId&&busy&&activeController){activeController.abort();activeController=null;busy=false;send.disabled=false;$('stopBtn').disabled=true}sessions=sessions.filter(s=>s.id!==id);if(!sessions.length){const fresh={id:makeId(),title:'New conversation',messages:[],updated:Date.now()};sessions=[fresh];activeId=fresh.id}else if(activeId===id){activeId=sessions[0].id}persist();renderAll()}
+function deleteChat(id){const target=sessions.find(s=>s.id===id);if(!target)return;if(!confirm('Delete this conversation? This cannot be undone.'))return;if(id===activeRequestSessionId&&busy&&activeController){activeController.abort();activeController=null;activeRequestSessionId=null;busy=false;send.disabled=false;$('stopBtn').disabled=true}sessions=sessions.filter(s=>s.id!==id);if(!sessions.length){const fresh={id:makeId(),title:'New conversation',messages:[],updated:Date.now()};sessions=[fresh];activeId=fresh.id}else if(activeId===id){activeId=sessions[0].id}persist();renderAll()}
 function decodeAnswerEntities(value){
   let text=String(value??'');
   // Decode nested entities too; some responses arrive double-escaped.
@@ -675,7 +675,7 @@ async function ask(question,retry=false){
  }
  busy=true;send.disabled=true;$('stopBtn').disabled=false;
  let pending=typing(),liveRow=null;
- const controller=new AbortController();activeController=controller;
+ const controller=new AbortController();activeController=controller;activeRequestSessionId=s.id;
  const timer=setTimeout(()=>controller.abort(),90000);
  try{
   const ctx=context(),instruction=languageInstruction();
@@ -717,17 +717,17 @@ async function ask(question,retry=false){
   }
   if(!answer.trim())throw new Error('The AI service returned an empty answer. Please try again.');
   if(liveRow)liveRow.remove();else if(pending)pending.remove();
-  lastAssistant=answer;s.messages.push({role:'assistant',content:answer});s.updated=Date.now();persist();addMessage(answer,'assistant');renderHistory();
+  lastAssistant=answer;s.messages.push({role:'assistant',content:answer});s.updated=Date.now();persist();if(activeId===s.id&&sessions.some(item=>item.id===s.id))addMessage(answer,'assistant');renderHistory();
  }catch(e){
   if(liveRow)liveRow.remove();if(pending)pending.remove();
-  if(e.name==='AbortError'&&activeController===null){addMessage('Response stopped. You can ask a follow-up whenever you are ready.','assistant')}
+  if(e.name==='AbortError'&&activeController===null){if(activeId===s.id&&sessions.some(item=>item.id===s.id))addMessage('Response stopped. You can ask a follow-up whenever you are ready.','assistant')}
   else{
    const detail=e.name==='AbortError'?'The request took too long. Please try again.':(e.message||'Unable to reach the AI service.');
-   const row=addMessage('I could not complete that request. '+detail,'assistant');
-   const retryBtn=document.createElement('button');retryBtn.className='ghost-btn';retryBtn.textContent='↻ Try again';retryBtn.style.marginTop='10px';retryBtn.addEventListener('click',()=>ask(lastQuestion,true));row.querySelector('.bubble').appendChild(retryBtn);
+   if(activeId===s.id&&sessions.some(item=>item.id===s.id)){const row=addMessage('I could not complete that request. '+detail,'assistant');
+   const retryBtn=document.createElement('button');retryBtn.className='ghost-btn';retryBtn.textContent='↻ Try again';retryBtn.style.marginTop='10px';retryBtn.addEventListener('click',()=>ask(question,true));row.querySelector('.bubble').appendChild(retryBtn);}
   }
  }finally{
-  clearTimeout(timer);busy=false;activeController=null;send.disabled=false;$('stopBtn').disabled=true;input.focus();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+  clearTimeout(timer);busy=false;if(activeController===controller)activeController=null;if(activeRequestSessionId===s.id)activeRequestSessionId=null;send.disabled=false;$('stopBtn').disabled=true;if(activeId===s.id){input.focus();window.scrollTo({top:document.body.scrollHeight,behavior:'auto'});}
  }
 }
 form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q||busy)return;input.value='';input.style.height='auto';ask(q)});
