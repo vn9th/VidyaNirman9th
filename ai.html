@@ -536,7 +536,8 @@ function applyTheme(theme){document.documentElement.dataset.theme=theme;$('theme
 const initialTheme=(()=>{try{return localStorage.getItem(THEME)||'dark'}catch(_){return'dark'}})();
 let sessions=[],activeId=null,busy=false,lastQuestion='',activeMode='general',responseStyle='balanced',activeController=null,activeRequestSessionId=null,lastAssistant='';
 const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-try{const saved=JSON.parse(localStorage.getItem(STORE)||'[]');if(Array.isArray(saved))sessions=saved.filter(s=>s&&Array.isArray(s.messages)).slice(0,30)}catch(_){}
+/* Start with a fresh chat whenever the AI page is opened; keep all other preferences and saved items. */
+try{localStorage.removeItem(STORE)}catch(_){}
 if(!sessions.length){const s={id:makeId(),title:'New conversation',messages:[],updated:Date.now()};sessions=[s];activeId=s.id}else activeId=sessions[0].id;
 try{const c=JSON.parse(localStorage.getItem(CTX)||'{}');$('subject').value=c.subject||'';$('topic').value=c.chapter||''}catch(_){}
 const active=()=>sessions.find(s=>s.id===activeId)||sessions[0];
