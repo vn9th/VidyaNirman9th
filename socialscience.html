@@ -910,6 +910,7 @@ function vnSstSvgNode(parent,tag,attrs={},textValue){
  parent.appendChild(node);return node;
 }
 function vnSstBuildChapterDiagram(data){
+ const wrap=document.createElement('div');wrap.className='vnSstDiagramWrap';
  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
  svg.setAttribute('viewBox','0 0 1200 520');svg.setAttribute('role','img');
  svg.setAttribute('aria-label',data.title+'. '+data.steps.join('. '));svg.classList.add('vnSstDiagramSvg');
@@ -934,7 +935,7 @@ function vnSstBuildChapterDiagram(data){
  const label=(x,y,t,size=15,color='#f5dfaa',weight=700)=>add(art,'text',{x,y,fill:color,'font-size':size,'font-weight':weight,'text-anchor':'middle'},t);
  switch(data.kind){
   case 'lenses':
-   circle(125,110,43,'#512039');circle(245,110,43,'#512039');circle(125,230,43,'#512039');circle(245,230,43,'#512039');circle(185,170,35,'url(#vnSstGoldGrad)');
+   circle(125,110,43,'#512039');circle(245,110,43,'#512039');circle(125,230,43,'#512039');circle(245,230,43,'#512039');circle(185,170,35,'#d4af37');
    line(153,136,168,153);line(216,136,202,153);line(153,205,168,187);line(216,205,202,187);
    label(125,115,'MAP');label(245,115,'TIME');label(125,235,'POWER');label(245,235,'CHOICE');label(185,176,'ISSUE',12,'#2a0b13',900);break;
   case 'landforms':
@@ -997,7 +998,7 @@ function vnSstBuildChapterDiagram(data){
  const stageStart=400,stageY=205,stageW=166,stageH=150,gap=19;
  data.steps.forEach((step,index)=>{
   const x=stageStart+index*(stageW+gap);
-  if(index<3){line(x+stageW+3,stageY+stageH/2,x+stageW+gap-2,stageY+stageH/2,'#d9b45e',4);add(svg,'path',{d:'M'+(x+stageW+gap-12)+' '+(stageY+stageH/2-8)+' L'+(x+stageW+gap-2)+' '+(stageY+stageH/2)+' L'+(x+stageW+gap-12)+' '+(stageY+stageH/2+8),stroke:'#e5c36a','stroke-width':4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'})}
+  if(index<3){add(svg,'line',{x1:x+stageW+3,y1:stageY+stageH/2,x2:x+stageW+gap-2,y2:stageY+stageH/2,stroke:'#d9b45e','stroke-width':4,'stroke-linecap':'round'});add(svg,'path',{d:'M'+(x+stageW+gap-12)+' '+(stageY+stageH/2-8)+' L'+(x+stageW+gap-2)+' '+(stageY+stageH/2)+' L'+(x+stageW+gap-12)+' '+(stageY+stageH/2+8),stroke:'#e5c36a','stroke-width':4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'})}
   add(svg,'rect',{x,y:stageY,width:stageW,height:stageH,rx:17,fill:index===3?'#563a20':'#30101f',stroke:index===3?'#f1d17a':'#b38a49','stroke-width':2.4});
   add(svg,'circle',{cx:x+stageW/2,cy:stageY+28,r:16,fill:'url(#vnSstGoldGrad)'});
   add(svg,'text',{x:x+stageW/2,y:stageY+33,fill:'#2a0b13','font-size':14,'font-weight':900,'text-anchor':'middle'},String(index+1));
@@ -1006,7 +1007,15 @@ function vnSstBuildChapterDiagram(data){
   rows.slice(0,4).forEach((txt,i)=>add(svg,'text',{x:x+stageW/2,y:stageY+72+i*22,fill:'#fff0c4','font-size':15,'font-weight':750,'text-anchor':'middle'},txt));
  });
  add(svg,'text',{x:405,y:420,fill:'#d9bd7c','font-size':13,'font-weight':750,'letter-spacing':1},'FOLLOW THE CONNECTIONS · THEN EXPLAIN THE EVIDENCE');
- return svg;
+ wrap.append(svg);
+ const mobile=document.createElement('div');mobile.className='vnSstDiagramMobile';
+ const mobileLabel=document.createElement('div');mobileLabel.className='vnSstMobileLabel';mobileLabel.textContent='CHAPTER ILLUSTRATION';mobile.append(mobileLabel);
+ const artSvg=document.createElementNS(NS,'svg');artSvg.setAttribute('viewBox','35 145 380 395');artSvg.setAttribute('role','img');artSvg.setAttribute('aria-label',data.title+' illustration');artSvg.classList.add('vnSstMobileArt');
+ vnSstSvgNode(artSvg,'rect',{x:35,y:145,width:380,height:395,rx:18,fill:'#190711',stroke:'#d5aa4e','stroke-width':2});artSvg.append(art.cloneNode(true));mobile.append(artSvg);
+ const mobileTitle=document.createElement('h4');mobileTitle.textContent=data.title;mobile.append(mobileTitle);
+ const mobileSteps=document.createElement('div');mobileSteps.className='vnSstMobileSteps';
+ data.steps.forEach((step,index)=>{const item=document.createElement('div');item.className='vnSstMobileStep';const number=document.createElement('span');number.className='vnSstMobileNumber';number.textContent=String(index+1);const copy=document.createElement('strong');copy.textContent=step;item.append(number,copy);mobileSteps.append(item);if(index<3){const arrow=document.createElement('span');arrow.className='vnSstMobileArrow';arrow.textContent='↓';mobileSteps.append(arrow)}});
+ mobile.append(mobileSteps);wrap.append(mobile);return wrap;
 }
 function renderVnSstChapterFieldGuide(chapter){
  const data=window.VN_SST_CHAPTER_EXPANSION&&window.VN_SST_CHAPTER_EXPANSION[chapter.n];if(!data)return;
@@ -1799,4 +1808,19 @@ footer{margin-top:24px}
  #lesson .companionCard p,#lesson .companionCard li{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){#vnSstChapterFieldGuide *{scroll-behavior:auto!important}}
-</style></body></html>
+</style>
+#vnSstChapterFieldGuide .vnSstDiagramWrap{width:100%}
+#vnSstChapterFieldGuide .vnSstDiagramMobile{display:none}
+@media(max-width:760px){
+ #vnSstChapterFieldGuide .vnSstDiagramSvg{display:none}
+ #vnSstChapterFieldGuide .vnSstDiagramMobile{display:grid;gap:12px;padding:12px;background:linear-gradient(145deg,#1d0711,#12040a)}
+ #vnSstChapterFieldGuide .vnSstMobileLabel{color:#e2bd67;font-size:10px;font-weight:900;letter-spacing:.15em}
+ #vnSstChapterFieldGuide .vnSstMobileArt{display:block;width:100%;height:auto;max-height:390px;border:1px solid rgba(230,195,107,.4);border-radius:14px}
+ #vnSstChapterFieldGuide .vnSstDiagramMobile h4{margin:2px 0;color:#ffedbd;font-size:17px;line-height:1.45}
+ #vnSstChapterFieldGuide .vnSstMobileSteps{display:grid;gap:6px}
+ #vnSstChapterFieldGuide .vnSstMobileStep{display:flex;align-items:center;gap:12px;min-height:58px;padding:11px 13px;border:1px solid rgba(230,195,107,.4);border-radius:11px;background:linear-gradient(120deg,#3b1428,#1b0812)}
+ #vnSstChapterFieldGuide .vnSstMobileNumber{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:linear-gradient(120deg,#ffe9ad,#c58a2d);color:#240911;font-size:13px;font-weight:900}
+ #vnSstChapterFieldGuide .vnSstMobileStep strong{color:#fff0c4;font-size:14px;line-height:1.5}
+ #vnSstChapterFieldGuide .vnSstMobileArrow{display:block;margin:-4px 0 -4px 10px;color:#e2bd67;font-size:18px;font-weight:900;line-height:1}
+}
+</body></html>
