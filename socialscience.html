@@ -219,7 +219,7 @@ button{touch-action:manipulation} .intelTab,.researchTab,.caseTab,.adventureZone
 
 
 
-<div class="toolbar"><label class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="search" placeholder="Search all chapters, topics and concepts…" type="search"></label><div class="progress">YOUR PROGRESS <b id="progressText">0 / 15</b></div></div>
+<div class="toolbar"><label class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="search" placeholder="Search all chapters, topics and concepts…" type="search"></label><div class="progress">YOUR PROGRESS <b id="progressText">0 / 15</b></div><button class="resumeChapter" id="resumeChapter" type="button" hidden>↗ RESUME LAST CHAPTER</button></div>
 <section class="passport" aria-labelledby="passportTitle">
  <div class="passportHead"><div><h2 id="passportTitle">🏅 EXPLORER'S LEARNING PASSPORT</h2><p>Your progress saves on this device and can sync across devices when your Vidya Nirman Google sign-in and cloud sync are configured.</p></div><span class="questTag">PERSONAL ACHIEVEMENTS</span></div>
  <div class="passportStats"><div class="passportStat"><b id="passportDone">0/15</b><span>CHAPTERS MASTERED</span></div><div class="passportStat"><b id="passportBadges">0/5</b><span>BADGES EARNED</span></div><div class="passportStat"><b id="passportLevel">1</b><span>LEARNING LEVEL</span></div></div>
@@ -347,6 +347,42 @@ with check (auth.uid() = user_id);</code></pre>
  <div class="metaInfo" id="metaInfo" aria-live="polite"><h3>🏺 Ancient Settlement</h3><p>Choose a glowing location marker in the world to begin exploring.</p></div>
 </section>
 </main><footer>VIDYA NIRMAN · LEARN · INVESTIGATE · THINK · APPLY</footer>
+<script id="vn-sst-resume-feature">
+/* Resume learning: remembers the most recently opened chapter on this device. */
+(function(){
+ const key='vnSstLastChapter';
+ const button=document.getElementById('resumeChapter');
+ if(!button)return;
+ function chapterFromStorage(){
+  try{
+   const n=Number(localStorage.getItem(key));
+   return Number.isInteger(n)&&n>=1&&n<=15?n:null;
+  }catch(e){return null}
+ }
+ function refresh(){
+  const n=chapterFromStorage();
+  const chapter=Array.isArray(window.chapters)?window.chapters.find(c=>c.n===n):null;
+  if(!n||!chapter){button.hidden=true;return}
+  button.hidden=false;
+  button.textContent='↗ RESUME · CHAPTER '+String(n).padStart(2,'0');
+  button.setAttribute('aria-label','Resume chapter '+n+': '+chapter.title);
+ }
+ document.addEventListener('click',function(event){
+  const target=event.target.closest('[data-open-chapter]');
+  if(!target)return;
+  const n=Number(target.getAttribute('data-open-chapter'));
+  if(Number.isInteger(n)&&n>=1&&n<=15){
+   try{localStorage.setItem(key,String(n))}catch(e){}
+   setTimeout(refresh,0);
+  }
+ });
+ button.addEventListener('click',function(){
+  const n=chapterFromStorage();
+  if(n&&typeof window.openChapter==='function')window.openChapter(n);
+ });
+ refresh();
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth-config.js"></script>
 <script>
 
@@ -1326,4 +1362,10 @@ footer{margin-top:24px}
 @media(max-width:850px){.sstQuickNav{top:60px}.activityTiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.hero{margin:12px 0 14px;border-radius:19px;padding:34px 14px 22px}.hero h1{font-size:clamp(30px,9vw,44px)}.sstQuickNav{margin:9px -2px 16px;padding:7px;border-radius:11px}.toolbar{padding:9px}.subjects{gap:8px}.subject{min-height:102px;padding:13px}.units{gap:10px}.unit{min-height:0;padding:16px}.unit button{margin-top:10px}.room{padding:15px}.activityTiles{grid-template-columns:repeat(2,minmax(0,1fr))}.activityTile:last-child{grid-column:auto}.stat{min-width:calc(50% - 8px);text-align:center}}
 @media(prefers-reduced-motion:reduce){.unit,.subject,.partbtn,.home,.ghost,.unit button,.action{transition:none!important}.unit:hover,.subject:hover,.partbtn:hover{transform:none}}
+</style><style id="vn-sst-resume-refinement">
+.resumeChapter{flex:0 0 auto;min-height:40px;padding:10px 14px;border:1px solid rgba(230,195,107,.55);border-radius:999px;background:linear-gradient(110deg,#ffe9ad,#c58a2d);color:#26090d;font-size:9px;font-weight:900;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .18s,filter .18s}
+.resumeChapter:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.resumeChapter[hidden]{display:none}
+@media(max-width:600px){.resumeChapter{width:100%;order:3}.toolbar{align-items:stretch}.progress{align-self:center}}
+@media(prefers-reduced-motion:reduce){.resumeChapter{transition:none}}
 </style></body></html>
