@@ -1,13 +1,14 @@
-/* Vidya Nirman offline shell v5.
+/* Vidya Nirman offline shell v7.
    Network-first for fresh pages, with a safe offline fallback.
    Large media, PDFs, archives and third-party requests are not cached. */
-const CACHE = 'vidya-nirman-shell-v6';
+const CACHE = 'vidya-nirman-shell-v7';
 const CORE = [
   './',
   './index.html',
   './offline.html',
   './study-hub.html',
   './socialscience.html',
+  './sst-chapter-expansion.js',
   './dashboard.html',
   './exam-centre.html',
   './mock-exam.html',
