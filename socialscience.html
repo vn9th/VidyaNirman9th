@@ -350,29 +350,32 @@ with check (auth.uid() = user_id);</code></pre>
 <script id="vn-sst-resume-feature">
 /* Resume learning: remembers the most recently opened chapter on this device. */
 (function(){
- const key='vnSstLastChapter';
+ const key='vnSstLastChapter',titleKey='vnSstLastChapterTitle';
  const button=document.getElementById('resumeChapter');
  if(!button)return;
  function chapterFromStorage(){
-  try{
-   const n=Number(localStorage.getItem(key));
-   return Number.isInteger(n)&&n>=1&&n<=15?n:null;
-  }catch(e){return null}
+  try{const n=Number(localStorage.getItem(key));return Number.isInteger(n)&&n>=1&&n<=15?n:null}
+  catch(e){return null}
  }
  function refresh(){
   const n=chapterFromStorage();
-  const chapter=Array.isArray(window.chapters)?window.chapters.find(c=>c.n===n):null;
-  if(!n||!chapter){button.hidden=true;return}
+  if(!n){button.hidden=true;return}
+  let title='CHAPTER '+String(n).padStart(2,'0');
+  try{title=localStorage.getItem(titleKey)||title}catch(e){}
   button.hidden=false;
-  button.textContent='↗ RESUME · CHAPTER '+String(n).padStart(2,'0');
-  button.setAttribute('aria-label','Resume chapter '+n+': '+chapter.title);
+  button.textContent='↗ RESUME · '+title;
+  button.setAttribute('aria-label','Resume '+title);
  }
  document.addEventListener('click',function(event){
   const target=event.target.closest('[data-open-chapter]');
   if(!target)return;
   const n=Number(target.getAttribute('data-open-chapter'));
   if(Number.isInteger(n)&&n>=1&&n<=15){
-   try{localStorage.setItem(key,String(n))}catch(e){}
+   try{
+    localStorage.setItem(key,String(n));
+    const title=target.closest('.unit')?.querySelector('h3')?.textContent||'CHAPTER '+String(n).padStart(2,'0');
+    localStorage.setItem(titleKey,title);
+   }catch(e){}
    setTimeout(refresh,0);
   }
  });
