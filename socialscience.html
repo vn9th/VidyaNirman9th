@@ -386,7 +386,7 @@ with check (auth.uid() = user_id);</code></pre>
  refresh();
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth-config.js"></script><script src="./sst-chapter-expansion.js"></script>
 <script>
 
 /* Isolate learning panels so one faulty widget cannot disable the others. */
@@ -899,7 +899,136 @@ function renderVnSstChapterCompanion(chapter){
   reveal.addEventListener('click',()=>{model.hidden=!model.hidden;reveal.textContent=model.hidden?'SHOW MODEL ANALYSIS':'HIDE MODEL ANALYSIS';if(!model.hidden)model.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
   host.append(source);
  }
- const lessonHost=$('lesson');lessonHost.insertBefore(host,lessonHost.children[1]||null);
+ const lessonHost=$('lesson');lessonHost.appendChild(host);
+}
+
+
+function vnSstSvgNode(parent,tag,attrs={},textValue){
+ const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,String(value)));
+ if(textValue!==undefined)node.textContent=String(textValue);
+ parent.appendChild(node);return node;
+}
+function vnSstBuildChapterDiagram(data){
+ const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+ svg.setAttribute('viewBox','0 0 1200 520');svg.setAttribute('role','img');
+ svg.setAttribute('aria-label',data.title+'. '+data.steps.join('. '));svg.classList.add('vnSstDiagramSvg');
+ const add=(p,t,a={},v)=>vnSstSvgNode(p,t,a,v);
+ const defs=add(svg,'defs');
+ const grad=add(defs,'linearGradient',{id:'vnSstGoldGrad',x1:'0',x2:'1',y1:'0',y2:'1'});
+ add(grad,'stop',{offset:'0%','stop-color':'#fff0b7'});add(grad,'stop',{offset:'55%','stop-color':'#e0b64c'});add(grad,'stop',{offset:'100%','stop-color':'#a96d22'});
+ const bg=add(svg,'linearGradient',{id:'vnSstBgGrad',x1:'0',x2:'1',y1:'0',y2:'1'});
+ add(bg,'stop',{offset:'0%','stop-color':'#371020'});add(bg,'stop',{offset:'100%','stop-color':'#10030a'});
+ add(svg,'rect',{x:0,y:0,width:1200,height:520,rx:24,fill:'url(#vnSstBgGrad)'});
+ add(svg,'circle',{cx:160,cy:240,r:175,fill:'#e0b64c',opacity:'.045'});
+ add(svg,'rect',{x:22,y:22,width:1156,height:476,rx:19,fill:'none',stroke:'#dfb957','stroke-opacity':'.25','stroke-width':2});
+ add(svg,'text',{x:52,y:59,fill:'#e9c976','font-size':14,'font-weight':800,'letter-spacing':3},'VISUAL MODEL');
+ add(svg,'text',{x:52,y:88,fill:'#fff0c2','font-size':22,'font-weight':800},data.title);
+ add(svg,'rect',{x:42,y:111,width:325,height:348,rx:18,fill:'#190711',stroke:'#d5aa4e','stroke-opacity':'.55','stroke-width':2});
+ add(svg,'text',{x:65,y:143,fill:'#d9ba73','font-size':12,'font-weight':800,'letter-spacing':2},'CHAPTER ILLUSTRATION');
+ const art=add(svg,'g',{transform:'translate(55 158)'});
+ const line=(x1,y1,x2,y2,color='#d8b45d',width=5,dash)=>add(art,'line',{x1,y1,x2,y2,stroke:color,'stroke-width':width,'stroke-linecap':'round',...(dash?{'stroke-dasharray':dash}:{})});
+ const circle=(cx,cy,r,fill='#e6bf62',stroke='#fff0b7',width=3)=>add(art,'circle',{cx,cy,r,fill,stroke,'stroke-width':width});
+ const rect=(x,y,w,h,fill='#4b1a2c',stroke='#d8b45d',rx=10)=>add(art,'rect',{x,y,width:w,height:h,rx,fill,stroke,'stroke-width':3});
+ const path=(d,stroke='#e6bf62',width=5,fill='none')=>add(art,'path',{d,stroke,'stroke-width':width,fill,'stroke-linecap':'round','stroke-linejoin':'round'});
+ const label=(x,y,t,size=15,color='#f5dfaa',weight=700)=>add(art,'text',{x,y,fill:color,'font-size':size,'font-weight':weight,'text-anchor':'middle'},t);
+ switch(data.kind){
+  case 'lenses':
+   circle(125,110,43,'#512039');circle(245,110,43,'#512039');circle(125,230,43,'#512039');circle(245,230,43,'#512039');circle(185,170,35,'url(#vnSstGoldGrad)');
+   line(153,136,168,153);line(216,136,202,153);line(153,205,168,187);line(216,205,202,187);
+   label(125,115,'MAP');label(245,115,'TIME');label(125,235,'POWER');label(245,235,'CHOICE');label(185,176,'ISSUE',12,'#2a0b13',900);break;
+  case 'landforms':
+   path('M5 230 L72 120 L115 170 L178 75 L260 190 L312 120 L340 230 Z','#d9b45f',4,'#68402f');
+   path('M20 285 C85 260 90 310 150 280 S245 255 330 305','#65b8d3',13,'none');path('M20 302 C85 277 90 327 150 297 S245 272 330 322','#b0e1e8',3,'none');
+   circle(275,55,25,'#f2cf6e','#fff0b7',2);label(176,360,'UPLIFT · EROSION · DEPOSITION',12);break;
+  case 'atmosphere':
+   [0,1,2,3].forEach(i=>rect(12,35+i*64,310,49,['#6d3850','#456a8a','#375d75','#493d70'][i],'#b9a0b8',8));
+   circle(62,62,19,'#ffe4a0','#fff3cc',2);path('M95 70 Q120 40 144 70 Q165 50 184 75','#e3e6ef',4,'none');
+   label(235,65,'TROPOSPHERE',12);label(235,129,'STRATOSPHERE',12);label(235,193,'MESOSPHERE',12);label(235,257,'THERMOSPHERE',12);break;
+  case 'archaeology':
+   [0,1,2,3].forEach(i=>rect(15,55+i*62,305,48,['#9b7454','#80583e','#63412f','#442e2a'][i],'#d1aa71',6));
+   rect(65,84,65,20,'#b7a27e','#f0dfb0',4);path('M180 110 L228 80 L246 94 L198 124 Z','#f2d694',4,'#9c7845');
+   circle(271,83,8,'#e5ca94');label(170,335,'LAYER · OBJECT · CONTEXT',13);break;
+  case 'network':
+   const pts=[[45,80],[165,55],[285,95],[65,220],[180,180],[295,235],[180,305]];
+   [[0,1],[1,2],[0,3],[1,4],[2,5],[3,4],[4,5],[4,6],[5,6]].forEach(([a,b])=>line(pts[a][0],pts[a][1],pts[b][0],pts[b][1],'#b99955',3));
+   pts.forEach((p,i)=>{circle(p[0],p[1],i===4?26:19,i===4?'#d4a73f':'#563048');label(p[0],p[1]+4,['R','F','T','V','S','M','P'][i],12)});break;
+  case 'pillars':
+   rect(45,55,260,54,'#6d4050','#e9c977',9);path('M25 115 L325 115 L295 145 L55 145 Z','#e4c06c',3,'#63354a');
+   [70,130,190,250].forEach(x=>{rect(x,150,30,125,'#735168','#e9c977',6);path('M'+(x-8)+' 280 L'+(x+38)+' 280 L'+(x+48)+' 300 L'+(x-18)+' 300 Z','#e9c977',3,'#573043')});
+   rect(30,310,290,28,'#ad813b','#f0d58c',5);label(175,35,'PUBLIC AUTHORITY',14);break;
+  case 'ballot':
+   [65,160,255].forEach(x=>{circle(x,68,18,'#e7c7ae','#f5e6cd',2);path('M'+(x-28)+' 135 Q'+x+' 82 '+(x+28)+' 135','#bc8d74',10,'none')});
+   rect(105,183,150,105,'#633247','#ebc86d',10);rect(125,165,110,25,'#d0a648','#f7e3a0',4);
+   path('M155 120 L190 156 L215 119','#fff0bf',6,'none');label(180,330,'PRIVATE CHOICE',14);break;
+  case 'choice':
+   circle(175,62,30,'#d6a945');line(175,92,175,135);line(175,135,85,195);line(175,135,265,195);line(85,195,85,240);line(265,195,265,240);
+   rect(30,245,110,58,'#4b2639','#d8b45d',8);rect(210,245,110,58,'#4b2639','#d8b45d',8);
+   label(85,278,'OPTION A',12);label(265,278,'OPTION B',12);circle(85,335,9,'#e8c76d');circle(265,335,9,'#e8c76d');label(175,370,'TRADE-OFF',14);break;
+  case 'market':
+   line(45,310,320,310,'#e6d5b5',4);line(45,310,45,40,'#e6d5b5',4);
+   path('M70 70 Q130 170 285 280','#78b8dc',8,'none');path('M70 280 Q155 200 285 70','#edbb55',8,'none');
+   circle(178,178,10,'#fff0b7');line(178,178,178,310,'#fff0b7',2,'7 7');line(45,178,178,178,'#fff0b7',2,'7 7');
+   label(180,350,'PRICE & QUANTITY',13);break;
+  case 'ocean':
+   rect(10,48,315,90,'#286080','#83c5db',5);rect(10,138,315,95,'#174461','#579ab6',5);rect(10,233,315,95,'#102b45','#436b91',5);
+   circle(55,40,22,'#f5d36f','#fff0b7',2);path('M100 105 Q130 70 160 105 Q190 135 220 105 Q250 75 285 105','#d8f4e9',4,'none');
+   path('M80 187 Q105 160 130 187 Q155 214 180 187','#ffcf77',5,'none');circle(245,185,13,'#ffcf77','#fff0b7',2);label(168,300,'LIGHT · LIFE · DEPTH',12);break;
+  case 'web':
+   const nodes=[[55,60],[165,50],[280,70],[90,180],[225,185],[155,300]];
+   [[0,3],[1,3],[1,4],[2,4],[3,5],[4,5],[0,1],[1,2]].forEach(([a,b])=>line(nodes[a][0],nodes[a][1],nodes[b][0],nodes[b][1],'#9dba78',3));
+   nodes.forEach((p,i)=>circle(p[0],p[1],i===5?24:18,['#e9ca70','#b3c986','#e5ad65','#6a9b63','#8eae64','#b6a17a'][i],'#e8e0b5',2));
+   label(155,360,'FOOD WEB & NUTRIENT CYCLE',12);break;
+  case 'timeline':
+   line(35,190,330,190,'#e5c36a',6);[55,145,235,315].forEach((x,i)=>{circle(x,190,16,i===3?'#f2d477':'#5a2e43');line(x,174,x,110+(i%2)*30,'#e2c26e',3);rect(x-31,55+(i%2)*30,62,38,'#4a2337','#d7b25d',6);label(x,79+(i%2)*30,['CHANGE','CHOICE','ACTION','MEMORY'][i],8)});label(180,275,'TIME AND RESPONSE',14);break;
+  case 'cycle':
+   const cp=[[175,55],[285,160],[175,275],[65,160]];
+   cp.forEach((p,i)=>{circle(p[0],p[1],33,'#55283e');label(p[0],p[1]+4,['DEFINE','DESIGN','DELIVER','REVIEW'][i],10)});
+   path('M210 55 Q280 55 300 125','#e6bf62',6);path('M300 195 Q300 255 210 278','#e6bf62',6);path('M140 278 Q55 260 50 195','#e6bf62',6);path('M50 125 Q65 60 140 55','#e6bf62',6);break;
+  case 'budget':
+   label(170,45,'PLAN YOUR MONEY',15);rect(35,75,270,45,'#68415a','#e5bf67',7);
+   [0,1,2].forEach(i=>rect(45+i*88,150,72,130,['#7c5370','#957345','#477e70'][i],'#e4c06c',6));
+   rect(45,300,245,28,'#d4af37','#ffe8a8',5);label(170,360,'NEEDS · GOALS · SAFETY',12);break;
+  case 'startup':
+   circle(65,85,34,'#5e3150');circle(285,85,34,'#5e3150');circle(285,260,34,'#5e3150');circle(65,260,34,'#5e3150');
+   label(65,90,'NEED',13);label(285,90,'IDEA',13);label(285,265,'TEST',13);label(65,265,'LEARN',13);
+   path('M100 85 L245 85 M285 120 L285 220 M250 260 L105 260 M65 220 L65 120','#e7c56c',5);label(175,175,'IMPROVE',15);circle(175,175,49,'none','#e7c56c',3);break;
+ }
+ const stageStart=400,stageY=205,stageW=166,stageH=150,gap=19;
+ data.steps.forEach((step,index)=>{
+  const x=stageStart+index*(stageW+gap);
+  if(index<3){line(x+stageW+3,stageY+stageH/2,x+stageW+gap-2,stageY+stageH/2,'#d9b45e',4);add(svg,'path',{d:'M'+(x+stageW+gap-12)+' '+(stageY+stageH/2-8)+' L'+(x+stageW+gap-2)+' '+(stageY+stageH/2)+' L'+(x+stageW+gap-12)+' '+(stageY+stageH/2+8),stroke:'#e5c36a','stroke-width':4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'})}
+  add(svg,'rect',{x,y:stageY,width:stageW,height:stageH,rx:17,fill:index===3?'#563a20':'#30101f',stroke:index===3?'#f1d17a':'#b38a49','stroke-width':2.4});
+  add(svg,'circle',{cx:x+stageW/2,cy:stageY+28,r:16,fill:'url(#vnSstGoldGrad)'});
+  add(svg,'text',{x:x+stageW/2,y:stageY+33,fill:'#2a0b13','font-size':14,'font-weight':900,'text-anchor':'middle'},String(index+1));
+  const words=String(step).split(/\s+/);let rows=[],row='';
+  words.forEach(word=>{if((row+' '+word).trim().length>17&&row){rows.push(row);row=word}else row=(row+' '+word).trim()});if(row)rows.push(row);
+  rows.slice(0,4).forEach((txt,i)=>add(svg,'text',{x:x+stageW/2,y:stageY+72+i*22,fill:'#fff0c4','font-size':15,'font-weight':750,'text-anchor':'middle'},txt));
+ });
+ add(svg,'text',{x:405,y:420,fill:'#d9bd7c','font-size':13,'font-weight':750,'letter-spacing':1},'FOLLOW THE CONNECTIONS · THEN EXPLAIN THE EVIDENCE');
+ return svg;
+}
+function renderVnSstChapterFieldGuide(chapter){
+ const data=window.VN_SST_CHAPTER_EXPANSION&&window.VN_SST_CHAPTER_EXPANSION[chapter.n];if(!data)return;
+ const host=document.createElement('section');host.id='vnSstChapterFieldGuide';host.className='vnChapterFieldGuide';host.setAttribute('aria-label','Chapter visual learning guide');
+ const top=document.createElement('div');top.className='vnFieldTop';
+ const eyebrow=document.createElement('span');eyebrow.className='vnFieldEyebrow';eyebrow.textContent='VIDYA NIRMAN · CHAPTER FIELD GUIDE · CHAPTER '+String(chapter.n).padStart(2,'0');
+ const title=document.createElement('h3');title.textContent=data.question;
+ const intro=document.createElement('p');intro.textContent=data.intro;
+ top.append(eyebrow,title,intro);host.append(top);
+ const figure=document.createElement('figure');figure.className='vnFieldFigure';figure.append(vnSstBuildChapterDiagram(data.diagram));
+ const caption=document.createElement('figcaption');caption.textContent=data.diagram.subtitle+' '+data.diagram.insight;figure.append(caption);host.append(figure);
+ const lower=document.createElement('div');lower.className='vnFieldLower';
+ const mistake=document.createElement('article');mistake.className='vnFieldCard vnFieldMisconception';
+ const mistakeTag=document.createElement('span');mistakeTag.className='vnFieldCardTag';mistakeTag.textContent='THINK CLEARLY';
+ const mistakeTitle=document.createElement('h4');mistakeTitle.textContent='A common misunderstanding to avoid';
+ const mistakeBody=document.createElement('p');mistakeBody.textContent=data.misconception;mistake.append(mistakeTag,mistakeTitle,mistakeBody);
+ const task=document.createElement('article');task.className='vnFieldCard vnFieldTask';
+ const taskTag=document.createElement('span');taskTag.className='vnFieldCardTag';taskTag.textContent='APPLY THE IDEA';
+ const taskTitle=document.createElement('h4');taskTitle.textContent='Your chapter investigation';
+ const taskBody=document.createElement('p');taskBody.textContent=data.diagram.task;task.append(taskTag,taskTitle,taskBody);
+ lower.append(mistake,task);host.append(lower);
+ const lesson=document.getElementById('lesson');if(lesson)lesson.insertBefore(host,lesson.children[1]||null);
 }
 
 function openChapter(n){
@@ -911,7 +1040,8 @@ function openChapter(n){
   $('roomLabel').textContent='CHAPTER '+String(c.n).padStart(2,'0')+' · '+c.subject.toUpperCase()+' · PART '+c.part;
   $('roomTitle').textContent=c.title;
   /* Prepare the chapter sections before using their count in the interface. */
-  const sections=[...(Array.isArray(c.sections)?c.sections:[]),...((chapterExtensions&&chapterExtensions[n])||[]),...((advancedChapterNotes&&advancedChapterNotes[n])||[]),...((vnSstDeepLessons&&vnSstDeepLessons[n])||[])];
+  const expansion=window.VN_SST_CHAPTER_EXPANSION&&window.VN_SST_CHAPTER_EXPANSION[n];
+  const sections=[...(Array.isArray(c.sections)?c.sections:[]),...((chapterExtensions&&chapterExtensions[n])||[]),...((advancedChapterNotes&&advancedChapterNotes[n])||[]),...((vnSstDeepLessons&&vnSstDeepLessons[n])||[]),...((expansion&&expansion.lessons)||[]).map(x=>[x.title,x.body])];
   $('chaptermeta').innerHTML='<span class="pill">'+c.subject+'</span><span class="pill">'+sections.length+' guided learning sections</span><span class="pill vnNewGuidePill">✦ NEW CHAPTER LEARNING GUIDE</span><span class="pill">Concept toolkit</span><span class="pill">Application activity</span>';
 
   /* Render the essential lesson first. Optional features must never block it. */
@@ -921,6 +1051,7 @@ function openChapter(n){
    return '<h3 style="margin-top:18px">'+(i+1)+'. '+section[0]+'</h3><p>'+section[1]+'</p>';
   }).join('')+'<div class="idea"><b>CORE UNDERSTANDING</b><br>'+c.desc+'</div><h3 style="margin-top:18px">CHAPTER CHECK</h3>'+((c.check||[]).map((q,i)=>'<div class="activity"><b>Q'+(i+1)+'. '+q+'</b><p>Think through the idea and explain your answer in your own words. Use the chapter sections to support your reasoning.</p></div>').join(''));
 
+  renderVnSstChapterFieldGuide(c);
   renderVnSstChapterCompanion(c);
 
   /* Comic story: clear three-beat scene, named speakers and readable speech bubbles. */
@@ -1627,4 +1758,45 @@ footer{margin-top:24px}
 #vnSstChapterCompanion .companionHeading h3{font-size:clamp(14px,2vw,17px)}
 #vnSstChapterCompanion .companionCard{background-color:rgba(10,2,6,.62)}
 @media(max-width:600px){#vnSstChapterCompanion:before{top:8px;right:9px}}
+</style>
+<style id="vn-sst-premium-chapter-rebuild">
+#vnSstChapterFieldGuide{display:grid;gap:18px;grid-column:1/-1;width:100%;margin:20px 0 26px;padding:clamp(16px,2.3vw,28px);border:1px solid rgba(255,220,133,.68);border-radius:22px;background:radial-gradient(ellipse at 8% 0%,rgba(212,175,55,.14),transparent 38%),linear-gradient(145deg,#35101f 0%,#17050d 58%,#100309 100%);box-shadow:0 18px 46px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.05)}
+#vnSstChapterFieldGuide .vnFieldTop{max-width:1000px}
+#vnSstChapterFieldGuide .vnFieldEyebrow{display:inline-block;color:#f0d17b;font-size:11px;font-weight:900;letter-spacing:.16em}
+#vnSstChapterFieldGuide .vnFieldTop h3{margin:12px 0 8px;color:#fff0c6;font-size:clamp(22px,3vw,34px);line-height:1.25;letter-spacing:-.02em}
+#vnSstChapterFieldGuide .vnFieldTop p{margin:0;color:#e5d4bd;font-size:16px;line-height:1.8;max-width:850px}
+#vnSstChapterFieldGuide .vnFieldFigure{margin:0;overflow:hidden;border:1px solid rgba(230,195,107,.45);border-radius:18px;background:#13050c}
+#vnSstChapterFieldGuide .vnSstDiagramSvg{display:block;width:100%;height:auto;min-height:280px}
+#vnSstChapterFieldGuide figcaption{padding:14px 17px;border-top:1px solid rgba(230,195,107,.22);color:#e5d4bd;font-size:14px;line-height:1.8;background:rgba(6,2,5,.45)}
+#vnSstChapterFieldGuide .vnFieldLower{display:grid;grid-template-columns:1fr 1.35fr;gap:14px}
+#vnSstChapterFieldGuide .vnFieldCard{min-width:0;padding:18px;border:1px solid rgba(230,195,107,.28);border-radius:15px;background:rgba(8,2,6,.48)}
+#vnSstChapterFieldGuide .vnFieldCardTag{color:#e2bd67;font-size:10px;font-weight:900;letter-spacing:.16em}
+#vnSstChapterFieldGuide .vnFieldCard h4{margin:8px 0;color:#ffedbd;font-size:18px;line-height:1.4}
+#vnSstChapterFieldGuide .vnFieldCard p{margin:0;color:#e8d8c4;font-size:15px;line-height:1.85}
+#vnSstChapterFieldGuide .vnFieldMisconception{border-left:4px solid #d3a94c}
+#vnSstChapterFieldGuide .vnFieldTask{border-left:4px solid #70b99a;background:linear-gradient(130deg,rgba(22,76,58,.24),rgba(8,2,6,.5))}
+#lesson>h3:first-child{font-size:clamp(19px,2.1vw,24px);color:#ffe9ae;letter-spacing:.04em}
+#lesson>h3:not(:first-child){font-size:clamp(17px,1.8vw,21px);line-height:1.4;color:#f5dfa7}
+#lesson>p,#lesson>div:not(.chapterCompanion):not(.vnChapterFieldGuide) p{font-size:15px;line-height:1.95;color:#eee0cf}
+#lesson .chapterCompanion{margin-top:30px;padding:22px;border-color:rgba(230,195,107,.32);background:linear-gradient(145deg,rgba(54,15,30,.56),rgba(17,4,10,.78))}
+#lesson .companionEyebrow{font-size:10px}
+#lesson .companionHeading h3{font-size:19px}
+#lesson .companionCard{padding:18px}
+#lesson .companionCard h4{font-size:16px;line-height:1.5}
+#lesson .companionCard p,#lesson .companionCard li{font-size:14px;line-height:1.85}
+#lesson .methodDiagram{display:none!important}
+#lesson .methodWorked li{font-size:14px;line-height:1.9}
+#lesson .methodPrompt,#lesson .methodExtract,#lesson .methodAnswer p,#lesson .methodModel p{font-size:14px;line-height:1.85}
+#lesson .methodSourceTag{font-size:9px}
+@media(max-width:760px){
+ #vnSstChapterFieldGuide{padding:14px;border-radius:16px}
+ #vnSstChapterFieldGuide .vnSstDiagramSvg{min-height:0}
+ #vnSstChapterFieldGuide .vnFieldLower{grid-template-columns:1fr}
+ #vnSstChapterFieldGuide .vnFieldTop p{font-size:14px}
+ #vnSstChapterFieldGuide figcaption{font-size:13px;padding:12px}
+ #vnSstChapterFieldGuide .vnFieldCard p{font-size:14px}
+ #lesson>p,#lesson>div:not(.chapterCompanion):not(.vnChapterFieldGuide) p{font-size:14px}
+ #lesson .companionCard p,#lesson .companionCard li{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#vnSstChapterFieldGuide *{scroll-behavior:auto!important}}
 </style></body></html>
