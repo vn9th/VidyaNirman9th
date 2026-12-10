@@ -691,6 +691,160 @@ function renderVisual(n,mode='map'){
 }
 function renderChapterTest(n){const qs=chapterTests[n]||[];const host=$('chapterTestQuestions');host.innerHTML='';let answered=0,score=0;qs.forEach((q,qi)=>{const wrap=document.createElement('div');wrap.className='testQ';const title=document.createElement('strong');title.textContent=(qi+1)+'. '+q[0];wrap.append(title);const feedback=document.createElement('div');feedback.className='testExplain';q[1].forEach((option,oi)=>{const b=document.createElement('button');b.className='testOption';b.textContent=String.fromCharCode(65+oi)+'. '+option;b.onclick=()=>{if(b.disabled)return;answered++;if(oi===q[2])score++;wrap.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('correct')});if(oi!==q[2])b.classList.add('wrong');feedback.textContent=(oi===q[2]?'Correct. ':'Review this idea. ')+q[3];$('chapterTestScore').textContent=score+' / '+answered+' correct · '+(qs.length-answered)+' remaining'};wrap.append(b)});wrap.append(feedback);host.append(wrap)});$('chapterTestScore').textContent='0 / '+qs.length+' answered';$('resetChapterTest').onclick=()=>renderChapterTest(n)}
 const comicStories=[["The Four Lenses","Asha: Why do we need so many Social Science subjects?","Kabir: Imagine our town builds a bridge. Geography studies the river, History asks how the town changed, Civics asks who decides, and Economics studies the cost.","Teacher: Put the four views together and the whole story becomes clearer.","One event can be understood through four connected lenses."],["The Hill That Changed","Asha: This hill looks different after the monsoon!","Kabir: Rainwater, rivers and gravity slowly wear rock down and carry the material elsewhere.","A local geographer: Weathering breaks rock, erosion moves it, and deposition lays it down.","Earth's surface changes through connected natural processes."],["A Day in the Atmosphere","Kabir: It was sunny at breakfast, cloudy at lunch. Is that climate?","Asha: No! That's weather. Climate is the usual pattern measured over many years.","Teacher: Temperature, air pressure, winds and moisture help shape weather and climate.","Weather is short-term; climate describes long-term patterns."],["Clues from the Cave","Asha: What can an old stone tool tell us?","Kabir: How early people made tools, found food and adapted to their surroundings.","Archaeologist: We compare tools, bones, art and sites carefully. Each clue has limits.","Evidence helps us reconstruct early human life."],["A Trading Town Long Ago","Kabir: Why did this old town grow near a river?","Asha: Water, fertile land and travel routes helped people farm and trade.","Grandmother: Over centuries, kingdoms, towns, beliefs and trade networks changed across regions.","Societies before 1000 CE developed through interaction and change."],["The Class Council","Asha: Should only the monitor make every class decision?","Kabir: In a democracy, people have a voice and decisions need rules and accountability.","Teacher: Participation, equality, rights and institutions all matter.","Democracy is more than voting; it includes participation and accountability."],["The School Election","Kabir: How can our class choose a representative fairly?","Asha: Give everyone a vote, share clear choices and count votes transparently.","Teacher: Fair elections need participation, choice, rules and trust.","Elections let people choose representatives peacefully."],["The Pocket-Money Puzzle","Asha: I have enough money for either a book or a game.","Kabir: If you choose the book, the game is your next-best alternative given up.","Teacher: That's opportunity cost. Limited resources make choices necessary.","Every choice has a cost: the best alternative not chosen."],["Why Did the Price Change?","Kabir: The mango price rose at the market. Why?","Asha: Maybe fewer mangoes arrived while many people wanted them.","Shopkeeper: Supply, demand, costs and competition all influence market prices.","Prices respond to changing demand and supply."],["A Message from the Coast","Asha: Why do fishing communities watch the sea so closely?","Kabir: Oceans influence climate, support food webs and provide livelihoods and transport.","Marine scientist: Currents, habitats and careful use of resources affect ocean life.","Oceans connect ecosystems, climate and human communities."],["The School Garden","Kabir: Why do butterflies, birds and insects matter in a garden?","Asha: They are part of food webs and help keep ecosystems functioning.","Gardener: Protecting habitats, soil, water and species supports biodiversity.","Life on Earth depends on interconnected ecosystems."],["A Story of Resistance","Asha: Why do people in history resist powerful rulers?","Kabir: Communities may defend their rights, land, beliefs or ways of life.","Historian: We study different voices and evidence to understand resistance and resilience.","History includes both power and the ways people respond to it."],["The Broken Footpath","Kabir: Our neighbourhood needs a safer footpath. Who can help?","Asha: Public policy turns shared problems into plans, rules and public services.","Councillor: Good policy needs evidence, public participation, budgets and review.","Public policy connects community needs with government action."],["Plan the Savings","Asha: I want to save for a bicycle. Where do I start?","Kabir: Set a goal, track income and spending, and plan regular savings.","Parent: Compare needs and wants, keep some money for unexpected costs, and make informed choices.","A simple budget helps people plan and manage money."],["The Startup Idea","Kabir: Our school canteen wastes lots of paper cups. Can we solve it?","Asha: Let's understand the problem, ask users, test a reusable-cup idea and improve it.","Mentor: A startup creates value, but it must consider costs, customers and impact.","Entrepreneurship turns a tested idea into useful value."]];
+/* Expanded chapter curriculum: additional explanatory lessons for all 15 chapters. */
+const vnSstDeepLessons = {
+  "1": [
+    [
+      "How Social Science knowledge is produced",
+      "A social-science investigation usually begins with a clear, answerable question. The researcher then chooses suitable evidence: maps for spatial patterns, records for historical change, interviews for lived experience, surveys for wider trends, or statistics for comparison. The evidence must be checked for date, origin, method and missing voices. Researchers organise what they find, compare explanations and communicate a conclusion. A conclusion should not claim more than the evidence supports. New evidence can lead to a revised explanation."
+    ],
+    [
+      "Using the four disciplines together",
+      "Consider the question: why do some communities face water shortages? Geography examines rainfall, rivers, groundwater and land use. History traces how dams, canals and settlements developed. Political Science asks how water is governed, who participates in decisions and how access is regulated. Economics studies scarcity, infrastructure costs, incentives and competing uses. Combining these perspectives reveals that a complex issue rarely has one cause or one solution. It also helps citizens evaluate proposals using evidence rather than slogans."
+    ]
+  ],
+  "2": [
+    [
+      "Internal and external forces shaping landforms",
+      "The surface of Earth changes through forces operating below and above the crust. Internal forces include tectonic movement, folding, faulting and volcanic activity; they can build mountains, uplift plateaus and create basins. External forces include weathering, erosion, transportation and deposition by rivers, wind, glaciers and waves. These processes work over different timescales, from sudden events to gradual change over thousands or millions of years. A landscape is therefore the result of interacting processes, not a fixed background."
+    ],
+    [
+      "Rivers as agents of change",
+      "A river can erode its bed and banks, carry sediment and deposit material when its speed or energy decreases. In upper courses, steep gradients often encourage vertical erosion and narrow valleys. Further downstream, meanders may develop as erosion and deposition reshape bends. Near a river mouth, deposited sediment can build a delta where conditions allow. Floodplains can provide fertile soils and support settlement, but building in flood-prone areas increases exposure. Understanding river processes helps communities plan land use and reduce risk."
+    ]
+  ],
+  "3": [
+    [
+      "The atmosphere as a system",
+      "The atmosphere is a mixture of gases held around Earth by gravity. Its layers differ in temperature and other characteristics. Most clouds and everyday weather occur in the troposphere. The stratosphere contains the ozone layer, which absorbs much of the Sun’s harmful ultraviolet radiation. Uneven heating of Earth’s surface creates differences in air pressure; air moves from higher towards lower pressure, producing wind. Water vapour, dust and temperature influence cloud formation and precipitation."
+    ],
+    [
+      "Reading climate information",
+      "Weather describes atmospheric conditions over a short period, while climate describes long-term patterns and averages. Climate graphs often show monthly temperature and precipitation, helping readers compare seasons and regions. A hot month does not by itself prove that a place has a hot climate, and one unusual storm does not establish a long-term trend. Reliable climate interpretation uses long records, consistent measurement methods and attention to natural variability as well as human influence."
+    ]
+  ],
+  "4": [
+    [
+      "How archaeologists investigate early communities",
+      "Archaeologists study material remains such as tools, pottery, bones, buildings and food traces. The location of an object matters: its layer, nearby objects and relationship to a settlement can help establish context. Dating methods may estimate how old materials are, while careful comparison helps identify patterns in technology, diet and exchange. Evidence is incomplete because many objects decay or have not been discovered. Archaeologists therefore distinguish what the evidence shows from what remains a reasonable but uncertain interpretation."
+    ],
+    [
+      "From mobile life to settled communities",
+      "Early humans adapted to different environments by developing tools, learning about plants and animals, and sharing knowledge. In some regions, communities gradually cultivated crops and domesticated animals. Food production could support more permanent settlements and population growth, but it also brought new demands: storing food, managing land and water, and organising work. This change did not happen everywhere at the same time or in one simple sequence. Different communities followed varied paths shaped by local environments and choices."
+    ]
+  ],
+  "5": [
+    [
+      "Understanding states and social organisation",
+      "A state is a political organisation that exercises authority over a territory and population through institutions, rules and systems of administration. Historical states varied in how power was shared, how taxes were collected and how disputes were settled. Rulers depended on officials, local leaders, soldiers, farmers, craft workers and traders in different ways. Studying inscriptions, coins, buildings and written records can reveal these relationships, but each source reflects the perspective and purpose of its creator."
+    ],
+    [
+      "Trade, towns and cultural exchange",
+      "Markets and trade routes connected settlements across regions. Traders moved goods such as textiles, metals, spices and crafted objects, while ideas, languages, technologies and artistic styles also travelled. Towns could grow around administrative centres, ports, religious institutions or craft production. Exchange created opportunities but did not benefit everyone equally; access to land, status and political power shaped people's experiences. Historical accounts become stronger when they consider ordinary workers and communities as well as rulers and major events."
+    ]
+  ],
+  "6": [
+    [
+      "Core principles of democracy",
+      "Democracy is more than holding an election. It requires meaningful participation, political equality, the rule of law, protection of rights and public accountability. Citizens need access to information and the freedom to discuss public issues. Institutions should limit arbitrary power and provide ways to question decisions. Democratic systems differ across countries, but a useful test is whether people can influence government peacefully and whether leaders can be held responsible under fair rules."
+    ],
+    [
+      "Why disagreement matters",
+      "People in a democracy may disagree because they have different experiences, interests and priorities. Public debate allows competing claims to be examined and decisions to be explained. A healthy discussion uses reasons and evidence, listens to affected groups and avoids threats or discrimination. Majority decisions are important, but they should not remove the basic rights of minorities. Participation can include voting, public meetings, petitions, community work and respectful engagement with representatives."
+    ]
+  ],
+  "7": [
+    [
+      "The stages of an election",
+      "An election generally involves defining constituencies, preparing voter lists, announcing candidates, campaigning, voting, counting and declaring results. Rules establish who can contest, how campaigns are conducted and how votes are recorded. Clear procedures help people understand the process and identify irregularities. The exact arrangements differ by country and level of government, so students should use the rules that apply to the election being studied."
+    ],
+    [
+      "Fairness and informed participation",
+      "An election is credible when eligible voters can participate freely, choices are genuine, votes are secret where required, and counting is transparent and accountable. Voters can compare candidates by examining policies, public records and credible information rather than relying only on slogans. Election authorities, observers, the media and citizens each have roles in protecting trust. False claims should be checked against reliable sources, and disagreements should be addressed through lawful procedures."
+    ]
+  ],
+  "8": [
+    [
+      "Scarcity, choice and opportunity cost",
+      "Resources such as time, money, land and labour are limited, while human wants can be many. Scarcity therefore requires choices. When a person chooses one option, the next best alternative given up is the opportunity cost. For example, using an afternoon to revise one subject may mean giving up time for another activity. Opportunity cost is not always a money amount; it can include time, convenience or another benefit. Identifying it makes trade-offs clearer."
+    ],
+    [
+      "How households, firms and governments make choices",
+      "Households decide how to use income and time. Firms choose what to produce, which methods to use and how to combine resources. Governments allocate public funds among services such as education, health, transport and infrastructure. Each decision involves objectives, constraints and trade-offs. A good decision considers both immediate and longer-term effects, who gains or loses, and whether the available information is reliable. There may be several reasonable choices rather than one perfect answer."
+    ]
+  ],
+  "9": [
+    [
+      "Demand, supply and market price",
+      "Demand describes how much buyers are willing and able to purchase at different prices during a given period. Supply describes how much sellers are willing and able to offer. In a simple competitive model, a higher price tends to reduce quantity demanded and increase quantity supplied, other things being equal. The price at which planned demand and supply match is called the equilibrium price. Real markets can be influenced by many additional factors, so the model is a starting point rather than a complete description."
+    ],
+    [
+      "What can shift demand and supply?",
+      "Demand may change when income, preferences, population, expectations or the prices of related goods change. Supply may change when input costs, technology, taxes, weather or the number of producers changes. A change in price usually causes movement along a demand or supply curve; a change in another influencing factor can shift the curve itself. Distinguishing these ideas helps explain why prices and quantities change. Market outcomes can also raise questions about affordability, access and fairness."
+    ]
+  ],
+  "10": [
+    [
+      "Ocean zones and the movement of water",
+      "Oceans cover most of Earth's surface and influence climate, weather and living systems. Sunlight decreases with depth, so conditions for photosynthesis are concentrated near the surface. Temperature, salinity, pressure and available nutrients vary across ocean zones. Waves mainly move energy through water, while tides are linked to the gravitational effects of the Moon and Sun. Surface currents are influenced by winds and Earth's rotation; deep circulation is also affected by differences in water temperature and salinity."
+    ],
+    [
+      "Why oceans matter to people and ecosystems",
+      "Oceans support food webs, regulate heat, absorb carbon dioxide and provide routes for transport and communication. Coastal communities depend on fisheries, tourism and other marine resources. These benefits can be threatened by pollution, overfishing, habitat loss and warming waters. Mangroves, seagrass beds and coral reefs provide important habitats and can reduce some coastal risks. Sustainable management combines scientific monitoring, fair rules, local knowledge and cooperation across borders."
+    ]
+  ],
+  "11": [
+    [
+      "Ecosystems, food chains and energy flow",
+      "An ecosystem includes living organisms and the non-living environment with which they interact. Producers, such as green plants and many algae, capture energy and make organic matter. Consumers obtain energy by feeding on other organisms, while decomposers break down dead material and return nutrients to the environment. Food chains show one feeding pathway; food webs show many connected pathways. Energy flows through ecosystems, while materials such as carbon and nitrogen are recycled."
+    ],
+    [
+      "Biodiversity and conservation",
+      "Biodiversity includes variation within species, between species and among ecosystems. It supports processes such as pollination, soil formation, nutrient cycling and resilience to environmental change. Habitat destruction, invasive species, pollution, overuse of resources and climate change can reduce biodiversity. Conservation may protect habitats, restore damaged areas, use resources sustainably and involve local communities. Protecting biodiversity is not only about saving individual species; it is also about maintaining the relationships that support life."
+    ]
+  ],
+  "12": [
+    [
+      "How societies respond to change",
+      "Communities have responded to political, economic and cultural change in many ways. Resistance can include protest, negotiation, preserving language and traditions, refusing unfair demands, forming alliances or seeking legal remedies. Resilience describes the capacity to adapt, recover and maintain important ways of life under pressure. These ideas should not be treated as identical: resistance challenges a condition, while resilience focuses on the ability to continue and adapt. Historical evidence helps show how both can occur together."
+    ],
+    [
+      "Reading historical perspectives",
+      "Accounts of the past may differ because authors had different positions, purposes and access to information. Rulers' records may emphasise administration and victories, while local accounts may preserve experiences that official sources overlook. To study a period fairly, compare different kinds of evidence and ask whose voices are present or absent. Avoid assuming that one community had a single viewpoint. Historical interpretation improves when it recognises complexity, change over time and the limits of surviving sources."
+    ]
+  ],
+  "13": [
+    [
+      "From public problem to public policy",
+      "Public policy is a course of action adopted by public authorities to address an issue affecting a community. The process may include identifying a problem, collecting evidence, consulting affected groups, comparing options, allocating resources, implementing a decision and evaluating results. Different groups may define the same problem differently. Transparent consultation and clear reasons help people understand how a policy was chosen and how they can provide feedback."
+    ],
+    [
+      "Accountability and evaluating outcomes",
+      "A policy should be judged not only by its stated aim but also by its results. Evaluation asks whether it reached the intended people, used resources responsibly and produced fair outcomes. Indicators can include access, quality, cost and changes over time. Data should be interpreted carefully: a change after a policy begins does not automatically prove that the policy caused it. Public reports, audits, community feedback and independent evidence can strengthen accountability."
+    ]
+  ],
+  "14": [
+    [
+      "Planning a personal budget",
+      "A budget is a plan for expected income and spending over a chosen period. A simple budget lists income, essential expenses, flexible spending and savings goals. Comparing planned and actual spending helps identify patterns and adjust priorities. Needs and wants can differ between people and situations, so a budget should reflect real responsibilities and available resources. Keeping a small allowance for unexpected costs can make a plan more resilient."
+    ],
+    [
+      "Financial safety and informed choices",
+      "Financial decisions should be based on clear information about costs, risks, terms and personal needs. Compare fees and conditions before choosing a service, keep records and use trusted official channels. Never share passwords, PINs or one-time passcodes with callers or messages claiming to be from a bank. Be cautious of guaranteed-return claims, urgent payment demands and links from unknown sources. If something seems suspicious, pause and verify it independently with the institution."
+    ]
+  ],
+  "15": [
+    [
+      "From problem discovery to a tested idea",
+      "An idea becomes more useful when it addresses a real problem experienced by people. A team can observe a situation, speak with potential users, define the need and compare possible solutions. A prototype is an early model that helps test assumptions before more resources are committed. Feedback should be specific and honest; teams should be willing to improve or abandon an idea when evidence shows it does not work well."
+    ],
+    [
+      "Value, costs and responsible enterprise",
+      "A venture needs to understand who it serves, what value it creates and how it can operate sustainably. Costs may include materials, labour, transport, equipment and promotion. Revenue is not the same as profit; profit is what remains after costs are accounted for. Responsible enterprise also considers product safety, honest communication, fair treatment of workers, environmental effects and long-term community impact. A promising idea balances usefulness with practical and ethical responsibilities."
+    ]
+  ]
+};
+
 function openChapter(n){
  n=Number(n);
  const c=chapters.find(x=>x.n===n);
@@ -700,7 +854,7 @@ function openChapter(n){
   $('roomLabel').textContent='CHAPTER '+String(c.n).padStart(2,'0')+' · '+c.subject.toUpperCase()+' · PART '+c.part;
   $('roomTitle').textContent=c.title;
   /* Prepare the chapter sections before using their count in the interface. */
-  const sections=[...(Array.isArray(c.sections)?c.sections:[]),...((chapterExtensions&&chapterExtensions[n])||[]),...((advancedChapterNotes&&advancedChapterNotes[n])||[])];
+  const sections=[...(Array.isArray(c.sections)?c.sections:[]),...((chapterExtensions&&chapterExtensions[n])||[]),...((advancedChapterNotes&&advancedChapterNotes[n])||[]),...((vnSstDeepLessons&&vnSstDeepLessons[n])||[])];
   $('chaptermeta').innerHTML='<span class="pill">'+c.subject+'</span><span class="pill">'+sections.length+' guided learning sections</span><span class="pill">Concept toolkit</span><span class="pill">Application activity</span>';
 
   /* Render the essential lesson first. Optional features must never block it. */
