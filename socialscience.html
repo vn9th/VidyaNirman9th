@@ -868,7 +868,7 @@ const vnSstChapterMethods = {"1":{"diagram":{"title":"How a Social Science inves
 function vnSstAppendTextBlock(parent,tag,className,text){const node=document.createElement(tag);if(className)node.className=className;node.textContent=text;parent.appendChild(node);return node}
 function renderVnSstChapterCompanion(chapter){
  const data=vnSstChapterCompanion[chapter.n];if(!data)return;
- const host=document.createElement('section');host.className='chapterCompanion';host.setAttribute('aria-label','Chapter learning guide');
+ const host=document.createElement('section');host.id='vnSstChapterCompanion';host.className='chapterCompanion';host.setAttribute('aria-label','New chapter learning guide');
  const heading=document.createElement('div');heading.className='companionHeading';vnSstAppendTextBlock(heading,'span','companionEyebrow','YOUR CHAPTER LEARNING GUIDE');vnSstAppendTextBlock(heading,'h3','', 'LEARNING OBJECTIVES & FIELD CONNECTIONS');host.append(heading);
  const objectiveCard=document.createElement('article');objectiveCard.className='companionCard';vnSstAppendTextBlock(objectiveCard,'h4','','By the end of this chapter, you should be able to');const objectives=document.createElement('ul');data.objectives.forEach(x=>vnSstAppendTextBlock(objectives,'li','',x));objectiveCard.append(objectives);host.append(objectiveCard);
  const caseCard=document.createElement('article');caseCard.className='companionCard companionCase';vnSstAppendTextBlock(caseCard,'span','companionEyebrow','INDIAN CONTEXT · CASE STUDY');vnSstAppendTextBlock(caseCard,'h4','',data.caseTitle);vnSstAppendTextBlock(caseCard,'p','',data.caseText);host.append(caseCard);
@@ -899,7 +899,7 @@ function renderVnSstChapterCompanion(chapter){
   reveal.addEventListener('click',()=>{model.hidden=!model.hidden;reveal.textContent=model.hidden?'SHOW MODEL ANALYSIS':'HIDE MODEL ANALYSIS';if(!model.hidden)model.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
   host.append(source);
  }
- $('lesson').append(host);
+ const lessonHost=$('lesson');lessonHost.insertBefore(host,lessonHost.children[1]||null);
 }
 
 function openChapter(n){
@@ -912,7 +912,7 @@ function openChapter(n){
   $('roomTitle').textContent=c.title;
   /* Prepare the chapter sections before using their count in the interface. */
   const sections=[...(Array.isArray(c.sections)?c.sections:[]),...((chapterExtensions&&chapterExtensions[n])||[]),...((advancedChapterNotes&&advancedChapterNotes[n])||[]),...((vnSstDeepLessons&&vnSstDeepLessons[n])||[])];
-  $('chaptermeta').innerHTML='<span class="pill">'+c.subject+'</span><span class="pill">'+sections.length+' guided learning sections</span><span class="pill">Concept toolkit</span><span class="pill">Application activity</span>';
+  $('chaptermeta').innerHTML='<span class="pill">'+c.subject+'</span><span class="pill">'+sections.length+' guided learning sections</span><span class="pill vnNewGuidePill">✦ NEW CHAPTER LEARNING GUIDE</span><span class="pill">Concept toolkit</span><span class="pill">Application activity</span>';
 
   /* Render the essential lesson first. Optional features must never block it. */
   if(!sections.length)throw new Error('This chapter has no learning sections in its content data.');
@@ -1619,4 +1619,12 @@ footer{margin-top:24px}
 .methodModel[hidden]{display:none}
 @media(max-width:600px){.methodDiagramFlow{display:grid;grid-template-columns:1fr;gap:6px}.methodDiagramNode{min-height:45px}.methodDiagramArrow{justify-self:center;transform:rotate(90deg);line-height:1}.methodSourceTag{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.methodReveal{transition:none}}
+</style>
+<style id="vn-sst-guide-visibility">
+.vnNewGuidePill{border-color:rgba(255,225,142,.75);background:linear-gradient(110deg,rgba(255,227,154,.18),rgba(197,138,45,.14));color:#ffe9ad;font-weight:900;letter-spacing:.06em}
+#vnSstChapterCompanion{order:-1;scroll-margin-top:100px;position:relative;isolation:isolate;border-color:rgba(255,220,130,.55);box-shadow:0 12px 34px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.04)}
+#vnSstChapterCompanion:before{content:"NEW";position:absolute;top:12px;right:13px;padding:5px 8px;border-radius:20px;background:linear-gradient(110deg,#ffe9ad,#c58a2d);color:#26090d;font-size:7px;font-weight:900;letter-spacing:.12em}
+#vnSstChapterCompanion .companionHeading h3{font-size:clamp(14px,2vw,17px)}
+#vnSstChapterCompanion .companionCard{background-color:rgba(10,2,6,.62)}
+@media(max-width:600px){#vnSstChapterCompanion:before{top:8px;right:9px}}
 </style></body></html>
