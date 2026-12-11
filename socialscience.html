@@ -443,7 +443,7 @@ with check (auth.uid() = user_id);</code></pre>
  refresh();
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth-config.js"></script><script src="./sst-chapter-expansion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth-config.js"></script><script src="./sst-chapter-expansion.js"></script><script src="./sst-interactive-labs.js"></script>
 <script>
 
 /* Isolate learning panels so one faulty widget cannot disable the others. */
@@ -1097,6 +1097,97 @@ function renderVnSstChapterFieldGuide(chapter){
  const lesson=document.getElementById('lesson');if(lesson)lesson.insertBefore(host,lesson.children[1]||null);
 }
 
+
+function renderVnSstInteractiveLab(chapter){
+ const guide=document.getElementById('vnSstChapterFieldGuide');
+ const lab=window.VN_SST_CHAPTER_LABS&&window.VN_SST_CHAPTER_LABS[chapter.n];
+ const chapterData=window.VN_SST_CHAPTER_EXPANSION&&window.VN_SST_CHAPTER_EXPANSION[chapter.n];
+ if(!guide||!lab||!chapterData)return;
+ const key='vnSstLab_'+chapter.n;
+ const read=(suffix,fallback)=>{try{const value=localStorage.getItem(key+'_'+suffix);return value===null?fallback:value}catch(e){return fallback}};
+ const write=(suffix,value)=>{try{localStorage.setItem(key+'_'+suffix,value);return true}catch(e){return false}};
+ let visited=[];try{visited=JSON.parse(read('visited','[]'));if(!Array.isArray(visited))visited=[]}catch(e){visited=[]}
+ const root=document.createElement('section');root.className='vnInteractiveLab';root.setAttribute('aria-label','Interactive chapter learning lab');
+ const heading=document.createElement('div');heading.className='vnLabHeading';
+ const eyebrow=document.createElement('span');eyebrow.className='vnFieldEyebrow';eyebrow.textContent='INTERACTIVE FIELD LAB · '+String(chapter.n).padStart(2,'0');
+ const title=document.createElement('h3');title.textContent='Explore the idea, one stage at a time';
+ const intro=document.createElement('p');intro.textContent='Select each stage to unpack the process. Your progress through this explorer is remembered on this device.';
+ heading.append(eyebrow,title,intro);root.append(heading);
+ const route=document.createElement('div');route.className='vnLabRoute';route.setAttribute('role','group');route.setAttribute('aria-label','Concept stages');
+ const panel=document.createElement('article');panel.className='vnLabDetail';panel.setAttribute('aria-live','polite');
+ const panelTop=document.createElement('div');panelTop.className='vnLabDetailTop';
+ const count=document.createElement('span');count.className='vnLabCount';
+ const visitedCount=document.createElement('span');visitedCount.className='vnLabVisited';
+ panelTop.append(count,visitedCount);
+ const detailTitle=document.createElement('h4');
+ const detailBody=document.createElement('p');
+ const progress=document.createElement('div');progress.className='vnLabProgress';progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','Explored concept stages');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax','4');
+ const progressFill=document.createElement('i');progress.append(progressFill);
+ const next=document.createElement('button');next.type='button';next.className='vnLabNext';next.textContent='NEXT STAGE →';
+ panel.append(panelTop,detailTitle,detailBody,progress,next);
+ const visitedSet=new Set(visited.filter(x=>Number.isInteger(x)&&x>=0&&x<lab.steps.length));
+ let active=0;
+ const buttons=[];
+ function renderActive(index){
+  active=(index+lab.steps.length)%lab.steps.length;
+  visitedSet.add(active);write('visited',JSON.stringify([...visitedSet]));
+  buttons.forEach((button,i)=>{button.classList.toggle('active',i===active);button.classList.toggle('visited',visitedSet.has(i));button.setAttribute('aria-pressed',String(i===active));});
+  count.textContent='STAGE '+String(active+1).padStart(2,'0')+' / '+String(lab.steps.length).padStart(2,'0');
+  visitedCount.textContent=visitedSet.size+' OF '+lab.steps.length+' EXPLORED';
+  detailTitle.textContent=lab.steps[active][0];
+  detailBody.textContent=lab.steps[active][1];
+  progressFill.style.width=(visitedSet.size/lab.steps.length*100)+'%';
+  progress.setAttribute('aria-valuenow',String(visitedSet.size));
+  next.textContent=active===lab.steps.length-1?'REVISIT FIRST STAGE ↺':'NEXT STAGE →';
+ }
+ lab.steps.forEach((step,i)=>{
+  const button=document.createElement('button');button.type='button';button.className='vnLabStage';
+  const number=document.createElement('span');number.className='vnLabStageNo';number.textContent=String(i+1).padStart(2,'0');
+  const label=document.createElement('strong');label.textContent=step[0];
+  const mark=document.createElement('span');mark.className='vnLabStageMark';mark.textContent='○';
+  button.append(number,label,mark);button.addEventListener('click',()=>renderActive(i));
+  buttons.push(button);route.append(button);
+ });
+ next.addEventListener('click',()=>renderActive(active+1));
+ root.append(route,panel);
+ const check=lab.check;
+ if(check){
+  const quiz=document.createElement('section');quiz.className='vnLabCheckpoint';
+  const qTag=document.createElement('span');qTag.className='vnFieldCardTag';qTag.textContent='KNOWLEDGE CHECK';
+  const qTitle=document.createElement('h4');qTitle.textContent='Can you apply what you just explored?';
+  const qText=document.createElement('p');qText.textContent=check.question;
+  const choices=document.createElement('div');choices.className='vnLabChoices';
+  const result=document.createElement('div');result.className='vnLabCheckResult';result.setAttribute('aria-live','polite');
+  check.options.forEach((option,i)=>{
+   const button=document.createElement('button');button.type='button';button.className='vnLabChoice';button.textContent=String.fromCharCode(65+i)+'. '+option;
+   button.addEventListener('click',()=>{
+    choices.querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(j===check.correct)b.classList.add('correct')});
+    if(i!==check.correct)button.classList.add('incorrect');
+    result.textContent=(i===check.correct?'Correct. ':'Not quite. ')+check.feedback;
+    result.classList.toggle('good',i===check.correct);result.classList.toggle('retry',i!==check.correct);
+    const again=document.createElement('button');again.type='button';again.className='vnLabRetry';again.textContent='TRY AGAIN';
+    again.addEventListener('click',()=>{choices.querySelectorAll('button').forEach((b,j)=>{b.disabled=false;b.classList.remove('correct','incorrect')});result.textContent='';result.className='vnLabCheckResult';again.remove()});
+    if(!result.querySelector('button'))result.append(again);
+   });
+   choices.append(button);
+  });
+  quiz.append(qTag,qTitle,qText,choices,result);root.append(quiz);
+ }
+ const journal=document.createElement('section');journal.className='vnLabJournal';
+ const jTag=document.createElement('span');jTag.className='vnFieldCardTag';jTag.textContent='INVESTIGATION JOURNAL';
+ const jTitle=document.createElement('h4');jTitle.textContent='Record your thinking';
+ const jPrompt=document.createElement('p');jPrompt.textContent=chapterData.diagram.task;
+ const note=document.createElement('textarea');note.className='vnLabNote';note.rows=4;note.maxLength=2000;note.placeholder='Write your observation, evidence or explanation here…';note.setAttribute('aria-label','Chapter investigation reflection');note.value=read('note','');
+ const journalActions=document.createElement('div');journalActions.className='vnLabJournalActions';
+ const save=document.createElement('button');save.type='button';save.className='vnLabSave';save.textContent='SAVE MY REFLECTION';
+ const status=document.createElement('span');status.className='vnLabSaveStatus';status.setAttribute('aria-live','polite');status.textContent=note.value?'A saved reflection is available on this device.':'Your writing stays on this device.';
+ save.addEventListener('click',()=>{const ok=write('note',note.value);status.textContent=ok?'Reflection saved on this device. Storage may be cleared by your browser.':'Could not save in this browser. Keep a copy of your writing.';});
+ journalActions.append(save,status);journal.append(jTag,jTitle,jPrompt,note,journalActions);root.append(journal);
+ const lower=guide.querySelector('.vnFieldLower');
+ if(lower)lower.insertAdjacentElement('afterend',root);else guide.append(root);
+ renderActive(0);
+}
+
 function openChapter(n){
  n=Number(n);
  const c=chapters.find(x=>x.n===n);
@@ -1118,6 +1209,7 @@ function openChapter(n){
   }).join('')+'<div class="idea"><b>CORE UNDERSTANDING</b><br>'+c.desc+'</div><h3 style="margin-top:18px">CHAPTER CHECK</h3>'+((c.check||[]).map((q,i)=>'<div class="activity"><b>Q'+(i+1)+'. '+q+'</b><p>Think through the idea and explain your answer in your own words. Use the chapter sections to support your reasoning.</p></div>').join(''));
 
   renderVnSstChapterFieldGuide(c);
+  renderVnSstInteractiveLab(c);
   renderVnSstChapterCompanion(c);
 
   /* Comic story: clear three-beat scene, named speakers and readable speech bubbles. */
