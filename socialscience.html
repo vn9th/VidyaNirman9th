@@ -900,12 +900,6 @@ function renderVnSstChapterCompanion(chapter){
  const recap=document.createElement('article');recap.className='companionCard';vnSstAppendTextBlock(recap,'h4','','REVISION SHEET');const list=document.createElement('ul');data.recap.forEach(x=>vnSstAppendTextBlock(list,'li','',x));recap.append(list);host.append(recap);
  const methods=vnSstChapterMethods[chapter.n];
  if(methods){
-  const diagram=document.createElement('article');diagram.className='companionCard methodDiagram';
-  vnSstAppendTextBlock(diagram,'span','companionEyebrow','VISUAL CONCEPT MAP');
-  vnSstAppendTextBlock(diagram,'h4','',methods.diagram.title);
-  const flow=document.createElement('div');flow.className='methodDiagramFlow';flow.setAttribute('aria-label',methods.diagram.steps.join(' then '));
-  methods.diagram.steps.forEach((step,index)=>{const node=vnSstAppendTextBlock(flow,'div','methodDiagramNode',step);node.setAttribute('role','listitem');if(index<methods.diagram.steps.length-1){const arrow=vnSstAppendTextBlock(flow,'span','methodDiagramArrow','→');arrow.setAttribute('aria-hidden','true')}});
-  diagram.append(flow);vnSstAppendTextBlock(diagram,'p','methodCaption',methods.diagram.caption);host.append(diagram);
   const worked=document.createElement('article');worked.className='companionCard methodWorked';
   vnSstAppendTextBlock(worked,'span','companionEyebrow','STEP-BY-STEP APPLICATION');
   vnSstAppendTextBlock(worked,'h4','',methods.worked.title);
@@ -1059,10 +1053,10 @@ function renderVnSstChapterFieldGuide(chapter){
  const mistakeBody=document.createElement('p');mistakeBody.textContent=data.misconception;mistake.append(mistakeTag,mistakeTitle,mistakeBody);
  const task=document.createElement('article');task.className='vnFieldCard vnFieldTask';
  const taskTag=document.createElement('span');taskTag.className='vnFieldCardTag';taskTag.textContent='APPLY THE IDEA';
- const taskTitle=document.createElement('h4');taskTitle.textContent='Your chapter investigation';
- const taskBody=document.createElement('p');taskBody.textContent=data.diagram.task;task.append(taskTag,taskTitle,taskBody);
+ const taskTitle=document.createElement('h4');taskTitle.textContent='What this model helps you understand';
+ const taskBody=document.createElement('p');taskBody.textContent=data.diagram.insight;task.append(taskTag,taskTitle,taskBody);
  lower.append(mistake,task);host.append(lower);
- const lesson=document.getElementById('lesson');if(lesson)lesson.insertBefore(host,lesson.children[1]||null);
+ const lesson=document.getElementById('lesson');if(lesson)lesson.insertBefore(host,lesson.firstChild||null);
 }
 
 
@@ -1151,15 +1145,16 @@ function renderVnSstInteractiveLab(chapter){
  const status=document.createElement('span');status.className='vnLabSaveStatus';status.setAttribute('aria-live','polite');status.textContent=note.value?'A saved reflection is available on this device.':'Your writing stays on this device.';
  save.addEventListener('click',()=>{const ok=write('note',note.value);status.textContent=ok?'Reflection saved on this device. Storage may be cleared by your browser.':'Could not save in this browser. Keep a copy of your writing.';});
  journalActions.append(save,status);journal.append(jTag,jTitle,jPrompt,note,journalActions);root.append(journal);
- const lower=guide.querySelector('.vnFieldLower');
- if(lower)lower.insertAdjacentElement('afterend',root);else guide.append(root);
+ root.id='vnSstInteractiveLab';
+ const reader=document.querySelector('#lesson .vnLessonStructure');
+ if(reader)reader.insertAdjacentElement('afterend',root);else guide.insertAdjacentElement('afterend',root);
  renderActive(0);
 }
 
 
 function renderVnSstGuidedLesson(chapter,sections){
  const host=document.getElementById('lesson');if(!host)return;
- const structure=document.createElement('div');structure.className='vnLessonStructure';
+ const structure=document.createElement('div');structure.className='vnLessonStructure';structure.id='vnLessonStructure';
  const header=document.createElement('header');header.className='vnLessonHeader';
  const eyebrow=document.createElement('span');eyebrow.className='vnFieldEyebrow';eyebrow.textContent=chapter.subject.toUpperCase()+' · GUIDED READING';
  const title=document.createElement('h3');title.textContent='Build your understanding';
@@ -1257,6 +1252,34 @@ function renderVnSstGuidedLesson(chapter,sections){
  }
 }
 
+
+function renderVnSstChapterJourney(){
+ const old=document.getElementById('vnChapterJourney');if(old)old.remove();
+ const meta=document.getElementById('chaptermeta');if(!meta)return;
+ const nav=document.createElement('nav');nav.id='vnChapterJourney';nav.className='vnChapterJourney';nav.setAttribute('aria-label','Chapter learning journey');
+ const steps=[
+  ['01','EXPLORE','#vnSstChapterFieldGuide'],
+  ['02','LEARN','#vnLessonStructure'],
+  ['03','PRACTISE','#vnSstInteractiveLab'],
+  ['04','CHECK','#chapterTest']
+ ];
+ steps.forEach(([number,label,href],index)=>{
+  const link=document.createElement('a');link.className='vnJourneyStep';link.href=href;
+  const n=document.createElement('span');n.className='vnJourneyNumber';n.textContent=number;
+  const t=document.createElement('strong');t.textContent=label;
+  link.append(n,t);nav.append(link);
+  if(index<steps.length-1){const connector=document.createElement('span');connector.className='vnJourneyConnector';connector.setAttribute('aria-hidden','true');connector.textContent='→';nav.append(connector)}
+ });
+ meta.insertAdjacentElement('afterend',nav);
+ nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',event=>{
+  const target=document.querySelector(link.getAttribute('href'));if(!target)return;
+  event.preventDefault();
+  target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  nav.querySelectorAll('a').forEach(a=>a.classList.remove('active'));
+  link.classList.add('active');
+ }));
+}
+
 function openChapter(n){
  n=Number(n);
  const c=chapters.find(x=>x.n===n);
@@ -1268,16 +1291,16 @@ function openChapter(n){
   /* Prepare the chapter sections before using their count in the interface. */
   const expansion=window.VN_SST_CHAPTER_EXPANSION&&window.VN_SST_CHAPTER_EXPANSION[n];
   const sections=[...(Array.isArray(c.sections)?c.sections:[]),...((chapterExtensions&&chapterExtensions[n])||[]),...((advancedChapterNotes&&advancedChapterNotes[n])||[]),...((vnSstDeepLessons&&vnSstDeepLessons[n])||[]),...((expansion&&expansion.lessons)||[]).map(x=>[x.title,x.body])];
-  $('chaptermeta').innerHTML='<span class="pill">'+c.subject+'</span><span class="pill">'+sections.length+' guided learning sections</span><span class="pill vnNewGuidePill">✦ NEW CHAPTER LEARNING GUIDE</span><span class="pill">Concept toolkit</span><span class="pill">Application activity</span>';
+  $('chaptermeta').innerHTML='<span class="pill">'+c.subject+'</span><span class="pill">'+sections.length+' guided learning sections</span><span class="pill vnNewGuidePill">✦ ILLUSTRATED FIELD GUIDE</span><span class="pill">Chapter toolkit</span>';
 
   /* Render the essential lesson first. Optional features must never block it. */
   if(!sections.length)throw new Error('This chapter has no learning sections in its content data.');
   $('lesson').innerHTML='';
-  renderVnSstGuidedLesson(c,sections);
-
   renderVnSstChapterFieldGuide(c);
+  renderVnSstGuidedLesson(c,sections);
   renderVnSstInteractiveLab(c);
   renderVnSstChapterCompanion(c);
+  renderVnSstChapterJourney();
 
   /* Comic story: clear three-beat scene, named speakers and readable speech bubbles. */
   try{
