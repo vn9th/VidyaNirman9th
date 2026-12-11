@@ -514,6 +514,30 @@ html{scroll-behavior:auto!important}
 @media(max-width:800px){.sidebar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 
+
+/* VN AI mobile scroll performance: disable costly ambient/compositing effects. */
+html,body{scroll-behavior:auto!important}
+*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
+.sidebar,.topbar,.composer,.saved-modal,.practice-dialog{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important
+}
+body::before,body::after,.topbar::after{display:none!important;filter:none!important}
+.message,.message-tools,.bubble,.answer-table-wrap,.answer-flashcard{
+  contain:layout style paint;
+}
+.message{content-visibility:auto;contain-intrinsic-size:auto 110px}
+.message-tools{content-visibility:auto;contain-intrinsic-size:auto 34px}
+.answer-flashcard,.suggestion,.composer{transition:none!important}
+.answer-flashcard:before,.suggestion:after{display:none!important}
+@media(max-width:800px){
+  .app{min-height:100dvh}
+  .main{min-height:100dvh}
+  .sidebar{box-shadow:0 12px 32px #0003!important}
+  .content{padding-top:20px}
+  .messages{gap:14px}
+  .composer-wrap{isolation:isolate}
+}
+
 </style>
 </head>
 <body>
