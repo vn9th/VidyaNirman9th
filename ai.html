@@ -506,8 +506,8 @@ html{scroll-behavior:auto!important}
 .suggestion:nth-child(2),.suggestion:nth-child(3),.suggestion:nth-child(4),
 .answer-flashcard:before,.typing i{animation:none!important}
 .answer-flashcard:before,.suggestion:after{display:none!important}
-.message{content-visibility:auto;contain-intrinsic-size:auto 120px}
-.message-tools{content-visibility:auto;contain-intrinsic-size:auto 36px}
+.message{content-visibility:auto;contain-intrinsic-size:auto 120px;contain:layout style}
+.message-tools{content-visibility:auto;contain-intrinsic-size:auto 36px;contain:layout style}
 .message .bubble,.answer-table-wrap{box-shadow:none!important}
 .history{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .tool-row{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
@@ -742,8 +742,9 @@ async function ask(question,retry=false){
    const av=document.createElement('div');av.className='avatar ai-avatar';const logo=document.createElement('img');logo.src='ai-logo.png';logo.alt='Vidya Nirman AI';av.appendChild(logo);
    const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=' ';
    liveRow.append(av,bubble);messages.appendChild(liveRow);
-   const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',done=false,renderQueued=false,lastRenderAt=0,liveRenderTimer=0;
-   const queueLiveRender=()=>{if(renderQueued)return;renderQueued=true;const wait=Math.max(0,120-(performance.now()-lastRenderAt));liveRenderTimer=setTimeout(()=>requestAnimationFrame(()=>{renderQueued=false;lastRenderAt=performance.now();bubble.innerHTML=formatAnswer(answer);const nearBottom=window.innerHeight+window.scrollY>=document.body.scrollHeight-220;if(nearBottom&&document.visibilityState==='visible')window.scrollTo({top:document.body.scrollHeight,behavior:'instant'})}),wait)};
+   const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',done=false,renderQueued=false,lastRenderAt=0;
+   // Keep streaming paints cheap: update plain text while tokens arrive, then format once.
+   const queueLiveRender=()=>{if(renderQueued)return;renderQueued=true;const wait=Math.max(0,180-(performance.now()-lastRenderAt));setTimeout(()=>{renderQueued=false;lastRenderAt=performance.now();bubble.textContent=answer},wait)};
    while(!done){
     const part=await reader.read();done=part.done;buffer+=decoder.decode(part.value||new Uint8Array(),{stream:!done});
     const events=buffer.split(/\r?\n\r?\n/);buffer=events.pop()||'';
@@ -820,8 +821,9 @@ $('generatePractice').addEventListener('click',async()=>{
 
 const focusDuration=25*60;let focusRemaining=focusDuration,focusInterval=null,focusRunning=false;const dayKey='vn_ai_focus_'+new Date().toLocaleDateString('en-CA');let focusSeconds=0;try{focusSeconds=Number(localStorage.getItem(dayKey)||0)||0}catch(_){}
 function drawFocus(){const m=Math.floor(focusRemaining/60),s=focusRemaining%60;$('focusClock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');const mins=Math.floor(focusSeconds/60);$('goalLabel').textContent=mins+' / 60 min';$('goalProgress').style.width=Math.min(100,mins/60*100)+'%';$('focusStatus').textContent=focusRunning?'Focus session running · stay on one task':'25-minute focus · daily goal: 60 min'}
-function pauseFocus(){if(focusInterval)clearInterval(focusInterval);focusInterval=null;focusRunning=false;drawFocus()}
-$('focusStart').addEventListener('click',()=>{if(focusRunning)return;focusRunning=true;drawFocus();focusInterval=setInterval(()=>{focusRemaining--;focusSeconds++;try{localStorage.setItem(dayKey,String(focusSeconds))}catch(_){}if(focusRemaining<=0){pauseFocus();focusRemaining=focusDuration;$('focusStatus').textContent='Focus session complete — take a short break.'}drawFocus()},1000)});
+function saveFocusProgress(){try{localStorage.setItem(dayKey,String(focusSeconds))}catch(_){}}
+function pauseFocus(){if(focusInterval)clearInterval(focusInterval);focusInterval=null;focusRunning=false;saveFocusProgress();drawFocus()}
+$('focusStart').addEventListener('click',()=>{if(focusRunning)return;focusRunning=true;drawFocus();focusInterval=setInterval(()=>{focusRemaining--;focusSeconds++;if(focusSeconds%15===0)saveFocusProgress();if(focusRemaining<=0){pauseFocus();focusRemaining=focusDuration;$('focusStatus').textContent='Focus session complete — take a short break.'}drawFocus()},1000)});
 $('focusPause').addEventListener('click',pauseFocus);$('focusReset').addEventListener('click',()=>{pauseFocus();focusRemaining=focusDuration;drawFocus()});drawFocus();
 
 $('historySearch').addEventListener('input',renderHistory);
