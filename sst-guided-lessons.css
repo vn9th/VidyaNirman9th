@@ -1,0 +1,87 @@
+/* VN SST guided reading — clear chapter structure, comfortable reading and a focused layout */
+.vnLessonStructure{display:grid;gap:18px;width:100%;max-width:100%}
+.vnLessonHeader{position:relative;overflow:hidden;padding:clamp(18px,2.8vw,28px);border:1px solid rgba(229,190,105,.3);border-radius:18px;background:radial-gradient(circle at 100% 0%,rgba(218,174,89,.12),transparent 34%),linear-gradient(135deg,#351526,#1a0912)}
+.vnLessonHeader .vnFieldEyebrow{font-size:10px;letter-spacing:.16em}
+.vnLessonHeader h3{margin:9px 0;color:#fff0cc;font:800 clamp(22px,2.5vw,30px)/1.3 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em}
+.vnLessonHeader>p{max-width:850px;margin:0;color:#decebc;font-size:14px;line-height:1.8}
+.vnLessonStats{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:17px}
+.vnLessonReadCount{color:#f4d995;font-size:11px;font-weight:900;letter-spacing:.07em}
+.vnLessonReadTime{color:#c7b5a3;font-size:10px;font-weight:800;letter-spacing:.08em}
+.vnLessonProgress{height:7px;margin-top:10px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.09)}
+.vnLessonProgress i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#9c672d,#f4d889);transition:width .2s}
+.vnLessonContent{display:grid;grid-template-columns:minmax(205px,245px) minmax(0,1fr);gap:15px;align-items:start}
+.vnLessonContents{position:sticky;top:92px;grid-column:1;grid-row:1;max-height:calc(100vh - 115px);overflow:auto;padding:15px;border:1px solid rgba(225,187,101,.23);border-radius:15px;background:linear-gradient(145deg,#21101a,#13070d);scrollbar-width:thin;scrollbar-color:#795b34 transparent}
+.vnLessonContentsHead{display:grid;gap:4px;margin-bottom:11px;padding-bottom:11px;border-bottom:1px solid rgba(230,195,107,.16)}
+.vnLessonContentsHead strong{color:#f2d68d;font-size:10px;letter-spacing:.13em}
+.vnLessonContentsHead span{color:#ae9b89;font-size:10px}
+.vnLessonLinks{display:grid;gap:5px}
+.vnLessonLink{display:grid;grid-template-columns:27px minmax(0,1fr);gap:8px;align-items:start;width:100%;padding:9px 8px;border:1px solid transparent;border-radius:9px;background:transparent;color:#d8c8b7;text-align:left;cursor:pointer;transition:background .16s,border-color .16s}
+.vnLessonLink>span:first-child{color:#cba75b;font-size:9px;font-weight:900;padding-top:2px}
+.vnLessonLink>span:last-child{font-size:10px;font-weight:700;line-height:1.55}
+.vnLessonLink:hover,.vnLessonLink.current{border-color:rgba(228,191,108,.27);background:rgba(212,175,55,.09);color:#fff0c4}
+.vnLessonLink.isDone>span:first-child{color:#8fd5ae}
+.vnLessonCards{display:grid;grid-column:2;gap:13px;min-width:0}
+.vnLessonSection{position:relative;min-width:0;padding:clamp(17px,2.4vw,25px);border:1px solid rgba(224,187,106,.2);border-radius:16px;background:linear-gradient(145deg,rgba(49,20,36,.94),rgba(20,7,14,.98));box-shadow:0 10px 25px rgba(0,0,0,.13);scroll-margin-top:96px;transition:border-color .18s,background .18s}
+.vnLessonSection:before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,229,166,.25),transparent)}
+.vnLessonSection.isUnderstood{border-color:rgba(113,194,151,.42);background:linear-gradient(145deg,rgba(28,53,43,.64),rgba(19,8,14,.98))}
+.vnLessonSectionTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:11px}
+.vnLessonSectionNumber{color:#e5c575;font-size:9px;font-weight:900;letter-spacing:.14em}
+.vnLessonSectionTag{padding:5px 8px;border:1px solid rgba(224,187,106,.19);border-radius:99px;color:#c9b18c;font-size:8px;font-weight:900;letter-spacing:.1em}
+.vnLessonSection h4{margin:0 0 13px;color:#fff0ce;font:800 clamp(18px,2vw,22px)/1.4 'Plus Jakarta Sans',sans-serif;letter-spacing:-.015em}
+.vnLessonSectionBody{margin:0;color:#e5d7c8;font-size:15px;line-height:2;overflow-wrap:anywhere}
+.vnLessonSectionFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:17px;padding-top:13px;border-top:1px solid rgba(230,195,107,.12)}
+.vnLessonSectionHint{color:#b9a694;font-size:10px;line-height:1.6}
+.vnLessonDone{min-height:36px;padding:9px 12px;border:1px solid rgba(224,187,106,.34);border-radius:9px;background:rgba(212,175,55,.08);color:#efdbab;font-size:9px;font-weight:900;letter-spacing:.04em;cursor:pointer}
+.vnLessonDone:hover{border-color:#e3c278;background:rgba(212,175,55,.14)}
+.vnLessonDone.isDone{border-color:rgba(113,194,151,.45);background:rgba(17,87,59,.24);color:#bcebd2}
+.vnLessonTakeaway{grid-column:2;min-width:0;padding:clamp(17px,2.4vw,24px);border:1px solid rgba(225,187,101,.35);border-radius:16px;background:radial-gradient(circle at 100% 0%,rgba(218,174,89,.12),transparent 40%),linear-gradient(145deg,#301727,#160810)}
+.vnLessonTakeaway h4{margin:8px 0;color:#fff0c8;font-size:19px;line-height:1.4}
+.vnLessonTakeaway>p{color:#e5d6c4;font-size:14px;line-height:1.85}
+.vnLessonTakeawayTask{padding:12px 14px;border-left:3px solid #d9b45f;border-radius:0 9px 9px 0;background:rgba(212,175,55,.07)}
+.vnLessonTakeawayActions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+.vnLessonTestJump,.vnLessonPrev,.vnLessonNextChapter{min-height:42px;padding:10px 14px;border:1px solid rgba(230,195,107,.35);border-radius:10px;background:linear-gradient(110deg,#ffe9ad,#c58a2d);color:#2a1010;font-size:9px;font-weight:900;letter-spacing:.055em;cursor:pointer}
+.vnLessonChapterNav{display:flex;gap:8px;flex-wrap:wrap}
+.vnLessonPrev{border-color:rgba(230,195,107,.28);background:rgba(212,175,55,.07);color:#f2dfb8}
+.vnLessonNextChapter{background:linear-gradient(110deg,#ffe9ad,#c58a2d)}
+.vnLessonTestJump:hover,.vnLessonPrev:hover,.vnLessonNextChapter:hover,.vnLessonDone:hover{filter:brightness(1.07)}
+/* Reduce duplicate navigation and dashboard weight on small screens. */
+@media(max-width:760px){
+ .sstQuickNav{display:none}
+ .activityHub{margin:13px 0;padding:14px;border-radius:15px}
+ .activityHubHead h2{font-size:18px!important}
+ .activityHubHead p{font-size:11px!important}
+ .activityLive{font-size:7px}
+ .activityTiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .activityTile{min-height:76px;padding:9px;border-radius:10px}
+ .activityTile>span{font-size:15px}
+ .activityTile b{font-size:18px!important}
+ .activityTile small{font-size:7px;line-height:1.4}
+ .activityHubFoot{gap:8px}
+ .activityHubFoot span{font-size:9px}
+ .vnLessonContent{grid-template-columns:minmax(0,1fr);gap:10px}
+ .vnLessonContents{position:relative;top:auto;grid-column:1;grid-row:auto;max-height:none;padding:12px}
+ .vnLessonContentsHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;padding-bottom:9px}
+ .vnLessonLinks{display:flex;gap:7px;overflow-x:auto;padding-bottom:5px;scroll-snap-type:x proximity}
+ .vnLessonLink{flex:0 0 230px;min-height:52px;scroll-snap-align:start;background:rgba(255,255,255,.025)}
+ .vnLessonCards,.vnLessonTakeaway{grid-column:1}
+ .vnLessonSection{padding:16px;border-radius:13px}
+ .vnLessonSection h4{font-size:18px}
+ .vnLessonSectionBody{font-size:14px;line-height:1.9}
+ .vnLessonSectionFoot{align-items:flex-start}
+ .vnLessonSectionHint{max-width:65%}
+ .vnLessonTakeaway h4{font-size:18px}
+ .vnLessonTakeaway>p{font-size:13px}
+ .vnLessonChapterNav{width:100%}
+ .vnLessonPrev,.vnLessonNextChapter{flex:1 1 45%}
+}
+@media(max-width:390px){
+ .activityTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vnLessonLink{flex-basis:205px}
+ .vnLessonHeader{padding:16px}
+ .vnLessonSectionBody{font-size:13px}
+ .vnLessonTakeawayActions{align-items:stretch}
+ .vnLessonTestJump{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .vnLessonProgress i,.vnLessonLink,.vnLessonSection{transition:none!important}
+}
