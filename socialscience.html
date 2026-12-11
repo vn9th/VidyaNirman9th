@@ -251,8 +251,57 @@ input,select,textarea,button{max-width:100%}
 }
 
 </style>
-</head>
-<body><header><div class="wrap nav"><a class="brand" href="index.html"><img src="logo.png" alt="Vidya Nirman">VIDYA NIRMAN · VN SST</a><a class="home" href="index.html"><i class="fa-solid fa-house"></i> HOME</a><span class="sstSyncPill" id="sstSyncStatus" role="status" aria-live="polite"><i class="fa-solid fa-cloud"></i> Checking account sync…</span></div></header>
+
+<style id="vn-sst-mobile-drawer">
+@media(max-width:760px){
+ .vnMobileMenuBtn{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 13px;border:1px solid rgba(230,195,107,.65);border-radius:12px;background:linear-gradient(135deg,#ffe9ad,#c58a2d);color:#26090d;font-size:11px;font-weight:1000;box-shadow:0 6px 18px #d4af3725;cursor:pointer}
+ .vnMobileMenuBtn i{font-size:15px}
+ header .nav{gap:9px}
+ header .brand{flex:1}
+ header .home{display:none}
+ .vnDrawerBackdrop{position:fixed;inset:0;z-index:1000;background:rgba(5,0,3,.72);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .24s,visibility .24s}
+ .vnDrawerBackdrop.open{opacity:1;visibility:visible}
+ .vnMobileDrawer{position:fixed;z-index:1001;top:0;right:0;width:min( min(88vw,360px),100%);height:100dvh;overflow-y:auto;padding:20px 17px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 100% 0%,#5b1b2c 0,transparent 42%),linear-gradient(160deg,#260812,#100207 72%);border-left:1px solid rgba(230,195,107,.55);box-shadow:-18px 0 55px #0009;transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+ .vnMobileDrawer.open{transform:translateX(0);visibility:visible}
+ .vnDrawerTop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:17px;border-bottom:1px solid rgba(230,195,107,.25)}
+ .vnDrawerBrand{display:flex;align-items:center;gap:10px;color:#ffe9ad;font:800 13px Cinzel}
+ .vnDrawerBrand img{width:38px;height:38px;object-fit:contain;border:1px solid #d4af37;border-radius:50%}
+ .vnDrawerClose{width:40px;height:40px;border:1px solid rgba(230,195,107,.4);border-radius:12px;background:#17050a;color:#ffe9ad;font-size:18px;cursor:pointer}
+ .vnDrawerIntro{padding:17px 2px 12px}
+ .vnDrawerIntro small{color:#d4af37;font-size:9px;font-weight:900;letter-spacing:.18em}
+ .vnDrawerIntro h2{margin:6px 0;color:#fff0c9;font:800 21px Cinzel}
+ .vnDrawerIntro p{margin:0;color:#cbbba9;font-size:11px;line-height:1.7}
+ .vnDrawerLinks{display:grid;gap:8px;margin:14px 0}
+ .vnDrawerLink{display:flex;align-items:center;gap:12px;min-height:49px;padding:10px 12px;border:1px solid rgba(212,175,55,.22);border-radius:12px;background:linear-gradient(110deg,rgba(75,20,37,.72),rgba(25,5,13,.9));color:#f8e8c8;font-size:12px;font-weight:800;transition:transform .18s,border-color .18s}
+ .vnDrawerLink:active{transform:scale(.98);border-color:#d4af37}
+ .vnDrawerLink i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#d4af3718;color:#e8c66f;font-size:13px}
+ .vnDrawerLink span{flex:1}
+ .vnDrawerLink em{color:#bfae9b;font-size:9px;font-style:normal}
+ .vnDrawerAction{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;min-height:46px;border-radius:12px;background:linear-gradient(110deg,#ffe9ad,#c58a2d);color:#26090d;font-size:11px;font-weight:1000}
+ body.vnDrawerLocked{overflow:hidden;touch-action:none}
+}
+@media(min-width:761px){.vnMobileMenuBtn,.vnDrawerBackdrop,.vnMobileDrawer{display:none!important}}
+</style></head>
+<body><header><div class="wrap nav"><a class="brand" href="index.html"><img src="logo.png" alt="Vidya Nirman">VIDYA NIRMAN · VN SST</a><a class="home" href="index.html"><i class="fa-solid fa-house"></i> HOME</a><button class="vnMobileMenuBtn" id="vnMobileMenuOpen" type="button" aria-label="Open learning menu" aria-controls="vnMobileDrawer" aria-expanded="false"><i class="fa-solid fa-bars"></i><span>EXPLORE</span></button><span class="sstSyncPill" id="sstSyncStatus" role="status" aria-live="polite"><i class="fa-solid fa-cloud"></i> Checking account sync…</span></div></header>
+<div class="vnDrawerBackdrop" id="vnDrawerBackdrop" aria-hidden="true"></div>
+<aside class="vnMobileDrawer" id="vnMobileDrawer" aria-label="VN SST mobile navigation" aria-hidden="true">
+ <div class="vnDrawerTop"><div class="vnDrawerBrand"><img src="logo.png" alt=""> VIDYA NIRMAN · SST</div><button class="vnDrawerClose" id="vnMobileMenuClose" type="button" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
+ <div class="vnDrawerIntro"><small>YOUR LEARNING SPACE</small><h2>Explore VN SST</h2><p>Jump into chapters, missions, interactive labs and your learning progress.</p></div>
+ <nav class="vnDrawerLinks" aria-label="Quick learning links">
+  <a class="vnDrawerLink" href="#passportTitle"><i class="fa-solid fa-medal"></i><span>My Progress</span><em>01</em></a>
+  <a class="vnDrawerLink" href="#dailyMission"><i class="fa-solid fa-bolt"></i><span>Daily Mission</span><em>02</em></a>
+  <a class="vnDrawerLink" href="#units"><i class="fa-solid fa-book-open"></i><span>Explore Chapters</span><em>03</em></a>
+  <a class="vnDrawerLink" href="#sstGlobalAtlas"><i class="fa-solid fa-earth-asia"></i><span>3D Global Atlas</span><em>04</em></a>
+  <a class="vnDrawerLink" href="#knowledgeStudio"><i class="fa-solid fa-brain"></i><span>Knowledge Studio</span><em>05</em></a>
+  <a class="vnDrawerLink" href="#gameArena"><i class="fa-solid fa-gamepad"></i><span>Learning Games</span><em>06</em></a>
+  <a class="vnDrawerLink" href="#intellectualStudio"><i class="fa-solid fa-lightbulb"></i><span>Thinking Studio</span><em>07</em></a>
+  <a class="vnDrawerLink" href="#researchLab"><i class="fa-solid fa-microscope"></i><span>Research Lab</span><em>08</em></a>
+  <a class="vnDrawerLink" href="#caseLab"><i class="fa-solid fa-scale-balanced"></i><span>Case Studies</span><em>09</em></a>
+  <a class="vnDrawerLink" href="#adventureQuest"><i class="fa-solid fa-map"></i><span>Adventure Quest</span><em>10</em></a>
+  <a class="vnDrawerLink" href="#sstMetaverse"><i class="fa-solid fa-cubes"></i><span>SST Metaverse</span><em>11</em></a>
+ </nav>
+ <a class="vnDrawerAction" href="index.html"><i class="fa-solid fa-house"></i> BACK TO VIDYA NIRMAN HOME</a>
+</aside>
 <main class="wrap"><section class="hero"><div class="eyebrow">CLASS 9 · COMPLETE 15-CHAPTER LEARNING ENVIRONMENT</div><h1 class="serif gold">SOCIAL SCIENCE</h1><p>Explore the world through evidence, maps, systems, institutions and choices. Each chapter opens into a guided learning space with explanations, key concepts, real-world connections, activities and chapter checks.</p><div class="stats"><span class="stat"><b>04</b> DISCIPLINES</span><span class="stat"><b>15</b> CHAPTERS</span><span class="stat"><b id="completed">0</b> COMPLETED</span><span class="stat"><b id="percent">0%</b> PROGRESS</span></div>
 </section>
 <section class="sstAtlas wrap" id="sstGlobalAtlas" aria-labelledby="sstAtlasTitle">
@@ -1862,4 +1911,9 @@ footer{margin-top:24px}
 }
 @media(prefers-reduced-motion:reduce){#vnSstChapterFieldGuide *{scroll-behavior:auto!important}}
 </style>
-</body></html>
+
+<script id="vn-sst-mobile-drawer-script">
+(()=>{const openBtn=document.getElementById('vnMobileMenuOpen'),closeBtn=document.getElementById('vnMobileMenuClose'),drawer=document.getElementById('vnMobileDrawer'),backdrop=document.getElementById('vnDrawerBackdrop');if(!openBtn||!closeBtn||!drawer||!backdrop)return;
+const setOpen=(open)=>{drawer.classList.toggle('open',open);backdrop.classList.toggle('open',open);document.body.classList.toggle('vnDrawerLocked',open);drawer.setAttribute('aria-hidden',String(!open));backdrop.setAttribute('aria-hidden',String(!open));openBtn.setAttribute('aria-expanded',String(open));if(open)closeBtn.focus();else openBtn.focus()};
+openBtn.addEventListener('click',()=>setOpen(true));closeBtn.addEventListener('click',()=>setOpen(false));backdrop.addEventListener('click',()=>setOpen(false));drawer.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>setOpen(false)));drawer.querySelectorAll('a[href="index.html"]').forEach(link=>link.addEventListener('click',()=>setOpen(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))setOpen(false)});})();
+</script></body></html>
