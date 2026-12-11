@@ -1,7 +1,7 @@
 /* Vidya Nirman offline shell v7.
    Network-first for fresh pages, with a safe offline fallback.
    Large media, PDFs, archives and third-party requests are not cached. */
-const CACHE = 'vidya-nirman-shell-v10';
+const CACHE = 'vidya-nirman-shell-v11';
 const CORE = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const CORE = [
   './sst-chapter-expansion.js',
   './sst-chapter-mobile.css',
   './sst-interactive-labs.css',
+  './sst-guided-lessons.css',
   './sst-interactive-labs.js',
   './sst-redesign.css',
   './dashboard.html',
