@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#220308"><meta name="description" content="VN Social Science interactive Class 9 learning portal covering all 15 chapters across History, Geography, Political Science and Economics."><title>VN Social Science | Vidya Nirman</title><link rel="icon" type="image/png" href="logo.png?v=5"><link rel="manifest" href="manifest.webmanifest"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#220308"><meta name="description" content="VN Social Science interactive Class 9 interactive Social Science course with detailed lessons, illustrated concept diagrams, interactive chapter labs, maps, case studies and practice."><title>Class 9 Social Science | Interactive Chapters, Maps & Practice — Vidya Nirman</title><link rel="icon" type="image/png" href="logo.png?v=5"><link rel="manifest" href="manifest.webmanifest"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="">
 </script><script defer src="https://unpkg.com/globe.gl"></script>
 <style>
 :root{--bg:#0f0103;--gold:#d4af37;--cream:#fff5dc;--muted:#cbbba9;--line:#d4af3744;--panel:#200710}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#4b1420,transparent 52%),var(--bg);color:var(--cream);font-family:'Plus Jakarta Sans',sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1220px,calc(100% - 32px));margin:auto}.serif{font-family:Cinzel,serif}.gold{background:linear-gradient(110deg,#fff1b9,#d4af37 55%,#fff0b3);background-clip:text;-webkit-background-clip:text;color:transparent}header{position:sticky;top:0;z-index:20;background:#100207ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:68px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font:800 13px Cinzel;color:#ffe39a}.brand img{width:39px;height:39px;border-radius:50%;border:1px solid var(--gold);object-fit:contain}.home,.ghost{font-size:10px;font-weight:900;color:#f4d58f;border:1px solid var(--line);padding:10px 14px;border-radius:99px;background:#17050a;cursor:pointer}.hero{text-align:center;padding:54px 0 26px}.eyebrow{font-size:9px;letter-spacing:.2em;font-weight:900;color:#e7bd68}.hero h1{font:900 clamp(32px,6vw,58px) Cinzel;margin:12px 0}.hero p{max-width:760px;margin:auto;color:var(--muted);font-size:12px;line-height:1.9}.stats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px}.stat{border:1px solid var(--line);background:#2a08116e;border-radius:11px;padding:9px 13px;font-size:9px;color:#e9d7b4}.stat b{color:#ffe39a;font-size:14px;margin-right:5px}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:22px 0 14px}.search{display:flex;gap:10px;align-items:center;flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#16050a;color:#d4af37}.search input{border:0;outline:0;background:transparent;color:white;width:100%;font-size:11px}.progress{font-size:10px;color:#cbbba9}.progress b{color:#ffe39a}.partbar{display:flex;gap:8px;margin:12px 0 18px}.partbtn{border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#17050a;color:#e7d4bb;font-size:10px;font-weight:900;cursor:pointer}.partbtn.active{background:linear-gradient(110deg,#ffe39a,#c58a2d);color:#26090d;border-color:#e6c66c}.subjects{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.subject{border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#3a0c18,#17040a);padding:14px;color:var(--cream);cursor:pointer;text-align:left;transition:.2s}.subject:hover,.subject.active{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 12px 30px #d4af371b}.subject i{display:block;color:var(--accent);font-size:20px;margin-bottom:9px}.subject b{display:block;font:800 12px Cinzel}.subject small{display:block;color:#bfae9b;font-size:9px;margin-top:5px}.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 13px}.head h2{font:800 20px Cinzel;color:#ffe39a;margin:0}.head p{font-size:10px;color:#bfae9b;margin:5px 0 0}.units{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.unit{display:flex;flex-direction:column;min-height:205px;padding:17px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#350b17,#16040a);transition:.2s}.unit:hover{transform:translateY(-3px);border-color:var(--gold)}.unit .no{font-size:9px;letter-spacing:.13em;color:#d4af37;font-weight:900}.unit h3{font:700 14px Cinzel;color:#fff0c9;margin:10px 0 7px;line-height:1.5}.unit p{font-size:10px;line-height:1.7;color:#cbbba9;margin:0 0 13px}.unit button,.action{margin-top:auto;border:0;border-radius:9px;padding:10px 12px;background:linear-gradient(110deg,#ffe39a,#c58a2d);color:#26090d;font-size:9px;font-weight:900;cursor:pointer}.unit .tag{font-size:8px;color:#d9bd80;margin-bottom:7px}.room{display:none;margin:22px 0;padding:clamp(16px,3vw,27px);border:1px solid #d4af3780;border-radius:18px;background:linear-gradient(145deg,#2b0811,#100207);box-shadow:0 18px 45px #0005}.room.open{display:block;animation:rise .3s ease}.roomtop{display:flex;justify-content:space-between;gap:12px}.room h2{font:800 clamp(19px,4vw,27px) Cinzel;color:#ffe39a;margin:7px 0}.close{border:1px solid var(--line);background:#17050a;color:#ffe39a;border-radius:9px;padding:8px 12px;cursor:pointer;height:36px}.chaptermeta{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0 15px}.pill{font-size:8px;border:1px solid var(--line);border-radius:99px;padding:6px 9px;color:#e9d7b4}.lessonGrid{display:grid;grid-template-columns:1.45fr .8fr;gap:13px}.lesson,.aside{border:1px solid #d4af3733;border-radius:13px;background:#10030899;padding:16px}.lesson h3,.aside h3{font:700 13px Cinzel;color:#f4d58f}.lesson p,.lesson li{font-size:11px;line-height:1.9;color:#dfd0c0}.lesson ul{padding-left:20px}.aside p{font-size:10px;line-height:1.8;color:#d9c8b7}.idea{padding:12px;border-left:3px solid var(--gold);background:#d4af3710;color:#f5dfaa;font-size:10px;line-height:1.8;margin-top:13px}.vocab{padding:9px 0;border-bottom:1px solid #ffffff12;font-size:9px;color:#d9c8b7}.vocab b{color:#ffe39a}.activity{margin-top:14px;padding:13px;border:1px dashed #d4af3770;border-radius:11px;background:#d4af3709}.activity b{font:700 11px Cinzel;color:#ffe39a}.activity p{font-size:10px;line-height:1.7;color:#dfd0c0}.finish{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.finish button{border:1px solid #6ee7b7;background:#064e3b55;color:#a7f3d0;border-radius:9px;padding:10px 13px;font-size:9px;font-weight:900;cursor:pointer}.studio{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:14px 0 50px}.panel{padding:17px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#310b16,#15040a)}.panel h3{font:700 14px Cinzel;color:#ffe39a;margin:0 0 8px}.panel p{font-size:10px;color:#cbbba9;line-height:1.7}.flash{min-height:95px;display:grid;place-items:center;text-align:center;padding:14px;border:1px dashed #d4af3780;border-radius:10px;color:#ffe8ac;font-size:11px;font-weight:700;cursor:pointer;margin:12px 0}.controls{display:flex;gap:7px;flex-wrap:wrap}.controls button,.option{border:1px solid var(--line);border-radius:8px;background:#17050a;color:#f4d58f;padding:9px 11px;font-size:9px;font-weight:800;cursor:pointer}.options{display:grid;gap:7px;margin:12px 0}.option{text-align:left;color:#ead9c6}.option.correct{border-color:#34d399;color:#a7f3d0}.option.wrong{border-color:#fb7185;color:#fecdd3}.empty{padding:20px;border:1px dashed var(--line);border-radius:12px;color:#cbbba9;font-size:11px;grid-column:1/-1}footer{text-align:center;padding:22px;border-top:1px solid var(--line);color:#a99578;font-size:9px;letter-spacing:.1em}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@media(max-width:850px){.subjects{grid-template-columns:repeat(2,1fr)}.units{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.units,.studio,.lessonGrid{grid-template-columns:1fr}.hero{padding:38px 0 20px}.subject{padding:12px}.head{align-items:start;flex-direction:column}.nav{height:60px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
@@ -296,40 +296,6 @@ button{touch-action:manipulation} .intelTab,.researchTab,.caseTab,.adventureZone
  <div class="activityHubFoot"><span id="hubHint">Your activity summary will grow as you practise.</span><a href="#gameArena">PLAY GAMES →</a><a href="#intellectualStudio">THINKING STUDIO →</a><a href="#researchLab">RESEARCH LAB →</a></div>
 </section>
 <section class="dailyMission" id="dailyMission"><h3>⚡ DAILY THINKING MISSION</h3><p id="missionPrompt">A fresh question to sharpen your Social Science thinking.</p><div class="missionChoices" id="missionChoices"></div><div class="missionResult" id="missionResult" aria-live="polite"></div></section>
-<details class="sstCloudSetup" id="sstCloudSetup">
- <summary><i class="fa-solid fa-cloud-arrow-up"></i> Google-account sync · one-time cloud setup</summary>
- <div class="sstCloudSetupBody">
-  <p><strong>How it works:</strong> Sign in to Vidya Nirman with the same Google account. Your browser keeps an offline copy; when the account session is active, VN SST syncs saved progress to your private account row in Supabase.</p>
-  <p><strong>One-time database setup:</strong> Open your Supabase project → SQL Editor → New query, then run this SQL. It creates a row per signed-in user and prevents users from reading or changing anyone else's progress.</p>
-  <pre><code>create table if not exists public.vn_sst_progress (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  progress jsonb not null default '{}'::jsonb,
-  updated_at timestamptz not null default now()
-);
-
-alter table public.vn_sst_progress enable row level security;
-
-drop policy if exists "Users can read their own SST progress" on public.vn_sst_progress;
-create policy "Users can read their own SST progress"
-on public.vn_sst_progress for select
-to authenticated
-using (auth.uid() = user_id);
-
-drop policy if exists "Users can insert their own SST progress" on public.vn_sst_progress;
-create policy "Users can insert their own SST progress"
-on public.vn_sst_progress for insert
-to authenticated
-with check (auth.uid() = user_id);
-
-drop policy if exists "Users can update their own SST progress" on public.vn_sst_progress;
-create policy "Users can update their own SST progress"
-on public.vn_sst_progress for update
-to authenticated
-using (auth.uid() = user_id)
-with check (auth.uid() = user_id);</code></pre>
-  <p class="sstCloudNote">Do not put a Supabase service-role or secret key in the website. The public publishable key is intended for browser use with these Row Level Security policies enabled.</p>
- </div>
-</details>
 <section class="sstAtlas wrap" id="sstGlobalAtlas" aria-labelledby="sstAtlasTitle">
  <div class="sstAtlasHead"><div><span class="eyebrow">EXPLORE · DISCOVER · CONNECT</span><h2 id="sstAtlasTitle">🌍 GLOBAL ATLAS — THE LIVING EARTH</h2><p>Explore our planet in an interactive 3D view. Rotate the globe, zoom into regions and select glowing markers to discover important geographic locations.</p></div><span class="sstAtlasBadge">INTERACTIVE 3D EXPERIENCE</span></div>
  <div class="sstAtlasViewport"><div id="sstAtlasGlobe" role="application" aria-label="Interactive 3D Earth globe showing important world regions"></div><div class="sstAtlasGlow"></div></div>
@@ -1192,82 +1158,74 @@ function renderVnSstInteractiveLab(chapter){
 
 
 function renderVnSstGuidedLesson(chapter,sections){
- const host=document.getElementById('lesson');
- if(!host)return;
- const existing=host.querySelector('.vnLessonStructure');
- if(existing)existing.remove();
+ const host=document.getElementById('lesson');if(!host)return;
  const structure=document.createElement('div');structure.className='vnLessonStructure';
- const header=document.createElement('div');header.className='vnLessonHeader';
+ const header=document.createElement('header');header.className='vnLessonHeader';
  const eyebrow=document.createElement('span');eyebrow.className='vnFieldEyebrow';eyebrow.textContent=chapter.subject.toUpperCase()+' · GUIDED READING';
  const title=document.createElement('h3');title.textContent='Build your understanding';
- const intro=document.createElement('p');intro.textContent='Work through each lesson in sequence. Mark a section when you can explain its main idea in your own words.';
+ const intro=document.createElement('p');intro.textContent='Move through the chapter in a clear sequence. Use the contents guide to jump between ideas, then mark each lesson when you can explain it in your own words.';
  const stats=document.createElement('div');stats.className='vnLessonStats';
  const count=document.createElement('strong');count.className='vnLessonReadCount';
  const time=document.createElement('span');time.className='vnLessonReadTime';
  stats.append(count,time);
  const progress=document.createElement('div');progress.className='vnLessonProgress';progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','Chapter reading progress');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax',String(sections.length));
- const fill=document.createElement('i');progress.append(fill);
- header.append(eyebrow,title,intro,stats,progress);
+ const fill=document.createElement('i');progress.append(fill);header.append(eyebrow,title,intro,stats,progress);
  const content=document.createElement('div');content.className='vnLessonContent';
  const nav=document.createElement('nav');nav.className='vnLessonContents';nav.setAttribute('aria-label','Chapter lesson contents');
  const navHead=document.createElement('div');navHead.className='vnLessonContentsHead';
- const navTitle=document.createElement('strong');navTitle.textContent='IN THIS CHAPTER';
- const navHint=document.createElement('span');navHint.textContent='Select a lesson to jump to it';
+ const navTitle=document.createElement('strong');navTitle.textContent='CHAPTER CONTENTS';
+ const navHint=document.createElement('span');navHint.textContent=sections.length+' lessons';
  navHead.append(navTitle,navHint);
- const links=document.createElement('div');links.className='vnLessonLinks';
- nav.append(navHead,links);
- const key='vnSstReading_'+chapter.n;
+ const links=document.createElement('div');links.className='vnLessonLinks';nav.append(navHead,links);
+ const cardsWrap=document.createElement('div');cardsWrap.className='vnLessonCards';
+ const storageKey='vnSstReading_'+chapter.n;
  let completed=new Set();
- try{const raw=localStorage.getItem(key);const parsed=raw?JSON.parse(raw):[];if(Array.isArray(parsed))completed=new Set(parsed.filter(v=>Number.isInteger(v)&&v>=0&&v<sections.length))}catch(e){}
- const cards=[];
- const wordCount=sections.reduce((sum,s)=>sum+(Array.isArray(s)&&s[1]?String(s[1]).trim().split(/\s+/).length:0),0);
- const minutes=Math.max(2,Math.ceil(wordCount/210));
+ try{const raw=localStorage.getItem(storageKey);const parsed=raw?JSON.parse(raw):[];if(Array.isArray(parsed))completed=new Set(parsed.filter(v=>Number.isInteger(v)&&v>=0&&v<sections.length))}catch(e){}
+ const cards=[],navButtons=[];
+ const wordCount=sections.reduce((sum,item)=>sum+(Array.isArray(item)&&item[1]?String(item[1]).trim().split(/\s+/).filter(Boolean).length:0),0);
+ const minutes=Math.max(2,Math.ceil(wordCount/190));
  function updateProgress(){
   const done=completed.size;
   count.textContent=done+' / '+sections.length+' LESSONS UNDERSTOOD';
-  time.textContent='ABOUT '+minutes+' MIN READ';
+  time.textContent='ESTIMATED READING · '+minutes+' MIN';
   fill.style.width=(sections.length?done/sections.length*100:0)+'%';
   progress.setAttribute('aria-valuenow',String(done));
-  try{localStorage.setItem(key,JSON.stringify([...completed]))}catch(e){}
+  try{localStorage.setItem(storageKey,JSON.stringify([...completed]))}catch(e){}
   cards.forEach((card,i)=>{
-   const button=card.querySelector('.vnLessonDone');
-   const active=completed.has(i);
-   button.classList.toggle('isDone',active);
-   button.setAttribute('aria-pressed',String(active));
-   button.textContent=active?'✓ UNDERSTOOD':'MARK AS UNDERSTOOD';
-   card.classList.toggle('isUnderstood',active);
+   const button=card.querySelector('.vnLessonDone'),isDone=completed.has(i);
+   button.classList.toggle('isDone',isDone);button.setAttribute('aria-pressed',String(isDone));
+   button.textContent=isDone?'✓ UNDERSTOOD':'MARK AS UNDERSTOOD';
+   card.classList.toggle('isUnderstood',isDone);
+   navButtons[i].classList.toggle('isDone',isDone);
   });
-  if(done===sections.length&&sections.length){count.textContent='ALL '+sections.length+' LESSONS UNDERSTOOD';}
+  if(done===sections.length&&sections.length)count.textContent='CHAPTER READING COMPLETE · '+done+'/'+sections.length;
  }
  sections.forEach((section,i)=>{
   const pair=Array.isArray(section)?section:[];
   const sectionTitle=String(pair[0]||('Learning section '+(i+1)));
   const sectionBody=String(pair[1]||'This section is being prepared.');
-  const card=document.createElement('article');card.className='vnLessonSection';card.id='vnLessonSection'+(i+1);
+  const card=document.createElement('article');card.className='vnLessonSection';card.id='vnLessonSection'+chapter.n+'_'+(i+1);
   const top=document.createElement('div');top.className='vnLessonSectionTop';
   const number=document.createElement('span');number.className='vnLessonSectionNumber';number.textContent='LESSON '+String(i+1).padStart(2,'0');
   const readTag=document.createElement('span');readTag.className='vnLessonSectionTag';readTag.textContent='CORE LEARNING';
   top.append(number,readTag);
-  const heading=document.createElement('h4');heading.textContent=sectionTitle;
+  const heading=document.createElement('h4');heading.id=card.id+'_title';heading.textContent=sectionTitle;
+  card.setAttribute('aria-labelledby',heading.id);
   const body=document.createElement('p');body.className='vnLessonSectionBody';body.textContent=sectionBody;
   const foot=document.createElement('div');foot.className='vnLessonSectionFoot';
   const note=document.createElement('span');note.className='vnLessonSectionHint';note.textContent='Pause and explain this idea without looking at the paragraph.';
   const done=document.createElement('button');done.type='button';done.className='vnLessonDone';
-  done.addEventListener('click',()=>{
-   if(completed.has(i))completed.delete(i);else completed.add(i);
-   updateProgress();
-  });
-  foot.append(note,done);card.append(top,heading,body,foot);cards.push(card);content.append(card);
+  done.addEventListener('click',()=>{if(completed.has(i))completed.delete(i);else completed.add(i);updateProgress()});
+  foot.append(note,done);card.append(top,heading,body,foot);cards.push(card);cardsWrap.append(card);
   const link=document.createElement('button');link.type='button';link.className='vnLessonLink';
   const linkNo=document.createElement('span');linkNo.textContent=String(i+1).padStart(2,'0');
   const linkText=document.createElement('span');linkText.textContent=sectionTitle;
   link.append(linkNo,linkText);
   link.addEventListener('click',()=>{
    card.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-   links.querySelectorAll('button').forEach(b=>b.classList.remove('current'));
-   link.classList.add('current');
+   navButtons.forEach(b=>b.classList.remove('current'));link.classList.add('current');
   });
-  links.append(link);
+  navButtons.push(link);links.append(link);
  });
  const takeaway=document.createElement('section');takeaway.className='vnLessonTakeaway';
  const takeawayTag=document.createElement('span');takeawayTag.className='vnFieldCardTag';takeawayTag.textContent='CHAPTER SYNTHESIS';
@@ -1276,13 +1234,27 @@ function renderVnSstGuidedLesson(chapter,sections){
  const takeawayTask=document.createElement('p');takeawayTask.className='vnLessonTakeawayTask';
  const expansion=window.VN_SST_CHAPTER_EXPANSION&&window.VN_SST_CHAPTER_EXPANSION[chapter.n];
  takeawayTask.textContent=expansion&&expansion.diagram&&expansion.diagram.insight?expansion.diagram.insight:'Explain how the lesson ideas connect to a real-world example.';
+ const takeawayActions=document.createElement('div');takeawayActions.className='vnLessonTakeawayActions';
  const testButton=document.createElement('button');testButton.type='button';testButton.className='vnLessonTestJump';testButton.textContent='GO TO CHAPTER TEST →';
  testButton.addEventListener('click',()=>document.getElementById('chapterTest')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
- takeaway.append(takeawayTag,takeawayTitle,takeawayBody,takeawayTask,testButton);
- content.append(nav,takeaway);
- structure.append(header,content);
- host.append(structure);
- updateProgress();
+ const chapterNav=document.createElement('div');chapterNav.className='vnLessonChapterNav';
+ const currentIndex=chapters.findIndex(item=>item.n===chapter.n);
+ const previous=chapters[currentIndex-1],next=chapters[currentIndex+1];
+ if(previous){const prevButton=document.createElement('button');prevButton.type='button';prevButton.className='vnLessonPrev';prevButton.textContent='← PREVIOUS CHAPTER';prevButton.addEventListener('click',()=>openChapter(previous.n));chapterNav.append(prevButton)}
+ if(next){const nextButton=document.createElement('button');nextButton.type='button';nextButton.className='vnLessonNextChapter';nextButton.textContent='NEXT CHAPTER →';nextButton.addEventListener('click',()=>openChapter(next.n));chapterNav.append(nextButton)}
+ takeawayActions.append(testButton,chapterNav);
+ takeaway.append(takeawayTag,takeawayTitle,takeawayBody,takeawayTask,takeawayActions);
+ content.append(nav,cardsWrap,takeaway);
+ structure.append(header,content);host.append(structure);updateProgress();
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+   if(!visible)return;
+   const active=cards.findIndex(card=>card===visible.target);
+   navButtons.forEach((button,i)=>button.classList.toggle('current',i===active));
+  },{rootMargin:'-20% 0px -60% 0px',threshold:[0,.2,.5]});
+  cards.forEach(card=>observer.observe(card));
+ }
 }
 
 function openChapter(n){
