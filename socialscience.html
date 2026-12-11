@@ -232,6 +232,7 @@ button{touch-action:manipulation} .intelTab,.researchTab,.caseTab,.adventureZone
 @media(min-width:761px){.vnMobileMenuBtn,.vnDrawerBackdrop,.vnMobileDrawer{display:none!important}}
 </style><link rel="stylesheet" href="./sst-redesign.css">
 <link rel="stylesheet" href="./sst-interactive-labs.css">
+<link rel="stylesheet" href="./sst-guided-lessons.css">
 </head>
 <body><header><div class="wrap nav"><a class="brand" href="index.html"><img src="logo.png" alt="Vidya Nirman">VIDYA NIRMAN · VN SST</a><a class="home" href="index.html"><i class="fa-solid fa-house"></i> HOME</a><button class="vnMobileMenuBtn" id="vnMobileMenuOpen" type="button" aria-label="Open learning menu" aria-controls="vnMobileDrawer" aria-expanded="false"><i class="fa-solid fa-bars"></i><span>EXPLORE</span></button><span class="sstSyncPill" id="sstSyncStatus" role="status" aria-live="polite"><i class="fa-solid fa-cloud"></i> Checking account sync…</span></div></header>
 <div class="vnDrawerBackdrop" id="vnDrawerBackdrop" aria-hidden="true"></div>
@@ -1189,6 +1190,101 @@ function renderVnSstInteractiveLab(chapter){
  renderActive(0);
 }
 
+
+function renderVnSstGuidedLesson(chapter,sections){
+ const host=document.getElementById('lesson');
+ if(!host)return;
+ const existing=host.querySelector('.vnLessonStructure');
+ if(existing)existing.remove();
+ const structure=document.createElement('div');structure.className='vnLessonStructure';
+ const header=document.createElement('div');header.className='vnLessonHeader';
+ const eyebrow=document.createElement('span');eyebrow.className='vnFieldEyebrow';eyebrow.textContent=chapter.subject.toUpperCase()+' · GUIDED READING';
+ const title=document.createElement('h3');title.textContent='Build your understanding';
+ const intro=document.createElement('p');intro.textContent='Work through each lesson in sequence. Mark a section when you can explain its main idea in your own words.';
+ const stats=document.createElement('div');stats.className='vnLessonStats';
+ const count=document.createElement('strong');count.className='vnLessonReadCount';
+ const time=document.createElement('span');time.className='vnLessonReadTime';
+ stats.append(count,time);
+ const progress=document.createElement('div');progress.className='vnLessonProgress';progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','Chapter reading progress');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax',String(sections.length));
+ const fill=document.createElement('i');progress.append(fill);
+ header.append(eyebrow,title,intro,stats,progress);
+ const content=document.createElement('div');content.className='vnLessonContent';
+ const nav=document.createElement('nav');nav.className='vnLessonContents';nav.setAttribute('aria-label','Chapter lesson contents');
+ const navHead=document.createElement('div');navHead.className='vnLessonContentsHead';
+ const navTitle=document.createElement('strong');navTitle.textContent='IN THIS CHAPTER';
+ const navHint=document.createElement('span');navHint.textContent='Select a lesson to jump to it';
+ navHead.append(navTitle,navHint);
+ const links=document.createElement('div');links.className='vnLessonLinks';
+ nav.append(navHead,links);
+ const key='vnSstReading_'+chapter.n;
+ let completed=new Set();
+ try{const raw=localStorage.getItem(key);const parsed=raw?JSON.parse(raw):[];if(Array.isArray(parsed))completed=new Set(parsed.filter(v=>Number.isInteger(v)&&v>=0&&v<sections.length))}catch(e){}
+ const cards=[];
+ const wordCount=sections.reduce((sum,s)=>sum+(Array.isArray(s)&&s[1]?String(s[1]).trim().split(/\s+/).length:0),0);
+ const minutes=Math.max(2,Math.ceil(wordCount/210));
+ function updateProgress(){
+  const done=completed.size;
+  count.textContent=done+' / '+sections.length+' LESSONS UNDERSTOOD';
+  time.textContent='ABOUT '+minutes+' MIN READ';
+  fill.style.width=(sections.length?done/sections.length*100:0)+'%';
+  progress.setAttribute('aria-valuenow',String(done));
+  try{localStorage.setItem(key,JSON.stringify([...completed]))}catch(e){}
+  cards.forEach((card,i)=>{
+   const button=card.querySelector('.vnLessonDone');
+   const active=completed.has(i);
+   button.classList.toggle('isDone',active);
+   button.setAttribute('aria-pressed',String(active));
+   button.textContent=active?'✓ UNDERSTOOD':'MARK AS UNDERSTOOD';
+   card.classList.toggle('isUnderstood',active);
+  });
+  if(done===sections.length&&sections.length){count.textContent='ALL '+sections.length+' LESSONS UNDERSTOOD';}
+ }
+ sections.forEach((section,i)=>{
+  const pair=Array.isArray(section)?section:[];
+  const sectionTitle=String(pair[0]||('Learning section '+(i+1)));
+  const sectionBody=String(pair[1]||'This section is being prepared.');
+  const card=document.createElement('article');card.className='vnLessonSection';card.id='vnLessonSection'+(i+1);
+  const top=document.createElement('div');top.className='vnLessonSectionTop';
+  const number=document.createElement('span');number.className='vnLessonSectionNumber';number.textContent='LESSON '+String(i+1).padStart(2,'0');
+  const readTag=document.createElement('span');readTag.className='vnLessonSectionTag';readTag.textContent='CORE LEARNING';
+  top.append(number,readTag);
+  const heading=document.createElement('h4');heading.textContent=sectionTitle;
+  const body=document.createElement('p');body.className='vnLessonSectionBody';body.textContent=sectionBody;
+  const foot=document.createElement('div');foot.className='vnLessonSectionFoot';
+  const note=document.createElement('span');note.className='vnLessonSectionHint';note.textContent='Pause and explain this idea without looking at the paragraph.';
+  const done=document.createElement('button');done.type='button';done.className='vnLessonDone';
+  done.addEventListener('click',()=>{
+   if(completed.has(i))completed.delete(i);else completed.add(i);
+   updateProgress();
+  });
+  foot.append(note,done);card.append(top,heading,body,foot);cards.push(card);content.append(card);
+  const link=document.createElement('button');link.type='button';link.className='vnLessonLink';
+  const linkNo=document.createElement('span');linkNo.textContent=String(i+1).padStart(2,'0');
+  const linkText=document.createElement('span');linkText.textContent=sectionTitle;
+  link.append(linkNo,linkText);
+  link.addEventListener('click',()=>{
+   card.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+   links.querySelectorAll('button').forEach(b=>b.classList.remove('current'));
+   link.classList.add('current');
+  });
+  links.append(link);
+ });
+ const takeaway=document.createElement('section');takeaway.className='vnLessonTakeaway';
+ const takeawayTag=document.createElement('span');takeawayTag.className='vnFieldCardTag';takeawayTag.textContent='CHAPTER SYNTHESIS';
+ const takeawayTitle=document.createElement('h4');takeawayTitle.textContent='The central idea to carry forward';
+ const takeawayBody=document.createElement('p');takeawayBody.textContent=chapter.desc;
+ const takeawayTask=document.createElement('p');takeawayTask.className='vnLessonTakeawayTask';
+ const expansion=window.VN_SST_CHAPTER_EXPANSION&&window.VN_SST_CHAPTER_EXPANSION[chapter.n];
+ takeawayTask.textContent=expansion&&expansion.diagram&&expansion.diagram.insight?expansion.diagram.insight:'Explain how the lesson ideas connect to a real-world example.';
+ const testButton=document.createElement('button');testButton.type='button';testButton.className='vnLessonTestJump';testButton.textContent='GO TO CHAPTER TEST →';
+ testButton.addEventListener('click',()=>document.getElementById('chapterTest')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
+ takeaway.append(takeawayTag,takeawayTitle,takeawayBody,takeawayTask,testButton);
+ content.append(nav,takeaway);
+ structure.append(header,content);
+ host.append(structure);
+ updateProgress();
+}
+
 function openChapter(n){
  n=Number(n);
  const c=chapters.find(x=>x.n===n);
@@ -1204,10 +1300,8 @@ function openChapter(n){
 
   /* Render the essential lesson first. Optional features must never block it. */
   if(!sections.length)throw new Error('This chapter has no learning sections in its content data.');
-  $('lesson').innerHTML='<h3>LEARN THE BIG IDEAS</h3>'+sections.map((section,i)=>{
-   if(!Array.isArray(section)||section.length<2) return '<div class="sstRuntimeError">A learning section is incomplete.</div>';
-   return '<h3 style="margin-top:18px">'+(i+1)+'. '+section[0]+'</h3><p>'+section[1]+'</p>';
-  }).join('')+'<div class="idea"><b>CORE UNDERSTANDING</b><br>'+c.desc+'</div><h3 style="margin-top:18px">CHAPTER CHECK</h3>'+((c.check||[]).map((q,i)=>'<div class="activity"><b>Q'+(i+1)+'. '+q+'</b><p>Think through the idea and explain your answer in your own words. Use the chapter sections to support your reasoning.</p></div>').join(''));
+  $('lesson').innerHTML='';
+  renderVnSstGuidedLesson(c,sections);
 
   renderVnSstChapterFieldGuide(c);
   renderVnSstInteractiveLab(c);
