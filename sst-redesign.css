@@ -1,0 +1,240 @@
+/* VN SST cohesive visual system — chapter-first, accessible and responsive */
+:root{
+ --vn-ink:#10050b;--vn-panel:#1b0811;--vn-panel-2:#260d19;--vn-maroon:#4b182b;
+ --vn-gold:#d9b45f;--vn-gold-bright:#f5df9f;--vn-cream:#fff0d2;--vn-muted:#d1bdad;
+ --vn-line:rgba(226,188,104,.22);--vn-shadow:0 18px 46px rgba(0,0,0,.25);
+}
+html{scroll-padding-top:94px}
+body{background:radial-gradient(ellipse at 15% -12%,rgba(118,40,62,.34),transparent 34%),radial-gradient(ellipse at 92% 26%,rgba(133,91,35,.09),transparent 28%),#0d0409;color:var(--vn-cream)}
+header{background:rgba(15,4,10,.94);border-bottom-color:var(--vn-line);box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.nav{max-width:1320px}
+.brand{font-size:14px;letter-spacing:.07em}
+.brand img{width:42px;height:42px}
+.home,.ghost{font-size:11px;border-color:var(--vn-line);padding:11px 16px;transition:background .18s,border-color .18s}
+.home:hover,.ghost:hover{background:#321020;border-color:var(--vn-gold)}
+main.wrap{width:min(1320px,calc(100% - 44px));max-width:1320px}
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;text-align:left;margin:25px 0 19px;
+ padding:clamp(28px,5vw,58px);border:1px solid rgba(233,195,107,.36);border-radius:26px;
+ background:radial-gradient(circle at 84% 24%,rgba(208,162,72,.17),transparent 28%),linear-gradient(125deg,#431629 0%,#270d1b 48%,#140711 100%);
+ box-shadow:var(--vn-shadow),inset 0 1px rgba(255,255,255,.045)
+}
+.hero:after{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:-100px;bottom:-230px;border:1px solid rgba(236,197,111,.15);border-radius:50%;box-shadow:0 0 0 28px rgba(236,197,111,.025),0 0 0 64px rgba(236,197,111,.018)}
+.hero .eyebrow{font-size:11px;letter-spacing:.18em;color:#e9c878}
+.hero h1{max-width:850px;margin:15px 0 12px;font-size:clamp(42px,6.5vw,76px);line-height:1.04;letter-spacing:.025em}
+.hero p{max-width:760px;margin:0;color:#ead9c8;font-size:clamp(14px,1.3vw,17px);line-height:1.85}
+.stats{justify-content:flex-start;gap:10px;margin-top:24px}
+.stat{min-width:125px;padding:12px 15px;border:1px solid rgba(233,195,107,.25);border-radius:12px;background:rgba(12,3,9,.34);font-size:10px;letter-spacing:.07em}
+.stat b{font-size:18px;color:#ffe7a4}
+.vnHeroActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.vnHeroPrimary,.vnHeroSecondary{display:inline-flex;min-height:46px;align-items:center;justify-content:center;gap:10px;padding:12px 18px;border-radius:11px;font-size:11px;font-weight:900;letter-spacing:.07em;transition:transform .18s,filter .18s,border-color .18s}
+.vnHeroPrimary{color:#25100e;background:linear-gradient(110deg,#fff0b8,#d0a04a);box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.vnHeroSecondary{color:#f7e5bd;border:1px solid rgba(234,198,116,.42);background:rgba(15,4,10,.34)}
+.vnHeroPrimary:hover,.vnHeroSecondary:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.sstQuickNav{
+ position:sticky;top:68px;z-index:15;display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;
+ margin:0 0 20px;padding:10px;border:1px solid var(--vn-line);border-radius:14px;
+ background:rgba(18,5,12,.91);backdrop-filter:blur(14px);box-shadow:0 9px 25px rgba(0,0,0,.18);
+ scrollbar-width:thin;scrollbar-color:#78512d transparent
+}
+.sstQuickNav a{flex:0 0 auto;white-space:nowrap;padding:10px 13px;border:1px solid transparent;border-radius:9px;color:#e8d7c0;font-size:10px;font-weight:850;letter-spacing:.035em;transition:background .16s,border-color .16s}
+.sstQuickNav a:hover{background:#351323;border-color:rgba(230,190,104,.24);color:#ffe9ae}
+.toolbar{gap:14px;margin:20px 0 15px;padding:13px;border:1px solid var(--vn-line);border-radius:15px;background:rgba(28,8,18,.72)}
+.search{min-height:48px;padding:12px 15px;border-color:rgba(226,188,104,.28);border-radius:11px;background:#12050c}
+.search i{font-size:14px}
+.search input{font-size:14px}
+.search input::placeholder{color:#a99486}
+.progress{font-size:11px;font-weight:800;letter-spacing:.04em}
+.progress b{font-size:14px}
+.resumeChapter{font-size:10px}
+.partbar{gap:9px;margin:15px 0}
+.partbtn{min-height:42px;padding:11px 16px;border-radius:10px;font-size:10px;letter-spacing:.04em}
+.subjects{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0 22px}
+.subject{position:relative;display:flex;min-height:116px;flex-direction:column;justify-content:center;gap:5px;overflow:hidden;padding:17px;border-color:var(--vn-line);border-radius:15px;background:linear-gradient(150deg,rgba(59,19,38,.96),rgba(20,5,13,.98));box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.subject i{margin:0 0 5px;font-size:22px}
+.subject b{font:800 13px 'Plus Jakarta Sans',sans-serif;letter-spacing:.01em}
+.subject small{font-size:10px;line-height:1.5;color:#cdbba9}
+.subject.active{border-color:#e7c36e;background:linear-gradient(145deg,#542138,#28101c);box-shadow:0 0 0 1px rgba(230,195,107,.13),0 12px 27px rgba(0,0,0,.2)}
+.subject.active:before{content:"SELECTED";position:absolute;top:9px;right:10px;color:#f0d58e;font-size:7px;font-weight:900;letter-spacing:.12em}
+.head{align-items:center;margin:28px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--vn-line)}
+.head h2{font-size:clamp(21px,2vw,27px);letter-spacing:.035em}
+.head p{font-size:13px;line-height:1.65}
+.head .eyebrow{font-size:10px}
+.units{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.unit{
+ position:relative;isolation:isolate;min-height:250px;overflow:hidden;padding:21px;
+ border:1px solid var(--vn-line);border-radius:18px;
+ background:radial-gradient(circle at 100% 0%,rgba(219,177,92,.11),transparent 34%),linear-gradient(145deg,#351323,#170710);
+ box-shadow:0 10px 25px rgba(0,0,0,.16);transition:transform .2s,border-color .2s,box-shadow .2s
+}
+.unit:after{content:"";position:absolute;z-index:-1;width:150px;height:150px;right:-80px;bottom:-85px;border:1px solid rgba(228,187,99,.16);border-radius:50%;box-shadow:0 0 0 18px rgba(228,187,99,.025)}
+.unit:hover{transform:translateY(-4px);border-color:rgba(239,203,122,.66);box-shadow:0 18px 35px rgba(0,0,0,.27)}
+.unitTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.unit .no{font-size:10px;letter-spacing:.13em;color:#f0d07d}
+.unitGlyph{display:grid;place-items:center;width:43px;height:43px;border:1px solid rgba(232,194,109,.28);border-radius:13px;color:#f3d78f;background:rgba(212,175,55,.09);font-size:18px}
+.unit .tag{margin:13px 0 5px;color:#d8b96f;font-size:9px;font-weight:900;letter-spacing:.12em}
+.unit h3{margin:7px 0 9px;color:#fff0cf;font:750 17px/1.45 'Plus Jakarta Sans',sans-serif}
+.unit p{margin:0 0 17px;color:#d5c2b0;font-size:12px;line-height:1.8}
+.unit button,.action{min-height:43px;padding:11px 14px;border-radius:10px;font-size:10px;letter-spacing:.06em}
+.room{margin:25px 0 35px;padding:clamp(18px,3vw,32px);border:1px solid rgba(232,193,106,.42);border-radius:24px;background:radial-gradient(circle at 95% 0%,rgba(208,162,72,.1),transparent 28%),linear-gradient(145deg,#2a101e,#10050c);box-shadow:var(--vn-shadow)}
+.roomtop{align-items:center}
+.room h2{font-size:clamp(23px,3vw,34px);line-height:1.25}
+.chaptermeta{gap:8px;margin:12px 0 20px}
+.pill{padding:7px 11px;font-size:9px;letter-spacing:.035em}
+.lessonGrid{grid-template-columns:minmax(0,1.55fr) minmax(245px,.72fr);gap:17px;align-items:start}
+.lesson,.aside{border-color:var(--vn-line);border-radius:16px;background:rgba(11,3,8,.6)}
+.lesson{padding:clamp(18px,2.6vw,30px)}
+.lesson h3,.aside h3{font-size:16px;line-height:1.5}
+.lesson p,.lesson li{font-size:15px;line-height:2;color:#eadbca}
+.lesson p{margin:10px 0 16px}
+.lesson ul{padding-left:22px}
+.aside{position:sticky;top:98px;padding:20px}
+.aside p{font-size:13px;line-height:1.85}
+.vocab{padding:12px 0;font-size:12px;line-height:1.7}
+.idea{padding:15px;font-size:13px;line-height:1.85;border-radius:0 11px 11px 0}
+.activity{padding:17px;border-style:solid;border-color:var(--vn-line);border-radius:13px}
+.activity b{font-size:13px}
+.activity p{font-size:14px;line-height:1.85}
+.visualLab,.chapterTest{padding:20px;border-radius:17px;background:linear-gradient(145deg,#24101b,#12060d)}
+.visualHead h3,.chapterTest h3{font-size:16px}
+.visualTab{padding:10px 14px;font-size:10px}
+.visualCanvas{min-height:190px}
+.testQ strong,.testExplain{font-size:13px;line-height:1.8}
+.testOption{padding:12px 14px;font-size:13px}
+.testScore{font-size:13px}
+.testReset{padding:11px 14px;font-size:10px}
+#vnSstChapterFieldGuide{margin:20px 0 28px}
+#vnSstChapterFieldGuide .vnFieldTop h3{font-size:clamp(24px,3vw,36px)}
+#vnSstChapterFieldGuide .vnFieldTop p{font-size:16px}
+#vnSstChapterFieldGuide .vnFieldCard p{font-size:15px}
+#vnSstChapterFieldGuide figcaption{font-size:14px}
+.chapterCompanion{gap:14px}
+.companionHeading h3{font-size:20px}
+.companionEyebrow{font-size:10px}
+.companionCard{padding:19px}
+.companionCard h4{font-size:16px}
+.companionCard p,.companionCard li{font-size:14px;line-height:1.85}
+.methodWorked li{font-size:14px;line-height:1.9}
+.methodPrompt,.methodExtract,.methodAnswer p,.methodModel p{font-size:14px;line-height:1.85}
+.passport,.activityHub,.dailyMission,.sstCloudSetup,.sstAtlas,.gameArena,.intelLab,.researchLab,.caseLab,.adventureQuest,.metaverse,.panel{
+ margin-top:24px;margin-bottom:24px;border-radius:20px
+}
+.passport,.activityHub,.dailyMission,.gameArena,.intelLab,.researchLab,.caseLab,.adventureQuest,.metaverse{padding:clamp(18px,3vw,30px)}
+.passportHead h2,.activityHubHead h2,.gameHeading h2,.intelHead h2,.researchLab h2,.caseLab h2,.adventureTop h2,.metaHead h2{font-size:clamp(21px,2.5vw,29px)}
+.passportHead p,.activityHubHead p,.gameHeading p,.intelHead p,.researchLab>p,.caseLab>p,.adventureTop p,.metaHead p{font-size:14px;line-height:1.85}
+.passportStat b{font-size:25px}
+.passportStat span,.earnedBadge small{font-size:10px}
+.badgeShelf{gap:12px}
+.earnedBadge{min-height:112px;padding:15px}
+.activityTiles{gap:12px}
+.activityTile{min-height:120px;padding:16px}
+.activityTile b{font-size:29px}
+.activityTile small{font-size:10px;letter-spacing:.07em}
+.dailyMission h3{font-size:18px}
+.dailyMission p,.missionResult{font-size:14px;line-height:1.8}
+.missionChoices button{font-size:13px!important;padding:12px 15px!important}
+.sstCloudSetup summary{font-size:12px;padding:16px 19px}
+.sstCloudSetupBody p,.sstCloudSetupBody li{font-size:13px;line-height:1.8}
+.sstCloudSetup pre{overflow:auto;padding:16px;border-radius:12px;font-size:12px}
+.sstAtlas{width:100%;padding:clamp(18px,3vw,28px);border:1px solid var(--vn-line);background:linear-gradient(145deg,#20101b,#10050c);box-shadow:var(--vn-shadow)}
+.sstAtlasHead h2{font-size:clamp(22px,2.7vw,30px)}
+.sstAtlasHead p,.sstAtlasFoot{font-size:13px;line-height:1.8}
+.sstAtlasViewport{border-radius:17px;overflow:hidden}
+#knowledgeStudio h2{font-size:clamp(22px,2.5vw,28px)}
+#knowledgeStudio p{font-size:13px;line-height:1.7}
+.studio{gap:15px;margin-bottom:32px}
+.panel{padding:21px;border-color:var(--vn-line);background:linear-gradient(145deg,#2b1220,#150710)}
+.panel h3{font-size:17px}
+.panel p{font-size:13px;line-height:1.8}
+.flash{min-height:150px;padding:22px;font-size:16px;line-height:1.7;border-radius:14px;background:radial-gradient(circle at top right,rgba(215,177,95,.12),transparent 40%),#160711}
+.controls{gap:9px}
+.controls button,.option{padding:11px 14px;font-size:10px}
+.option{font-size:13px;line-height:1.6}
+.gameArena{padding:clamp(18px,3vw,28px)}
+.gameMode,.intelTab,.researchTab,.caseTab{min-height:42px;padding:10px 14px;font-size:10px}
+.gameBoard,.intelCard,.researchPanel,.caseEvidence{font-size:14px;line-height:1.8}
+.intelTabs,.researchTabs,.caseTabs,.gameModes{gap:9px}
+.adventureZone{min-height:105px}
+.adventureZone b{font-size:11px}
+.adventureZone small{font-size:10px}
+footer{padding:30px 18px;font-size:10px}
+a,button{touch-action:manipulation}
+:focus-visible{outline:2px solid #f4da91!important;outline-offset:3px}
+@media(max-width:1000px){
+ .subjects{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .units{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lessonGrid{grid-template-columns:minmax(0,1fr) 260px}
+ .sstQuickNav{top:60px}
+}
+@media(max-width:760px){
+ main.wrap{width:min(100% - 28px,680px)}
+ .hero{margin:14px 0;padding:25px 20px;border-radius:19px}
+ .hero h1{font-size:clamp(36px,10vw,54px)}
+ .hero p{font-size:14px;line-height:1.8}
+ .stats{gap:7px}
+ .stat{flex:1 1 calc(50% - 7px);min-width:0;padding:10px}
+ .stat b{font-size:16px}
+ .vnHeroActions{display:grid;grid-template-columns:1fr}
+ .vnHeroPrimary,.vnHeroSecondary{width:100%;min-height:46px}
+ .sstQuickNav{top:60px;margin:8px 0 14px;padding:7px;border-radius:11px}
+ .sstQuickNav a{padding:9px 11px;font-size:9px}
+ .toolbar{padding:10px}
+ .search{min-width:100%;flex-basis:100%}
+ .progress{padding:4px}
+ .partbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .partbtn{min-height:43px;padding:9px 6px;font-size:9px;line-height:1.35}
+ .subjects{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .subject{min-height:105px;padding:13px}
+ .subject b{font-size:12px}
+ .subject small{font-size:9px}
+ .head{margin:23px 0 12px}
+ .head h2{font-size:22px}
+ .units{grid-template-columns:1fr;gap:10px}
+ .unit{min-height:0;padding:17px}
+ .unit h3{font-size:17px}
+ .unit p{font-size:13px;line-height:1.75}
+ .unit button{margin-top:10px}
+ .room{padding:14px;border-radius:17px}
+ .lessonGrid{grid-template-columns:1fr}
+ .aside{position:static}
+ .lesson{padding:16px}
+ .lesson p,.lesson li{font-size:14px;line-height:1.9}
+ .lesson h3,.aside h3{font-size:16px}
+ .activity p{font-size:13px}
+ #vnSstChapterFieldGuide .vnFieldTop h3{font-size:24px}
+ #vnSstChapterFieldGuide .vnFieldTop p{font-size:14px}
+ .chapterCompanion{grid-template-columns:1fr;padding:13px}
+ .companionHeading{grid-column:auto}
+ .companionCard{padding:15px}
+ .companionCard p,.companionCard li{font-size:13px}
+ .activityTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .activityTile{min-height:104px}
+ .passportStats{gap:8px}
+ .passportStat{flex:1 1 30%;min-width:0}
+ .badgeShelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .studio{grid-template-columns:1fr}
+ .flash{min-height:125px}
+ .gameModes,.intelTabs,.researchTabs,.caseTabs{display:flex;overflow-x:auto;flex-wrap:nowrap;padding-bottom:5px}
+ .gameMode,.intelTab,.researchTab,.caseTab{flex:0 0 auto;white-space:nowrap}
+ .adventureZones{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sstAtlas{padding:14px}
+ .sstAtlasHead{display:block}
+ .sstAtlasBadge{display:inline-flex;margin-top:10px}
+ .sstAtlasViewport{min-height:240px}
+ .sstAtlasControls{gap:8px}
+ .sstAtlasControls button{min-height:40px}
+ .vnSstGlobe{height:330px;min-height:280px}
+ .vnLeafletMap{height:340px}
+}
+@media(max-width:390px){
+ main.wrap{width:calc(100% - 20px)}
+ .hero{padding:22px 15px}
+ .subjects{grid-template-columns:1fr 1fr}
+ .partbtn{font-size:8px}
+ .unitGlyph{width:38px;height:38px}
+ .sstQuickNav a{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .vnHeroPrimary,.vnHeroSecondary,.unit,.subject{transition:none!important}
+ .vnHeroPrimary:hover,.vnHeroSecondary:hover,.unit:hover,.subject:hover{transform:none}
+}
