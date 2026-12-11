@@ -85,3 +85,27 @@
 @media(prefers-reduced-motion:reduce){
  .vnLessonProgress i,.vnLessonLink,.vnLessonSection{transition:none!important}
 }
+
+/* One obvious path through every chapter */
+.vnChapterJourney{
+ display:flex;align-items:center;justify-content:center;gap:clamp(7px,1.5vw,16px);
+ margin:13px 0 18px;padding:13px 16px;border:1px solid rgba(225,187,101,.24);
+ border-radius:14px;background:linear-gradient(105deg,rgba(50,18,36,.96),rgba(20,6,13,.96));
+}
+.vnJourneyStep{display:flex;align-items:center;gap:9px;min-width:0;padding:7px 10px;border:1px solid transparent;border-radius:9px;color:#ddccb8;text-decoration:none;transition:background .16s,border-color .16s}
+.vnJourneyStep:hover,.vnJourneyStep.active{border-color:rgba(230,195,107,.38);background:rgba(212,175,55,.1);color:#fff0c2}
+.vnJourneyNumber{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid rgba(230,195,107,.38);border-radius:9px;color:#f0d68f;font-size:10px;font-weight:900}
+.vnJourneyStep strong{font-size:10px;letter-spacing:.1em}
+.vnJourneyConnector{color:#bc9651;font-size:16px;font-weight:800}
+#vnSstChapterFieldGuide,#vnLessonStructure,#vnSstInteractiveLab,#chapterTest{scroll-margin-top:94px}
+@media(max-width:760px){
+ .vnChapterJourney{justify-content:space-between;gap:3px;margin:10px 0 13px;padding:8px 5px}
+ .vnJourneyStep{flex:1;flex-direction:column;gap:5px;padding:6px 3px}
+ .vnJourneyNumber{width:27px;height:27px;flex-basis:27px}
+ .vnJourneyStep strong{font-size:8px;letter-spacing:.06em}
+ .vnJourneyConnector{font-size:12px}
+}
+@media(max-width:360px){
+ .vnJourneyStep strong{font-size:7px}
+ .vnJourneyConnector{font-size:10px}
+}
