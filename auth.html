@@ -41,8 +41,19 @@
  let mode='login'; const form=document.getElementById('auth-form'); const name=document.getElementById('name'); const email=document.getElementById('email'); const password=document.getElementById('password'); const submit=document.getElementById('submit-btn');
  function setMode(m){mode=m;document.getElementById('tab-login').className=m==='login'?'btn':'secondary';document.getElementById('tab-signup').className=m==='signup'?'btn':'secondary';name.parentElement.style.display=m==='signup'?'block':'none';submit.textContent=m==='signup'?'Create account':'Sign in';password.autocomplete=m==='signup'?'new-password':'current-password';}
  document.getElementById('tab-login').onclick=()=>setMode('login'); document.getElementById('tab-signup').onclick=()=>setMode('signup'); setMode('login');
- client.auth.getSession().then(({data})=>{if(data.session&&!params.has('mode')) location.replace(safeNext);});
- client.auth.onAuthStateChange((event,session)=>{if(session&&(event==='SIGNED_IN'||event==='INITIAL_SESSION')){if(params.get('mode')==='reset') return; location.replace(safeNext);}});
+ // Surface provider callback errors instead of leaving students on a blank/unchanged page.
+ const callbackError=params.get('error_description')||params.get('error');
+ if(callbackError) message(decodeURIComponent(callbackError.replace(/\\+/g,' ')),true);
+ client.auth.getSession().then(({data,error})=>{
+  if(error){message('Session check failed: '+error.message,true);return;}
+  if(data?.session&&!params.has('mode')) location.replace(safeNext);
+ }).catch(err=>message('Could not check your sign-in session: '+(err?.message||'Network error'),true));
+ client.auth.onAuthStateChange((event,session)=>{
+  if(session&&(event==='SIGNED_IN'||event==='INITIAL_SESSION')){
+   if(params.get('mode')==='reset') return;
+   location.replace(safeNext);
+  }
+ });
  form.addEventListener('submit',async e=>{e.preventDefault();submit.disabled=true;const old=submit.textContent;submit.textContent='Please wait…';try{
   let result;
   if(mode==='reset'){result=await client.auth.updateUser({password:password.value});if(!result.error){message('Password update ho gaya! Ab sign in kar sakte ho.');setMode('login');params.delete('mode');history.replaceState({},'',location.pathname+'?next='+encodeURIComponent(safeNext));}}
@@ -50,8 +61,21 @@
   else {result=await client.auth.signInWithPassword({email:email.value.trim(),password:password.value});}
   if(result.error)message(result.error.message,true); else if(mode==='login'&&result.data.session)location.replace(safeNext);
  }catch(err){message(err.message||'Something went wrong.',true);}finally{submit.disabled=false;submit.textContent=old;}});
- document.getElementById('google-btn').onclick=async()=>{try{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('auth.html?next='+encodeURIComponent(safeNext),location.origin).href}});if(error)message(error.message,true);}catch(e){message(e.message,true);}};
- document.getElementById('reset-btn').onclick=async()=>{const addr=email.value.trim();if(!addr){message('Pehle Email field mein apna email likho, phir Forgot password dabao.',true);email.focus();return;}try{const {error}=await client.auth.resetPasswordForEmail(addr,{redirectTo:new URL('auth.html?mode=reset&next='+encodeURIComponent(safeNext),location.origin).href});if(error)message(error.message,true);else message('Password reset link email kar diya gaya hai. Inbox/spam check karo.');}catch(e){message(e.message,true);}};
+ document.getElementById('google-btn').onclick=async()=>{
+  const btn=document.getElementById('google-btn');btn.disabled=true;btn.textContent='Connecting to Google…';
+  try{
+   const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('auth.html?next='+encodeURIComponent(safeNext),location.origin).href}});
+   if(error)message('Google sign-in: '+error.message,true);
+  }catch(e){message('Google sign-in could not start: '+(e?.message||'Network error'),true);}
+  finally{btn.disabled=false;btn.textContent='Continue with Google';}
+ };
+ document.getElementById('reset-btn').onclick=async()=>{
+  const addr=email.value.trim();if(!addr){message('Pehle Email field mein apna email likho, phir Forgot password dabao.',true);email.focus();return;}
+  const btn=document.getElementById('reset-btn');btn.disabled=true;
+  try{const {error}=await client.auth.resetPasswordForEmail(addr,{redirectTo:new URL('auth.html?mode=reset&next='+encodeURIComponent(safeNext),location.origin).href});if(error)message('Password reset: '+error.message,true);else message('Password reset link email kar diya gaya hai. Inbox/spam check karo.');}
+  catch(e){message('Password reset failed: '+(e?.message||'Network error'),true);}
+  finally{btn.disabled=false;}
+ };
  if(params.get('mode')==='reset'){mode='reset';name.parentElement.style.display='none';email.parentElement.style.display='none';email.required=false;password.autocomplete='new-password';password.placeholder='Enter a new password';password.minLength=6;submit.textContent='Update password';document.getElementById('auth-tabs').style.display='none';document.getElementById('google-btn').style.display='none';document.getElementById('reset-btn').style.display='none';message('Naya password set karo. Email ke recovery link se hi is page par aana.');}
 })();
 </script>
