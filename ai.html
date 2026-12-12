@@ -785,7 +785,7 @@ async function ask(question,retry=false){
    liveRow.append(av,bubble);messages.appendChild(liveRow);
    const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',done=false,renderQueued=false,lastRenderAt=0;
    // Keep streaming paints cheap: update plain text while tokens arrive, then format once.
-   const queueLiveRender=()=>{if(renderQueued)return;renderQueued=true;const wait=Math.max(0,180-(performance.now()-lastRenderAt));setTimeout(()=>{renderQueued=false;lastRenderAt=performance.now();bubble.textContent=answer},wait)};
+   const queueLiveRender=()=>{if(renderQueued)return;renderQueued=true;const wait=Math.max(0,260-(performance.now()-lastRenderAt));setTimeout(()=>{renderQueued=false;lastRenderAt=performance.now();if(bubble.isConnected)bubble.textContent=answer},wait)};
    while(!done){
     const part=await reader.read();done=part.done;buffer+=decoder.decode(part.value||new Uint8Array(),{stream:!done});
     const events=buffer.split(/\r?\n\r?\n/);buffer=events.pop()||'';
@@ -816,7 +816,7 @@ async function ask(question,retry=false){
    const retryBtn=document.createElement('button');retryBtn.className='ghost-btn';retryBtn.textContent='↻ Try again';retryBtn.style.marginTop='10px';retryBtn.addEventListener('click',()=>ask(question,true));row.querySelector('.bubble').appendChild(retryBtn);}
   }
  }finally{
-  clearTimeout(timer);busy=false;if(activeController===controller)activeController=null;if(activeRequestSessionId===s.id)activeRequestSessionId=null;send.disabled=false;$('stopBtn').disabled=true;if(activeId===s.id){input.focus({preventScroll:true});}
+  clearTimeout(timer);busy=false;if(activeController===controller)activeController=null;if(activeRequestSessionId===s.id)activeRequestSessionId=null;send.disabled=false;$('stopBtn').disabled=true;
  }
 }
 form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q||busy)return;input.value='';input.style.height='auto';ask(q)});
