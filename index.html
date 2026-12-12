@@ -18,6 +18,10 @@
     <meta name="twitter:title" content="Vidya Nirman | Learn, Create & Achieve">
     <meta name="twitter:description" content="Vidya Nirman — Learn, Create & Achieve. Vidyanirman Bio: Explore Cell Organelles with Anmol Tiwari & Amrit Singh. Coding lessons and interactive learning.">
     <link rel="icon" type="image/png" href="logo.png">
+    <!-- Warm up shared CDN connections to reduce first-render connection delays. -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5403264455389390"
@@ -397,6 +401,17 @@
 :focus-visible{outline:2px solid #ffe39a;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto!important}*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
+
+<style id="vn-hidden-tab-performance">
+/* Pause decorative CSS motion while the page is in a background tab. */
+html.vn-page-hidden *,
+html.vn-page-hidden *::before,
+html.vn-page-hidden *::after{animation-play-state:paused!important}
+</style>
+<script>
+/* Avoid compositor work on decorative motion while this tab is not visible. */
+(()=>{const sync=()=>document.documentElement.classList.toggle('vn-page-hidden',document.hidden);document.addEventListener('visibilitychange',sync,{passive:true});sync()})();
+</script>
 </head>
 <body class="relative min-h-screen jali-pattern selection:bg-amber-500 selection:text-red-950">
 <a class="vn-skip-link" href="#home">Skip to main content</a>
