@@ -41,6 +41,11 @@
       name.textContent='Vidya Nirman'; action.textContent='Sign in'; action.href='auth.html?next='+next; action.onclick=null;
     }
   }
-  client.auth.getSession().then(({data})=>render(data.session));
-  client.auth.onAuthStateChange((_event, session)=>render(session));
+  client.auth.getSession()
+    .then(({data,error})=>{
+      if(error){name.textContent='Account status unavailable';action.textContent='Retry sign in';action.href='auth.html?next='+next;return;}
+      return render(data?.session||null);
+    })
+    .catch(()=>{name.textContent='Account status unavailable';action.textContent='Retry sign in';action.href='auth.html?next='+next;});
+  client.auth.onAuthStateChange((_event, session)=>{render(session).catch(()=>{name.textContent='Account status unavailable';});});
 })();
