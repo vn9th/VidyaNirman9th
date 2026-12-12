@@ -43,7 +43,7 @@
  document.getElementById('tab-login').onclick=()=>setMode('login'); document.getElementById('tab-signup').onclick=()=>setMode('signup'); setMode('login');
  // Surface provider callback errors instead of leaving students on a blank/unchanged page.
  const callbackError=params.get('error_description')||params.get('error');
- if(callbackError) message(decodeURIComponent(callbackError.replace(/\\+/g,' ')),true);
+ if(callbackError) message(callbackError,true);
  client.auth.getSession().then(({data,error})=>{
   if(error){message('Session check failed: '+error.message,true);return;}
   if(data?.session&&!params.has('mode')) location.replace(safeNext);
