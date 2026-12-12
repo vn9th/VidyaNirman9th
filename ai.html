@@ -538,6 +538,23 @@ body::before,body::after,.topbar::after{display:none!important;filter:none!impor
   .composer-wrap{isolation:isolate}
 }
 
+
+/* Performance pass: remove continuously composited effects that cause scroll jank. */
+.sidebar,.topbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.messages{contain:layout style}
+.message{animation:none!important;content-visibility:auto;contain-intrinsic-size:auto 112px}
+.message.assistant .avatar{animation:none!important}
+.answer-table-wrap{animation:none!important;box-shadow:none}
+.answer-flashcard{animation:none!important;transition:border-color .15s ease,background-color .15s ease;box-shadow:0 8px 20px #0003}
+.answer-flashcard:before{display:none!important}
+.answer-flashcard:hover,.answer-flashcard.revealed{transform:none!important}
+.welcome-mark,.welcome-mark:after{animation:none!important}
+.welcome-mark:after{display:none!important}
+.suggestion:after{display:none!important}
+.suggestion:hover{transform:none!important}
+.composer,.composer:focus-within{transition:border-color .15s ease,box-shadow .15s ease}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none!important}}
+
 </style>
 </head>
 <body>
