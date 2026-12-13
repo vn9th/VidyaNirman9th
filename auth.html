@@ -22,7 +22,7 @@
 <button id="submit-btn" class="btn" type="submit">Sign in</button>
 </form>
 <button id="google-btn" class="secondary mt-3" type="button">Continue with Google</button>
-<button id="reset-btn" class="w-full text-sm text-amber-200 underline mt-4" type="button">Forgot password?</button>
+<button id="reset-btn" class="w-full text-sm text-amber-200 underline mt-4" type="button">Set / reset password (Google users too)</button>
 <p class="text-xs text-amber-100/60 text-center mt-6">By continuing, you agree to use this learning site responsibly.</p>
 <a id="back-link" href="index.html" class="block text-center text-sm gold mt-5">← Back to Vidya Nirman</a>
 </main>
@@ -58,8 +58,18 @@
   let result;
   if(mode==='reset'){result=await client.auth.updateUser({password:password.value});if(!result.error){message('Password update ho gaya! Ab sign in kar sakte ho.');setMode('login');params.delete('mode');history.replaceState({},'',location.pathname+'?next='+encodeURIComponent(safeNext));}}
   else if(mode==='signup'){result=await client.auth.signUp({email:email.value.trim(),password:password.value,options:{data:{full_name:name.value.trim()},emailRedirectTo:new URL('auth.html?next='+encodeURIComponent(safeNext),location.origin).href}});if(!result.error){if(result.data.session)message('Account created! You are signed in.');else message('Signup successful. Apne email mein confirmation link check karo, phir sign in karna.');}}
-  else {result=await client.auth.signInWithPassword({email:email.value.trim(),password:password.value});}
-  if(result.error)message(result.error.message,true); else if(mode==='login'&&result.data.session)location.replace(safeNext);
+  else {result=await client.auth.signInWithPassword({email:email.value.trim().toLowerCase(),password:password.value});}
+  if(result.error){
+   const code=result.error.code||'';
+   const msg=(result.error.message||'').toLowerCase();
+   if(code==='invalid_credentials'||msg.includes('invalid login credentials')){
+    message('Email/password match nahi hua. Agar aapne pehle sirf Continue with Google use kiya hai, to Google password yahan kaam nahi karega. Isi Gmail ko enter karke “Set / reset password” par tap karein; email mein aaye link se apna Vidya Nirman password set karein. Agar account abhi nahi banaya hai, Create account use karein.',true);
+   }else if(code==='email_not_confirmed'||msg.includes('email not confirmed')){
+    message('Email abhi confirm nahi hua. Inbox/spam mein Supabase confirmation email check karke link open karein, phir sign in karein.',true);
+   }else{
+    message(result.error.message,true);
+   }
+  } else if(mode==='login'&&result.data.session)location.replace(safeNext);
  }catch(err){message(err.message||'Something went wrong.',true);}finally{submit.disabled=false;submit.textContent=old;}});
  document.getElementById('google-btn').onclick=async()=>{
   const btn=document.getElementById('google-btn');btn.disabled=true;btn.textContent='Connecting to Google…';
