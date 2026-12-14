@@ -768,7 +768,7 @@ async function ask(question,retry=false){
    liveRow.append(av,bubble);messages.appendChild(liveRow);
    const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',done=false,renderQueued=false,lastRenderAt=0;
    // Keep streaming paints cheap: update plain text while tokens arrive, then format once.
-   const queueLiveRender=()=>{if(renderQueued)return;renderQueued=true;const wait=Math.max(0,180-(performance.now()-lastRenderAt));setTimeout(()=>{renderQueued=false;lastRenderAt=performance.now();bubble.textContent=answer},wait)};
+   const queueLiveRender=()=>{if(renderQueued)return;renderQueued=true;const wait=Math.max(0,50-(performance.now()-lastRenderAt));setTimeout(()=>{renderQueued=false;lastRenderAt=performance.now();bubble.textContent=answer},wait)};
    while(!done){
     const part=await reader.read();done=part.done;buffer+=decoder.decode(part.value||new Uint8Array(),{stream:!done});
     const events=buffer.split(/\r?\n\r?\n/);buffer=events.pop()||'';
@@ -788,7 +788,7 @@ async function ask(question,retry=false){
    const data=await response.json();answer=typeof data.answer==='string'?data.answer:'';
   }
   if(!answer.trim())throw new Error('The AI service returned an empty answer. Please try again.');
-  if(liveRow)liveRow.remove();else if(pending)pending.remove();
+  if(liveRow){const liveBubble=liveRow.querySelector('.bubble');if(liveBubble)liveBubble.textContent=answer;liveRow.remove()}else if(pending)pending.remove();
   lastAssistant=answer;s.messages.push({role:'assistant',content:answer});s.updated=Date.now();persist();if(activeId===s.id&&sessions.some(item=>item.id===s.id))addMessage(answer,'assistant');renderHistory();
  }catch(e){
   if(liveRow)liveRow.remove();if(pending)pending.remove();
@@ -872,7 +872,7 @@ document.querySelectorAll('[data-mode]').forEach(btn=>{btn.setAttribute('aria-pr
 $('exportBtn').addEventListener('click',()=>{const s=active();const txt=s.messages.map(m=>(m.role==='user'?'YOU':'VIDYA AI')+'\n'+m.content).join('\n\n');const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(s.title||'vidya-ai-chat').replace(/[^a-z0-9-_]+/gi,'-')+'.txt';a.click();URL.revokeObjectURL(url)});
 if('speechSynthesis'in window){loadSpeechVoices();speechSynthesis.onvoiceschanged=loadSpeechVoices;$('speechRate').addEventListener('change',()=>{try{localStorage.setItem('vn_ai_speech_rate',$('speechRate').value)}catch(_){}});$('speechVoice').addEventListener('change',()=>{try{localStorage.setItem('vn_ai_speech_voice',$('speechVoice').value)}catch(_){}});try{$('speechRate').value=localStorage.getItem('vn_ai_speech_rate')||'1';$('speechVoice').value=localStorage.getItem('vn_ai_speech_voice')||''}catch(_){}}else{['speechRate','speechVoice'].forEach(id=>{$(id).disabled=true})}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){const rec=new SR();rec.lang='en-IN';rec.interimResults=false;rec.maxAlternatives=1;$('micBtn').addEventListener('click',()=>{rec.lang=$('language').value==='hindi'?'hi-IN':$('language').value==='english'?'en-IN':'hi-IN';rec.start();$('micBtn').textContent='Listening…'});rec.onresult=e=>{input.value=(input.value+' '+e.results[0][0].transcript).trim();input.dispatchEvent(new Event('input'))};rec.onerror=()=>{$('micBtn').textContent='🎙'};rec.onend=()=>{$('micBtn').textContent='🎙'}}else{$('micBtn').disabled=true;$('micBtn').title='Voice input is not supported in this browser'}
-const warm=()=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);fetch('https://vidya-nirman-ai.onrender.com/',{method:'GET',mode:'cors',cache:'no-store',signal:c.signal}).catch(()=>{}).finally(()=>clearTimeout(t))};warm();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')warm()});
+const warm=()=>{if(document.visibilityState==='hidden')return;const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);fetch('https://vidya-nirman-ai.onrender.com/',{method:'GET',mode:'cors',cache:'no-store',signal:c.signal}).catch(()=>{}).finally(()=>clearTimeout(t))};warm();const warmTimer=setInterval(warm,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')warm()});window.addEventListener('pagehide',()=>clearInterval(warmTimer),{once:true});
 renderAll();
 })();
 </script>
