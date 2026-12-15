@@ -754,6 +754,56 @@
   </div>
  </div>
 </section>
+
+<section id="vn-reaction-detective" class="relative z-10 py-16 border-y border-amber-500/20 bg-gradient-to-b from-[#0b0204] via-[#18040a] to-[#100205]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-3xl mb-8"><span class="text-amber-400 text-[10px] font-black uppercase tracking-[.25em]">New interactive investigation lab</span><h2 class="font-cinzel text-2xl sm:text-4xl font-black text-gold-gradient mt-2">Reaction Detective & Conservation Lab</h2><p class="text-slate-300 text-sm mt-3">Investigate reaction patterns, identify reaction types and compare atoms before and after a balanced reaction.</p></div>
+  <div class="grid lg:grid-cols-2 gap-5">
+   <div class="rounded-2xl border border-amber-400/25 bg-black/30 p-5 sm:p-6">
+    <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-amber-400/10 text-amber-300 grid place-items-center"><i class="fa-solid fa-magnifying-glass-chart"></i></span><div><p class="text-[10px] uppercase tracking-widest text-amber-400 font-black">Module 01</p><h3 class="text-xl font-black text-amber-100">Reaction Detective</h3></div></div>
+    <p class="text-xs text-slate-400 mt-3">Read the equation, identify its pattern and check your understanding. These are symbolic classroom examples.</p>
+    <label class="block text-xs text-slate-300 mt-5">Choose a reaction
+     <select id="vnDetectiveSelect" class="block w-full mt-2 rounded-xl bg-[#24070d] border border-amber-400/30 p-3 text-amber-100">
+      <option value="synthesis">Formation of water · 2H₂ + O₂ → 2H₂O</option>
+      <option value="decomposition">Breaking down water · 2H₂O → 2H₂ + O₂</option>
+      <option value="displacement">Zinc and copper sulphate · Zn + CuSO₄ → ZnSO₄ + Cu</option>
+      <option value="combustion">Carbon combustion · C + O₂ → CO₂</option>
+      <option value="neutralisation">Neutralisation · HCl + NaOH → NaCl + H₂O</option>
+     </select>
+    </label>
+    <div id="vnDetectiveEquation" class="rounded-xl bg-[#080307] border border-amber-400/20 p-5 mt-4 text-center text-sm sm:text-lg font-bold text-amber-100">2H₂ + O₂ → 2H₂O</div>
+    <p id="vnDetectiveHint" class="text-xs text-slate-400 mt-3 min-h-8">Two simpler substances combine to form one compound.</p>
+    <p class="text-xs font-bold text-slate-300 mt-4">What type of reaction is shown?</p>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
+     <button type="button" data-vn-reaction="synthesis" class="vn-detective-choice rounded-xl border border-white/15 p-3 text-xs text-slate-200 hover:border-amber-300">Combination</button>
+     <button type="button" data-vn-reaction="decomposition" class="vn-detective-choice rounded-xl border border-white/15 p-3 text-xs text-slate-200 hover:border-amber-300">Decomposition</button>
+     <button type="button" data-vn-reaction="displacement" class="vn-detective-choice rounded-xl border border-white/15 p-3 text-xs text-slate-200 hover:border-amber-300">Displacement</button>
+     <button type="button" data-vn-reaction="combustion" class="vn-detective-choice rounded-xl border border-white/15 p-3 text-xs text-slate-200 hover:border-amber-300">Combustion</button>
+     <button type="button" data-vn-reaction="neutralisation" class="vn-detective-choice rounded-xl border border-white/15 p-3 text-xs text-slate-200 hover:border-amber-300">Neutralisation</button>
+    </div>
+    <p id="vnDetectiveFeedback" class="text-xs leading-relaxed text-slate-300 mt-4 min-h-10" aria-live="polite">Select a reaction type to investigate the pattern.</p>
+   </div>
+   <div class="rounded-2xl border border-sky-300/25 bg-black/30 p-5 sm:p-6">
+    <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-sky-400/10 text-sky-300 grid place-items-center"><i class="fa-solid fa-scale-balanced"></i></span><div><p class="text-[10px] uppercase tracking-widest text-sky-300 font-black">Module 02</p><h3 class="text-xl font-black text-amber-100">Conservation of Atoms</h3></div></div>
+    <p class="text-xs text-slate-400 mt-3">Compare the number of each atom on both sides of a balanced equation. Atoms are rearranged; they are not created or destroyed.</p>
+    <label class="block text-xs text-slate-300 mt-5">Select a balanced equation
+     <select id="vnConservationSelect" class="block w-full mt-2 rounded-xl bg-[#24070d] border border-sky-300/30 p-3 text-slate-100">
+      <option value="water">2H₂ + O₂ → 2H₂O</option>
+      <option value="carbon">C + O₂ → CO₂</option>
+      <option value="magnesium">2Mg + O₂ → 2MgO</option>
+      <option value="ammonia">N₂ + 3H₂ → 2NH₃</option>
+     </select>
+    </label>
+    <div class="grid grid-cols-2 gap-3 mt-4">
+     <div class="rounded-xl bg-[#080307] border border-sky-300/20 p-4"><p class="text-[10px] uppercase tracking-widest text-sky-300 font-black">Reactant side</p><div id="vnConservationLeft" class="space-y-2 mt-3 text-sm text-slate-200"></div></div>
+     <div class="rounded-xl bg-[#080307] border border-emerald-300/20 p-4"><p class="text-[10px] uppercase tracking-widest text-emerald-300 font-black">Product side</p><div id="vnConservationRight" class="space-y-2 mt-3 text-sm text-slate-200"></div></div>
+    </div>
+    <div id="vnConservationResult" class="rounded-xl bg-emerald-400/5 border border-emerald-300/20 p-4 mt-4 text-xs text-emerald-200" aria-live="polite">Both sides contain the same number of each atom.</div>
+    <p class="text-[10px] text-slate-500 mt-3">Remember: change coefficients to balance an equation. Never alter the subscripts in a chemical formula.</p>
+   </div>
+  </div>
+ </div>
+</section>
 <section id="quiz" class="py-16 relative z-10 border-t border-amber-500/20">
       <div class="max-w-4xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-8">
@@ -1386,5 +1436,49 @@
         })();
 
 </script>
+
+<script>
+/* VN Reaction Detective & Conservation Lab — lightweight, event-driven */
+(() => {
+ const $ = id => document.getElementById(id);
+ const cases = {
+  synthesis:{equation:'2H₂ + O₂ → 2H₂O',hint:'Two simpler substances combine to form one compound.',explain:'Combination reaction: two reactants join to make a single product.'},
+  decomposition:{equation:'2H₂O → 2H₂ + O₂',hint:'One compound breaks into simpler substances.',explain:'Decomposition reaction: one compound splits into two or more simpler substances.'},
+  displacement:{equation:'Zn + CuSO₄ → ZnSO₄ + Cu',hint:'One element takes the place of another element in a compound.',explain:'Displacement reaction: zinc replaces copper in copper sulphate.'},
+  combustion:{equation:'C + O₂ → CO₂',hint:'A substance reacts with oxygen; this example represents complete combustion of carbon.',explain:'Combustion reaction: carbon reacts with oxygen to form carbon dioxide.'},
+  neutralisation:{equation:'HCl + NaOH → NaCl + H₂O',hint:'An acid reacts with a base to form salt and water.',explain:'Neutralisation: hydrochloric acid and sodium hydroxide form sodium chloride and water.'}
+ };
+ const select=$('vnDetectiveSelect');
+ if(select && $('vnDetectiveEquation')){
+  const render=()=>{const item=cases[select.value];$('vnDetectiveEquation').textContent=item.equation;$('vnDetectiveHint').textContent=item.hint;$('vnDetectiveFeedback').textContent='Choose the reaction pattern above.';$('vnDetectiveFeedback').className='text-xs leading-relaxed text-slate-300 mt-4 min-h-10';};
+  select.addEventListener('change',render);
+  document.querySelectorAll('.vn-detective-choice').forEach(btn=>btn.addEventListener('click',()=>{
+   const correct=btn.dataset.vnReaction===select.value;
+   $('vnDetectiveFeedback').textContent=correct?'✓ Correct! '+cases[select.value].explain:'Not quite. Look at the number and arrangement of reactants and products, then try again.';
+   $('vnDetectiveFeedback').className='text-xs leading-relaxed mt-4 min-h-10 '+(correct?'text-emerald-300':'text-amber-200');
+  }));
+  render();
+ }
+ const data={
+  water:{left:{H:4,O:2},right:{H:4,O:2}},
+  carbon:{left:{C:1,O:2},right:{C:1,O:2}},
+  magnesium:{left:{Mg:2,O:2},right:{Mg:2,O:2}},
+  ammonia:{left:{N:2,H:6},right:{N:2,H:6}}
+ };
+ const conservation=$('vnConservationSelect');
+ if(conservation){
+  const render=()=>{
+   const d=data[conservation.value],keys=Object.keys(d.left);
+   const html=(obj)=>keys.map(k=>'<div class="flex justify-between gap-2"><span>'+k+' atoms</span><strong class="tabular-nums">'+obj[k]+'</strong></div>').join('');
+   $('vnConservationLeft').innerHTML=html(d.left);
+   $('vnConservationRight').innerHTML=html(d.right);
+   const same=keys.every(k=>d.left[k]===d.right[k]);
+   $('vnConservationResult').textContent=same?'✓ Atom count matches for every element. Total atoms are conserved in this balanced equation.':'Atom counts do not match; check the equation coefficients.';
+  };
+  conservation.addEventListener('change',render);render();
+ }
+})();
+</script>
+
 </body>
 </html>
