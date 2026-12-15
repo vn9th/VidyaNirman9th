@@ -669,7 +669,7 @@
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
         }
-        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('resize', () => { resizeCanvas(); if (typeof setChemParticleCount === 'function') setChemParticleCount(); });
         resizeCanvas();
 
         class Particle {
@@ -859,7 +859,7 @@
           chemProgress.textContent = Object.keys(chemDone).filter(k=>chemDone[k]).length + ' / ' + chemistryModules.length + ' topics completed';
         }
         chemSearch.addEventListener('input', renderChemModules);
-        chemGrid.addEventListener('click', e=>{const btn=e.target.closest('.chem-module-open');if(!btn)return;const card=btn.closest('[data-module]');const detail=card.querySelector('.chem-module-detail');const open=detail.classList.toggle('hidden')===false;btn.setAttribute('aria-expanded',String(open));btn.innerHTML=open?'Close lesson <span aria-hidden="true">−</span>':'Open lesson <span aria-hidden="true">＋</span>';const n=card.dataset.module;if(open&&!chemDone[n]){chemDone[n]=true;try{localStorage.setItem(chemDoneKey,JSON.stringify(chemDone));}catch(_){}renderChemModules();const reopened=chemGrid.querySelector('[data-module="'+n+'"] .chem-module-detail');if(reopened)reopened.classList.remove('hidden');}});
+        chemGrid.addEventListener('click', e=>{const btn=e.target.closest('.chem-module-open');if(!btn)return;const card=btn.closest('[data-module]');const detail=card.querySelector('.chem-module-detail');const open=detail.classList.toggle('hidden')===false;btn.setAttribute('aria-expanded',String(open));btn.innerHTML=open?'Close lesson <span aria-hidden="true">−</span>':'Open lesson <span aria-hidden="true">＋</span>';const n=card.dataset.module;if(open&&!chemDone[n]){chemDone[n]=true;try{localStorage.setItem(chemDoneKey,JSON.stringify(chemDone));}catch(_){}renderChemModules();updateChemStudyDashboard();const reopened=chemGrid.querySelector('[data-module="'+n+'"] .chem-module-detail');if(reopened)reopened.classList.remove('hidden');}});
         renderChemModules();
 
         /* Core chapter completion + whole-portal progress */
@@ -1114,7 +1114,7 @@
         chemQuizNext.addEventListener('click', () => {
           if (!chemQuizAnswered) return;
           if (chemQuizIndex < chemQuizQuestions.length-1) { chemQuizIndex++; renderChemQuiz(); return; }
-          chemQuizQuestion.parentElement.classList.add('hidden');
+          chemQuizQuestion.classList.add('hidden');
           chemQuizOptions.classList.add('hidden');
           chemQuizFeedback.classList.add('hidden');
           chemQuizNext.classList.add('hidden');
@@ -1126,7 +1126,7 @@
         });
         document.getElementById('chemQuizRestart').addEventListener('click', () => {
           chemQuizIndex = 0; chemQuizScore = 0;
-          chemQuizQuestion.parentElement.classList.remove('hidden');
+          chemQuizQuestion.classList.remove('hidden');
           chemQuizOptions.classList.remove('hidden');
           chemQuizNext.classList.remove('hidden');
           document.getElementById('chemQuizFinal').classList.add('hidden');
