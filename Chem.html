@@ -155,6 +155,10 @@
         #vn-molecule-gallery .mol-atom { stroke:rgba(255,255,255,.8);stroke-width:2; }
         #vn-molecule-gallery .mol-label { fill:#fff;font:900 15px 'Plus Jakarta Sans',sans-serif;text-anchor:middle;dominant-baseline:middle; }
 
+
+        #vn-formula-forge select:focus-visible,#vn-formula-forge button:focus-visible,#vn-formula-forge input:focus-visible{outline:2px solid #fcd34d;outline-offset:3px}
+        #vnCoefficientInputs input{min-width:0;width:100%;text-align:center;background:#160309;border:1px solid rgba(125,211,252,.3);border-radius:9px;padding:10px 4px;color:#fef3c7;font-weight:800}
+
         .tilt-card {
             transform-style: preserve-3d;
             transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
@@ -198,6 +202,7 @@
                 <a href="#simulators" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-flask text-amber-400"></i> Simulators</a>
                 <a href="#periodic" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-table-cells text-amber-400"></i> Elements</a>
                 <a href="#vn-atom-explorer" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-atom text-amber-400"></i> Atom Explorer</a>
+                <a href="#vn-formula-forge" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-scale-balanced text-amber-400"></i> Formula Forge</a>
                 <a href="#vn-molecule-gallery" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-shapes text-amber-400"></i> Molecule Gallery</a>
                 <a href="#molecular-studio" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-atom text-amber-400"></i> Molecules</a>
                 <a href="#virtual-lab" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-flask-vial text-amber-400"></i> Virtual Lab</a>
@@ -225,6 +230,7 @@
             <a href="#simulators" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-flask mr-2 text-amber-400"></i> Lab Simulators</a>
             <a href="#periodic" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-table-cells mr-2 text-amber-400"></i> Periodic Table</a>
             <a href="#vn-atom-explorer" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-atom mr-2 text-amber-400"></i> 3D Atomic Explorer</a>
+            <a href="#vn-formula-forge" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-scale-balanced mr-2 text-amber-400"></i> Formula Forge & Equation Arena</a>
             <a href="#vn-molecule-gallery" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-shapes mr-2 text-amber-400"></i> Molecule Gallery</a>
             <a href="#molecular-studio" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-atom mr-2 text-amber-400"></i> Molecular Studio</a>
             <a href="#virtual-lab" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-flask-vial mr-2 text-amber-400"></i> Virtual Chemistry Lab</a>
@@ -719,7 +725,36 @@
     </section>
 
     <!-- Expanded Chemistry Knowledge Challenge -->
-    <section id="quiz" class="py-16 relative z-10 border-t border-amber-500/20">
+    
+<section id="vn-formula-forge" class="relative z-10 py-16 border-y border-amber-500/20 bg-gradient-to-b from-[#100205] via-[#19040a] to-[#0b0204]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-3xl mb-8"><span class="text-amber-400 text-[10px] font-black uppercase tracking-[.25em]">Advanced chemistry practice studio</span><h2 class="font-cinzel text-2xl sm:text-4xl font-black text-gold-gradient mt-2">Formula Forge & Equation Arena</h2><p class="text-slate-300 text-sm mt-3">Build ionic formulae using valencies, then practise balancing chemical equations with interactive feedback and worked explanations.</p></div>
+  <div class="grid lg:grid-cols-2 gap-5">
+   <div class="rounded-2xl border border-amber-400/25 bg-black/30 p-5 sm:p-6">
+    <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-amber-400/10 text-amber-300 grid place-items-center"><i class="fa-solid fa-cubes-stacked"></i></span><div><p class="text-[10px] uppercase tracking-widest text-amber-400 font-black">Module 01</p><h3 class="text-xl font-black text-amber-100">Formula Forge</h3></div></div>
+    <p class="text-xs text-slate-400 mt-3">Choose a positive ion and a negative ion. The tool uses the criss-cross method and simplifies the ratio.</p>
+    <div class="grid grid-cols-2 gap-3 mt-5">
+     <label class="text-xs text-slate-300">Positive ion<select id="vnValencyCation" class="block w-full mt-2 rounded-xl bg-[#24070d] border border-amber-400/30 p-3 text-amber-100"><option value="Na,1">Sodium · Na⁺</option><option value="Mg,2">Magnesium · Mg²⁺</option><option value="Al,3">Aluminium · Al³⁺</option><option value="Ca,2">Calcium · Ca²⁺</option><option value="K,1">Potassium · K⁺</option><option value="Zn,2">Zinc · Zn²⁺</option><option value="NH4,1">Ammonium · NH₄⁺</option><option value="H,1">Hydrogen · H⁺</option></select></label>
+     <label class="text-xs text-slate-300">Negative ion<select id="vnValencyAnion" class="block w-full mt-2 rounded-xl bg-[#24070d] border border-amber-400/30 p-3 text-amber-100"><option value="Cl,1">Chloride · Cl⁻</option><option value="O,2">Oxide · O²⁻</option><option value="SO4,2">Sulphate · SO₄²⁻</option><option value="CO3,2">Carbonate · CO₃²⁻</option><option value="NO3,1">Nitrate · NO₃⁻</option><option value="S,2">Sulphide · S²⁻</option><option value="OH,1">Hydroxide · OH⁻</option></select></label>
+    </div>
+    <button id="vnBuildFormula" type="button" class="w-full mt-4 rounded-xl bg-gold-gradient text-[#25050a] font-black text-sm py-3">Build the formula ✦</button>
+    <div class="rounded-xl border border-amber-400/20 bg-[#080307] p-5 mt-4 text-center"><p class="text-[10px] uppercase tracking-widest text-slate-400">Your compound formula</p><p id="vnFormulaResult" class="text-4xl font-black text-amber-200 mt-2">NaCl</p><p id="vnFormulaSteps" class="text-xs leading-relaxed text-slate-300 mt-3">Na⁺ and Cl⁻ combine in a 1:1 ratio.</p></div>
+    <div class="flex flex-wrap gap-2 mt-4"><button type="button" id="vnFormulaRandom" class="rounded-lg border border-amber-400/30 px-3 py-2 text-xs text-amber-200">Try a random pair</button><span class="text-[10px] text-slate-500 self-center">Remember: total positive and negative charge must balance.</span></div>
+   </div>
+   <div class="rounded-2xl border border-amber-400/25 bg-black/30 p-5 sm:p-6">
+    <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-sky-400/10 text-sky-300 grid place-items-center"><i class="fa-solid fa-scale-balanced"></i></span><div><p class="text-[10px] uppercase tracking-widest text-sky-300 font-black">Module 02</p><h3 class="text-xl font-black text-amber-100">Equation Balance Arena</h3></div></div>
+    <p class="text-xs text-slate-400 mt-3">Choose a reaction and enter whole-number coefficients. Use the smallest whole-number ratio. A blank coefficient means 1.</p>
+    <label class="block text-xs text-slate-300 mt-4">Choose an equation<select id="vnReactionSelect" class="block w-full mt-2 rounded-xl bg-[#24070d] border border-amber-400/30 p-3 text-amber-100"><option value="water">Hydrogen + Oxygen → Water</option><option value="ammonia">Nitrogen + Hydrogen → Ammonia</option><option value="ironOxide">Iron + Oxygen → Iron(III) oxide</option><option value="magnesiumOxide">Magnesium + Oxygen → Magnesium oxide</option><option value="carbon">Carbon + Oxygen → Carbon dioxide</option><option value="methane">Methane + Oxygen → Carbon dioxide + Water</option></select></label>
+    <div id="vnEquationDisplay" class="rounded-xl bg-[#080307] border border-sky-300/15 p-4 mt-4 text-center text-sm sm:text-base font-bold text-slate-100">H₂ + O₂ → H₂O</div>
+    <div id="vnCoefficientInputs" class="grid grid-cols-4 gap-2 mt-4"></div>
+    <div class="grid grid-cols-2 gap-2 mt-4"><button id="vnCheckEquation" type="button" class="rounded-xl bg-gold-gradient text-[#25050a] font-black text-xs sm:text-sm py-3">Check balance</button><button id="vnSolveEquation" type="button" class="rounded-xl border border-sky-300/30 text-sky-200 font-bold text-xs sm:text-sm py-3">Show balanced answer</button></div>
+    <p id="vnEquationFeedback" class="text-xs leading-relaxed text-slate-300 mt-4 min-h-10" aria-live="polite">Tip: count each type of atom on both sides before checking.</p>
+    <div class="rounded-xl bg-sky-400/5 border border-sky-300/15 p-3 mt-3"><p class="text-[10px] uppercase tracking-widest text-sky-300 font-black">Learning rule</p><p class="text-xs text-slate-300 mt-1">A balanced equation has the same number of atoms of every element on both sides. Never change a chemical formula's subscripts to balance it; change coefficients only.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="quiz" class="py-16 relative z-10 border-t border-amber-500/20">
       <div class="max-w-4xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-8">
           <span class="text-amber-400 text-xs font-black uppercase tracking-widest bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">Self Assessment • 10 Questions</span>
@@ -1304,6 +1339,50 @@
             document.getElementById('vnMolUse').textContent=m.use;
           }
           select.addEventListener('change',render);render();
+        })();
+
+
+        /* VN Formula Forge and Equation Balance Arena */
+        (() => {
+          const $=id=>document.getElementById(id);
+          const cation=$('vnValencyCation'),anion=$('vnValencyAnion');
+          if(!cation||!anion)return;
+          const gcd=(a,b)=>b?gcd(b,a%b):a;
+          const subscript=n=>String(n).replace(/[0-9]/g,d=>'₀₁₂₃₄₅₆₇₈₉'[Number(d)]);
+          function buildFormula(){
+            const [cat,cv]=cation.value.split(','),[an,av]=anion.value.split(',');let x=Number(av),y=Number(cv),g=gcd(x,y);x/=g;y/=g;
+            const left=(cat==='NH4'&&x>1?'(NH₄)':cat==='NH4'?'NH₄':cat),right=(an==='SO4'||an==='CO3'||an==='NO3'||an==='OH')?(y>1?'('+({SO4:'SO₄',CO3:'CO₃',NO3:'NO₃',OH:'OH'}[an])+')':({SO4:'SO₄',CO3:'CO₃',NO3:'NO₃',OH:'OH'}[an])):an;
+            $('vnFormulaResult').textContent=(left+(x>1?subscript(x):''))+(right+(y>1?subscript(y):''));
+            $('vnFormulaSteps').textContent='Criss-cross: '+cv+' and '+av+' become subscripts '+x+' and '+y+'. Simplified ratio: '+x+':'+y+'. Total charge is zero.';
+          }
+          $('vnBuildFormula').addEventListener('click',buildFormula);
+          $('vnFormulaRandom').addEventListener('click',()=>{cation.selectedIndex=Math.floor(Math.random()*cation.options.length);anion.selectedIndex=Math.floor(Math.random()*anion.options.length);buildFormula();});
+          const reactions={
+            water:{names:['H₂','O₂','H₂O'],f:['H2','O2','H2O'],display:'H₂ + O₂ → H₂O'},
+            ammonia:{names:['N₂','H₂','NH₃'],f:['N2','H2','NH3'],display:'N₂ + H₂ → NH₃'},
+            ironOxide:{names:['Fe','O₂','Fe₂O₃'],f:['Fe','O2','Fe2O3'],display:'Fe + O₂ → Fe₂O₃'},
+            magnesiumOxide:{names:['Mg','O₂','MgO'],f:['Mg','O2','MgO'],display:'Mg + O₂ → MgO'},
+            carbon:{names:['C','O₂','CO₂'],f:['C','O2','CO2'],display:'C + O₂ → CO₂'},
+            methane:{names:['CH₄','O₂','CO₂','H₂O'],f:['CH4','O2','CO2','H2O'],display:'CH₄ + O₂ → CO₂ + H₂O'}
+          };
+          const parse=formula=>{const out={};for(const [,el,n] of formula.matchAll(/([A-Z][a-z]?)(\d*)/g))out[el]=(out[el]||0)+Number(n||1);return out;};
+          const select=$('vnReactionSelect'),inputs=$('vnCoefficientInputs'),display=$('vnEquationDisplay');
+          function equation(){
+            const r=reactions[select.value];display.textContent=r.display;inputs.replaceChildren();
+            r.names.forEach((name,i)=>{const wrap=document.createElement('label');wrap.className='text-center text-[10px] text-slate-400';wrap.textContent=name;const input=document.createElement('input');input.type='number';input.min='1';input.max='20';input.step='1';input.value='1';input.id='vnCoeff'+i;input.setAttribute('aria-label','Coefficient for '+name);wrap.appendChild(input);inputs.appendChild(wrap);});
+            $('vnEquationFeedback').textContent='Enter coefficients for '+r.names.join(', ')+'. Blank spaces are not needed; each coefficient starts at 1.';
+          }
+          function counts(r,coeff){const left={},right={},split=Math.ceil(r.f.length/2);r.f.forEach((formula,i)=>{const target=i<split?left:right;const mult=coeff[i];Object.entries(parse(formula)).forEach(([el,n])=>target[el]=(target[el]||0)+n*mult);});return {left,right};}
+          function balanced(r,coeff){const {left,right}=counts(r,coeff),keys=new Set([...Object.keys(left),...Object.keys(right)]);return [...keys].every(k=>(left[k]||0)===(right[k]||0));}
+          function current(){return reactions[select.value].f.map((_,i)=>Math.max(1,Math.min(20,Number($('vnCoeff'+i)?.value)||1)));}
+          function solve(r){
+            const n=r.f.length,split=Math.ceil(n/2),max=12;let answer=null;
+            function visit(a){if(answer)return;if(a.length===n){if(balanced(r,a)){const g=a.reduce((v,x)=>gcd(v,x));if(g===1)answer=a;}return;}for(let k=1;k<=max;k++){a.push(k);visit(a);a.pop();if(answer)return;}}
+            visit([]);return answer;
+          }
+          $('vnCheckEquation').addEventListener('click',()=>{const r=reactions[select.value],a=current();if(balanced(r,a)){$('vnEquationFeedback').textContent='✓ Correct! Your equation is balanced. Coefficients: '+a.join(' : ')+'. The number of each type of atom is equal on both sides.';$('vnEquationFeedback').className='text-xs leading-relaxed text-emerald-300 mt-4 min-h-10';}else{const {left,right}=counts(r,a);$('vnEquationFeedback').textContent='Not balanced yet. Left side: '+JSON.stringify(left)+' · Right side: '+JSON.stringify(right)+'. Adjust coefficients, not subscripts.';$('vnEquationFeedback').className='text-xs leading-relaxed text-amber-200 mt-4 min-h-10';}});
+          $('vnSolveEquation').addEventListener('click',()=>{const r=reactions[select.value],a=solve(r);if(!a){$('vnEquationFeedback').textContent='Could not find a small whole-number solution for this example.';return;}a.forEach((v,i)=>$('vnCoeff'+i).value=v);$('vnEquationFeedback').textContent='Balanced answer: '+a.join(' : ')+'. Now compare atom counts on both sides and try entering the coefficients yourself.';$('vnEquationFeedback').className='text-xs leading-relaxed text-sky-200 mt-4 min-h-10';});
+          select.addEventListener('change',equation);buildFormula();equation();
         })();
 
 </script>
