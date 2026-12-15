@@ -125,6 +125,20 @@
         .chem-lab-pulse { animation: chemLabPulse 1.1s ease-in-out 2; }
         @keyframes chemLabPulse { 0%,100% { filter:brightness(1); transform:scale(1); } 50% { filter:brightness(1.35); transform:scale(1.012); } }
 
+
+        /* Chemistry study dashboard and accessible progress states */
+        #chemQuickResults button { width:100%;text-align:left;padding:11px 12px;border-radius:9px;color:#fef3c7;font-size:12px; }
+        #chemQuickResults button:hover,#chemQuickResults button:focus-visible { background:rgba(245,158,11,.13);outline:1px solid rgba(251,191,36,.55); }
+        .chem-core-complete { display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(251,191,36,.35);border-radius:10px;padding:9px 12px;background:rgba(245,158,11,.08);color:#fde68a;font-size:11px;font-weight:800; }
+        .chem-core-complete[aria-pressed="true"] { border-color:rgba(52,211,153,.5);background:rgba(16,185,129,.12);color:#a7f3d0; }
+        .chem-quiz-option { width:100%;text-align:left;padding:14px 15px;border:1px solid rgba(245,158,11,.25);border-radius:12px;background:rgba(15,1,3,.8);color:#e2e8f0;font-size:13px;transition:border-color .15s,background .15s; }
+        .chem-quiz-option:hover:not(:disabled),.chem-quiz-option:focus-visible { border-color:#fcd34d;background:rgba(245,158,11,.1);outline:none; }
+        .chem-quiz-option:disabled { cursor:default;opacity:1; }
+        .chem-quiz-option.is-correct { border-color:#34d399;background:rgba(16,185,129,.15);color:#a7f3d0; }
+        .chem-quiz-option.is-wrong { border-color:#fb7185;background:rgba(244,63,94,.13);color:#fecdd3; }
+        @media (max-width:640px) { #chem-study-dashboard .grid a { min-height:112px; } }
+        @media (prefers-reduced-motion:reduce) { .chem-quiz-option,#chemOverallProgressBar { transition:none!important; } }
+
         .tilt-card {
             transform-style: preserve-3d;
             transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
@@ -227,6 +241,35 @@
         </div>
     </section>
 
+    <!-- Chemistry Study Dashboard -->
+    <section id="chem-study-dashboard" class="relative z-10 py-10 border-y border-amber-500/20 bg-gradient-to-b from-[#1b050a] to-[#100205]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
+          <div>
+            <span class="text-amber-400 text-[10px] font-black uppercase tracking-[.25em]">Your learning command centre</span>
+            <h2 class="font-cinzel text-2xl sm:text-3xl font-black text-gold-gradient mt-2">Chemistry Study Dashboard</h2>
+            <p class="text-slate-300 text-xs sm:text-sm mt-2">Find a concept, continue a chapter and keep track of your learning.</p>
+          </div>
+          <div class="w-full lg:max-w-md">
+            <label for="chemQuickSearch" class="block text-[10px] font-bold uppercase tracking-widest text-amber-300 mb-2">Search the portal</label>
+            <div class="relative"><i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-amber-400"></i><input id="chemQuickSearch" type="search" autocomplete="off" placeholder="Try atoms, mixtures, valency..." class="w-full rounded-xl border border-amber-400/30 bg-[#090103] py-3 pl-11 pr-4 text-sm text-amber-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-300"></div>
+            <div id="chemQuickResults" class="hidden mt-2 max-h-64 overflow-y-auto rounded-xl border border-amber-400/25 bg-[#160308] p-2 space-y-1" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-amber-400/25 bg-black/25 p-4 sm:p-5 mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-3"><div><p class="text-[10px] uppercase tracking-[.2em] text-slate-400 font-bold">Overall learning progress</p><p id="chemOverallProgressText" class="text-lg font-black text-amber-100 mt-1">0 of 15 learning units completed</p></div><span id="chemOverallProgressPercent" class="font-cinzel text-2xl font-black text-gold-gradient">0%</span></div>
+          <div class="h-2.5 rounded-full bg-white/10 overflow-hidden mt-4"><div id="chemOverallProgressBar" class="h-full rounded-full bg-gradient-to-r from-amber-600 via-yellow-300 to-amber-500 transition-all duration-500" style="width:0%"></div></div>
+          <p class="text-[10px] text-slate-500 mt-2">Progress is saved on this browser. Your existing advanced-topic progress is retained.</p>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <a href="#chem-chapter-1" class="rounded-xl border border-amber-400/20 bg-[#260811]/70 p-4 hover:border-amber-300/60 transition"><span class="text-[9px] font-black tracking-widest text-amber-400">CHAPTER 01</span><strong class="block text-sm text-amber-100 mt-2">Mixtures & Separation</strong><span class="text-[10px] text-slate-400 mt-2 block">Core lesson ↗</span></a>
+          <a href="#chem-chapter-2" class="rounded-xl border border-amber-400/20 bg-[#260811]/70 p-4 hover:border-amber-300/60 transition"><span class="text-[9px] font-black tracking-widest text-amber-400">CHAPTER 02</span><strong class="block text-sm text-amber-100 mt-2">Journey Inside the Atom</strong><span class="text-[10px] text-slate-400 mt-2 block">Core lesson ↗</span></a>
+          <a href="#chem-chapter-3" class="rounded-xl border border-amber-400/20 bg-[#260811]/70 p-4 hover:border-amber-300/60 transition"><span class="text-[9px] font-black tracking-widest text-amber-400">CHAPTER 03</span><strong class="block text-sm text-amber-100 mt-2">Atomic Foundation</strong><span class="text-[10px] text-slate-400 mt-2 block">Core lesson ↗</span></a>
+          <a href="#chem-chapter-4" class="rounded-xl border border-amber-400/20 bg-[#260811]/70 p-4 hover:border-amber-300/60 transition"><span class="text-[9px] font-black tracking-widest text-amber-400">CHAPTER 04</span><strong class="block text-sm text-amber-100 mt-2">Structure of the Atom</strong><span class="text-[10px] text-slate-400 mt-2 block">Core lesson ↗</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- Interactive Simulators & Calculators Section -->
     <section id="simulators" class="py-12 relative z-10 border-t border-amber-500/20 bg-[#140206]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -323,7 +366,7 @@
             </div>
 
             <!-- CHAPTER 1 -->
-            <article class="bg-maroon-card p-6 sm:p-8 rounded-2xl border-gold-glow space-y-6">
+            <article id="chem-chapter-1" data-core-chapter="1" class="bg-maroon-card p-6 sm:p-8 rounded-2xl border-gold-glow space-y-6">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-amber-500/20 pb-4">
                     <div><span class="text-xs font-bold text-amber-400 uppercase tracking-widest">CHAPTER 01</span><h3 class="font-cinzel text-2xl font-black text-amber-100">Exploring Mixtures and Their Separation</h3><p class="text-xs text-slate-400 mt-1">Understand what mixtures are and how scientists separate their components.</p></div>
                     <span class="bg-amber-500/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-500/30">Core Chemistry</span>
@@ -350,7 +393,7 @@
             </article>
 
             <!-- CHAPTER 2 -->
-            <article class="bg-maroon-card p-6 sm:p-8 rounded-2xl border-gold-glow space-y-6">
+            <article id="chem-chapter-2" data-core-chapter="2" class="bg-maroon-card p-6 sm:p-8 rounded-2xl border-gold-glow space-y-6">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-amber-500/20 pb-4">
                     <div><span class="text-xs font-bold text-amber-400 uppercase tracking-widest">CHAPTER 02</span><h3 class="font-cinzel text-2xl font-black text-amber-100">Journey Inside the Atom</h3><p class="text-xs text-slate-400 mt-1">Discover the particles and models that explain the structure of an atom.</p></div>
                     <span class="bg-amber-500/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-500/30">Atomic Structure</span>
@@ -385,7 +428,7 @@
             </article>
 
             <!-- CHAPTER 3 -->
-            <article class="bg-maroon-card p-6 sm:p-8 rounded-2xl border-gold-glow space-y-6">
+            <article id="chem-chapter-3" data-core-chapter="3" class="bg-maroon-card p-6 sm:p-8 rounded-2xl border-gold-glow space-y-6">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-amber-500/20 pb-4">
                     <div><span class="text-xs font-bold text-amber-400 uppercase tracking-widest">CHAPTER 03</span><h3 class="font-cinzel text-2xl font-black text-amber-100">Atomic Foundation of Matter</h3><p class="text-xs text-slate-400 mt-1">Learn how atoms combine to form molecules and compounds.</p></div>
                     <span class="bg-amber-500/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-500/30">Atoms &amp; Molecules</span>
@@ -422,7 +465,7 @@
 
 
             <!-- CHAPTER 4 -->
-            <div class="bg-maroon-card p-8 rounded-2xl border-gold-glow space-y-6">
+            <div id="chem-chapter-4" data-core-chapter="4" class="bg-maroon-card p-8 rounded-2xl border-gold-glow space-y-6">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-amber-500/20 pb-4">
                     <div>
                         <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">CHAPTER 04</span>
@@ -586,28 +629,28 @@
       </div>
     </section>
 
-    <!-- Quick Knowledge Quiz -->
+    <!-- Expanded Chemistry Knowledge Challenge -->
     <section id="quiz" class="py-16 relative z-10 border-t border-amber-500/20">
-        <div class="max-w-3xl mx-auto px-4">
-            <div class="text-center mb-10">
-                <span class="text-amber-400 text-xs font-black uppercase tracking-widest bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">Self Assessment</span>
-                <h2 class="font-cinzel text-3xl font-black text-gold-gradient mt-2">Chemistry Concept Check</h2>
-            </div>
-
-            <div class="bg-maroon-card p-8 rounded-2xl border-gold-glow space-y-6">
-                <div>
-                    <span class="text-amber-400 font-bold text-xs">Question 1 of 3</span>
-                    <h3 class="text-amber-100 font-bold text-sm mt-1">Which subatomic particle was discovered by James Chadwick in 1932?</h3>
-                    <div class="space-y-2 mt-3 text-xs">
-                        <button onclick="checkQuiz(this, false)" class="w-full text-left p-3 rounded-lg bg-[#0F0103] border border-amber-500/30 text-slate-300 hover:border-amber-400">A) Electron</button>
-                        <button onclick="checkQuiz(this, false)" class="w-full text-left p-3 rounded-lg bg-[#0F0103] border border-amber-500/30 text-slate-300 hover:border-amber-400">B) Proton</button>
-                        <button onclick="checkQuiz(this, true)" class="w-full text-left p-3 rounded-lg bg-[#0F0103] border border-amber-500/30 text-slate-300 hover:border-amber-400">C) Neutron</button>
-                        <button onclick="checkQuiz(this, false)" class="w-full text-left p-3 rounded-lg bg-[#0F0103] border border-amber-500/30 text-slate-300 hover:border-amber-400">D) Positron</button>
-                    </div>
-                </div>
-            </div>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-8">
+          <span class="text-amber-400 text-xs font-black uppercase tracking-widest bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">Self Assessment • 10 Questions</span>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-black text-gold-gradient mt-3">Chemistry Knowledge Challenge</h2>
+          <p class="text-slate-300 text-sm mt-3">Check your understanding across mixtures, atoms, formulae and chemical calculations.</p>
         </div>
-    </section><!-- Footer -->
+        <div class="bg-maroon-card p-5 sm:p-8 rounded-2xl border-gold-glow">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><span id="chemQuizCounter" class="text-amber-300 text-xs font-black uppercase tracking-widest">Question 1 of 10</span><span id="chemQuizScoreLive" class="text-xs text-slate-400">Score: 0</span></div>
+          <div class="h-2 rounded-full bg-white/10 overflow-hidden mb-6"><div id="chemQuizProgressBar" class="h-full bg-gradient-to-r from-amber-600 to-yellow-300 transition-all duration-300" style="width:10%"></div></div>
+          <h3 id="chemQuizQuestion" class="text-amber-100 text-lg sm:text-xl font-bold leading-relaxed" aria-live="polite">Loading question...</h3>
+          <div id="chemQuizOptions" class="grid gap-3 mt-5"></div>
+          <div id="chemQuizFeedback" class="hidden rounded-xl border border-amber-400/20 bg-black/30 p-4 mt-5 text-sm leading-relaxed" aria-live="polite"></div>
+          <div class="flex flex-wrap justify-between items-center gap-3 mt-6"><span class="text-[10px] text-slate-500">Choose one answer. Explanations appear after each response.</span><button id="chemQuizNext" type="button" disabled class="rounded-xl bg-gold-gradient px-6 py-3 text-xs font-black text-[#25050a] disabled:opacity-40 disabled:cursor-not-allowed">Next question →</button></div>
+          <div id="chemQuizFinal" class="hidden text-center py-6">
+            <div class="text-4xl mb-3">🏅</div><p class="text-[10px] uppercase tracking-[.25em] text-amber-400 font-black">Challenge complete</p><h3 id="chemQuizFinalScore" class="font-cinzel text-3xl font-black text-gold-gradient mt-2"></h3><p id="chemQuizFinalMessage" class="text-sm text-slate-300 mt-3"></p><button id="chemQuizRestart" type="button" class="mt-5 rounded-xl bg-gold-gradient px-6 py-3 text-xs font-black text-[#25050a]">Try again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- Footer -->
     <footer class="relative z-10 border-t border-amber-500/30 bg-[#0A0002] py-8 text-xs text-slate-400 text-center">
         <div class="max-w-7xl mx-auto px-4 space-y-3">
             <div class="font-cinzel text-lg font-black text-gold-gradient">VIDYA NIRMAN CHEMISTRY PORTAL</div>
@@ -650,14 +693,38 @@
             }
         }
 
-        for (let i = 0; i < 60; i++) particles.push(new Particle());
-
+        const chemReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let chemAnimationFrame = null;
+        function setChemParticleCount() {
+            const target = chemReduceMotion.matches ? 0 : (window.innerWidth < 640 ? 18 : 38);
+            while (particles.length < target) particles.push(new Particle());
+            if (particles.length > target) particles.length = target;
+        }
         function animate() {
+            if (document.hidden || chemReduceMotion.matches) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                chemAnimationFrame = null;
+                return;
+            }
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             particles.forEach(p => { p.update(); p.draw(); });
-            requestAnimationFrame(animate);
+            chemAnimationFrame = requestAnimationFrame(animate);
         }
-        animate();
+        function startChemAnimation() {
+            setChemParticleCount();
+            if (!document.hidden && !chemReduceMotion.matches && chemAnimationFrame === null) animate();
+        }
+        function stopChemAnimation() {
+            if (chemAnimationFrame !== null) cancelAnimationFrame(chemAnimationFrame);
+            chemAnimationFrame = null;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        document.addEventListener('visibilitychange', () => document.hidden ? stopChemAnimation() : startChemAnimation());
+        if (chemReduceMotion.addEventListener) chemReduceMotion.addEventListener('change', () => chemReduceMotion.matches ? stopChemAnimation() : startChemAnimation());
+        else if (chemReduceMotion.addListener) chemReduceMotion.addListener(() => chemReduceMotion.matches ? stopChemAnimation() : startChemAnimation());
+        const originalResizeCanvas = resizeCanvas;
+        resizeCanvas = function() { originalResizeCanvas(); setChemParticleCount(); };
+        startChemAnimation();
 
         /* Mobile Menu */
         document.getElementById('mobileMenuBtn').addEventListener('click', () => {
@@ -794,6 +861,81 @@
         chemSearch.addEventListener('input', renderChemModules);
         chemGrid.addEventListener('click', e=>{const btn=e.target.closest('.chem-module-open');if(!btn)return;const card=btn.closest('[data-module]');const detail=card.querySelector('.chem-module-detail');const open=detail.classList.toggle('hidden')===false;btn.setAttribute('aria-expanded',String(open));btn.innerHTML=open?'Close lesson <span aria-hidden="true">−</span>':'Open lesson <span aria-hidden="true">＋</span>';const n=card.dataset.module;if(open&&!chemDone[n]){chemDone[n]=true;try{localStorage.setItem(chemDoneKey,JSON.stringify(chemDone));}catch(_){}renderChemModules();const reopened=chemGrid.querySelector('[data-module="'+n+'"] .chem-module-detail');if(reopened)reopened.classList.remove('hidden');}});
         renderChemModules();
+
+        /* Core chapter completion + whole-portal progress */
+        const chemCoreKey = 'vn-chemistry-core-progress-v1';
+        let chemCoreDone = {};
+        try { chemCoreDone = JSON.parse(localStorage.getItem(chemCoreKey) || '{}') || {}; } catch (_) { chemCoreDone = {}; }
+        const chemCoreTitles = {1:'Exploring Mixtures and Their Separation',2:'Journey Inside the Atom',3:'Atomic Foundation of Matter',4:'Structure of the Atom'};
+        function updateChemStudyDashboard() {
+          const coreCount = Object.keys(chemCoreDone).filter(k => chemCoreDone[k]).length;
+          const moduleCount = Object.keys(chemDone).filter(k => chemDone[k]).length;
+          const totalDone = coreCount + moduleCount, percent = Math.round(totalDone / 15 * 100);
+          const textNode = document.getElementById('chemOverallProgressText');
+          if (!textNode) return;
+          textNode.textContent = totalDone + ' of 15 learning units completed';
+          document.getElementById('chemOverallProgressPercent').textContent = percent + '%';
+          document.getElementById('chemOverallProgressBar').style.width = percent + '%';
+          document.querySelectorAll('[data-core-chapter]').forEach(chapter => {
+            const n = chapter.dataset.coreChapter, done = !!chemCoreDone[n];
+            let button = chapter.querySelector('.chem-core-complete');
+            if (!button) {
+              button = document.createElement('button');
+              button.type = 'button';
+              button.className = 'chem-core-complete';
+              button.style.marginTop = '14px';
+              const worked = chapter.querySelector('.bg-\\[\\#0F0103\\]');
+              if (worked) chapter.insertBefore(button, worked);
+              else chapter.appendChild(button);
+              button.addEventListener('click', () => {
+                const key = chapter.dataset.coreChapter;
+                chemCoreDone[key] = !chemCoreDone[key];
+                try { localStorage.setItem(chemCoreKey, JSON.stringify(chemCoreDone)); } catch (_) {}
+                updateChemStudyDashboard();
+              });
+            }
+            button.setAttribute('aria-pressed', String(done));
+            button.innerHTML = done ? '<i class="fa-solid fa-circle-check"></i> Chapter completed · Undo' : '<i class="fa-regular fa-circle"></i> Mark chapter complete';
+          });
+        }
+        updateChemStudyDashboard();
+
+        /* One search box for core chapters and supplementary modules */
+        const chemQuickSearch = document.getElementById('chemQuickSearch');
+        const chemQuickResults = document.getElementById('chemQuickResults');
+        chemQuickSearch.addEventListener('input', () => {
+          const q = chemQuickSearch.value.trim().toLowerCase();
+          chemQuickResults.innerHTML = '';
+          if (!q) { chemQuickResults.classList.add('hidden'); return; }
+          const matches = [];
+          document.querySelectorAll('[data-core-chapter], #chemModuleGrid [data-module]').forEach(node => {
+            if (node.textContent.toLowerCase().includes(q)) {
+              const isCore = node.hasAttribute('data-core-chapter');
+              matches.push({node, title:isCore ? 'Chapter ' + node.dataset.coreChapter + ' · ' + (chemCoreTitles[node.dataset.coreChapter] || 'Core chapter') : node.querySelector('h4')?.textContent || 'Supplementary topic', detail:isCore ? 'Core chapter' : 'Advanced learning topic'});
+            }
+          });
+          if (!matches.length) {
+            const empty = document.createElement('p'); empty.className = 'text-xs text-slate-400 p-3'; empty.textContent = 'No matching topic found. Try another keyword.'; chemQuickResults.appendChild(empty);
+          } else {
+            matches.slice(0,8).forEach(item => {
+              const button = document.createElement('button'); button.type = 'button';
+              const strong = document.createElement('strong'); strong.className = 'block text-amber-100'; strong.textContent = item.title;
+              const small = document.createElement('span'); small.className = 'block text-[10px] text-slate-400 mt-1'; small.textContent = item.detail;
+              button.append(strong, small);
+              button.addEventListener('click', () => {
+                item.node.scrollIntoView({behavior: chemReduceMotion.matches ? 'auto' : 'smooth',block:'start'});
+                const open = item.node.querySelector('.chem-module-open');
+                if (open && open.getAttribute('aria-expanded') !== 'true') open.click();
+                chemQuickResults.classList.add('hidden');
+              });
+              chemQuickResults.appendChild(button);
+            });
+          }
+          chemQuickResults.classList.remove('hidden');
+        });
+        document.addEventListener('click', e => {
+          if (!chemQuickSearch.contains(e.target) && !chemQuickResults.contains(e.target)) chemQuickResults.classList.add('hidden');
+        });
         /* VN Chemistry Arcade: saved XP, missions and atom-building */
         const chemArcadeKey='vn-chem-arcade-v2';
         let chemArcade={xp:0,wins:[],streak:0,lastDay:''};
@@ -917,16 +1059,80 @@
         document.getElementById('chemLabReset').addEventListener('click',()=>{chemSetLabMode(chemLabMode);document.getElementById('chemLabTaskFeedback').textContent='Model reset. Explore again!';});
         chemSetLabMode('solution');
 
-        /* Quiz Check */
-        function checkQuiz(btn, isCorrect) {
-            if (isCorrect) {
-                btn.className = "w-full text-left p-3 rounded-lg bg-emerald-900/60 border border-emerald-500 text-emerald-200 font-bold";
-                btn.innerText += " - Correct! (James Chadwick discovered Neutrons in 1932)";
-            } else {
-                btn.className = "w-full text-left p-3 rounded-lg bg-rose-900/60 border border-rose-500 text-rose-200 font-bold";
-                btn.innerText += " - Incorrect. Try again!";
-            }
+        /* Ten-question chemistry challenge with instant explanations */
+        const chemQuizQuestions = [
+          {q:'Which subatomic particle was discovered by James Chadwick?',o:['Electron','Proton','Neutron','Nucleus'],a:2,e:'James Chadwick discovered the neutron in 1932. It has no electric charge and is found in the nucleus.'},
+          {q:'Which method separates sand from water?',o:['Filtration','Chromatography','Distillation','Magnetic separation'],a:0,e:'Sand is insoluble in water, so its particles are retained by filter paper.'},
+          {q:'Which of these is a homogeneous mixture?',o:['Oil and water','Soil','Salt solution','Sand and iron filings'],a:2,e:'A salt solution has a uniform composition throughout, so it is homogeneous.'},
+          {q:'What is the charge on an electron?',o:['+1','−1','0','+2'],a:1,e:'An electron carries one unit of negative electric charge.'},
+          {q:'What is the atomic number equal to?',o:['Number of neutrons','Protons + neutrons','Number of protons','Number of shells'],a:2,e:'Atomic number (Z) is the number of protons in the nucleus.'},
+          {q:'What is the correct formula for magnesium chloride?',o:['MgCl','MgCl₂','Mg₂Cl','Mg₂Cl₂'],a:1,e:'Mg²⁺ needs two Cl⁻ ions to balance the total charge, giving MgCl₂.'},
+          {q:'Which mixture shows the Tyndall effect?',o:['True solution','Colloid','Pure water','Pure oxygen'],a:1,e:'Colloidal particles scatter light, making the path of a beam visible.'},
+          {q:'What is the molecular mass of water (H = 1 u, O = 16 u)?',o:['16 u','17 u','18 u','20 u'],a:2,e:'H₂O contains two hydrogen atoms and one oxygen atom: 2 × 1 + 16 = 18 u.'},
+          {q:'Which law states that total mass remains constant in a closed chemical reaction?',o:['Law of constant proportions','Law of conservation of mass','Law of gravitation','Avogadro law'],a:1,e:'The law of conservation of mass states that mass is neither created nor destroyed in a chemical reaction.'},
+          {q:'An atom has mass number 23 and atomic number 11. How many neutrons does it have?',o:['11','12','23','34'],a:1,e:'Number of neutrons = mass number − atomic number = 23 − 11 = 12.'}
+        ];
+        let chemQuizIndex = 0, chemQuizScore = 0, chemQuizAnswered = false;
+        const chemQuizQuestion = document.getElementById('chemQuizQuestion');
+        const chemQuizOptions = document.getElementById('chemQuizOptions');
+        const chemQuizFeedback = document.getElementById('chemQuizFeedback');
+        const chemQuizNext = document.getElementById('chemQuizNext');
+        function renderChemQuiz() {
+          const item = chemQuizQuestions[chemQuizIndex];
+          chemQuizAnswered = false;
+          document.getElementById('chemQuizCounter').textContent = 'Question ' + (chemQuizIndex+1) + ' of ' + chemQuizQuestions.length;
+          document.getElementById('chemQuizScoreLive').textContent = 'Score: ' + chemQuizScore;
+          document.getElementById('chemQuizProgressBar').style.width = ((chemQuizIndex+1)/chemQuizQuestions.length*100) + '%';
+          chemQuizQuestion.textContent = item.q;
+          chemQuizOptions.innerHTML = '';
+          chemQuizFeedback.classList.add('hidden');
+          chemQuizNext.disabled = true;
+          item.o.forEach((option,index) => {
+            const button = document.createElement('button');
+            button.type = 'button'; button.className = 'chem-quiz-option'; button.textContent = String.fromCharCode(65+index) + ') ' + option;
+            button.addEventListener('click', () => {
+              if (chemQuizAnswered) return;
+              chemQuizAnswered = true;
+              const correct = index === item.a;
+              if (correct) chemQuizScore++;
+              [...chemQuizOptions.children].forEach((choice,i) => {
+                choice.disabled = true;
+                if (i === item.a) choice.classList.add('is-correct');
+                else if (i === index) choice.classList.add('is-wrong');
+              });
+              chemQuizFeedback.textContent = (correct ? 'Correct! ' : 'Not quite. Correct answer: ' + item.o[item.a] + '. ') + item.e;
+              chemQuizFeedback.classList.remove('hidden');
+              chemQuizFeedback.classList.toggle('text-emerald-200',correct);
+              chemQuizFeedback.classList.toggle('text-amber-100',!correct);
+              document.getElementById('chemQuizScoreLive').textContent = 'Score: ' + chemQuizScore;
+              chemQuizNext.disabled = false;
+              chemQuizNext.textContent = chemQuizIndex === chemQuizQuestions.length-1 ? 'View my result →' : 'Next question →';
+            });
+            chemQuizOptions.appendChild(button);
+          });
         }
+        chemQuizNext.addEventListener('click', () => {
+          if (!chemQuizAnswered) return;
+          if (chemQuizIndex < chemQuizQuestions.length-1) { chemQuizIndex++; renderChemQuiz(); return; }
+          chemQuizQuestion.parentElement.classList.add('hidden');
+          chemQuizOptions.classList.add('hidden');
+          chemQuizFeedback.classList.add('hidden');
+          chemQuizNext.classList.add('hidden');
+          document.getElementById('chemQuizCounter').textContent = 'Completed · 10 questions';
+          document.getElementById('chemQuizFinalScore').textContent = chemQuizScore + ' / ' + chemQuizQuestions.length;
+          document.getElementById('chemQuizFinalMessage').textContent = chemQuizScore >= 8 ? 'Excellent work! Your chemistry concepts are strong.' : chemQuizScore >= 5 ? 'Good effort. Review the explanations and try once more.' : 'Keep learning. Revisit the chapters and take the challenge again.';
+          document.getElementById('chemQuizFinal').classList.remove('hidden');
+          document.getElementById('chemQuizProgressBar').style.width = '100%';
+        });
+        document.getElementById('chemQuizRestart').addEventListener('click', () => {
+          chemQuizIndex = 0; chemQuizScore = 0;
+          chemQuizQuestion.parentElement.classList.remove('hidden');
+          chemQuizOptions.classList.remove('hidden');
+          chemQuizNext.classList.remove('hidden');
+          document.getElementById('chemQuizFinal').classList.add('hidden');
+          renderChemQuiz();
+        });
+        renderChemQuiz();
     </script>
 
 <!-- Vidya Nirman shared account session: same-domain pages -->
