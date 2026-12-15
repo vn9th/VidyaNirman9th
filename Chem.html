@@ -168,6 +168,19 @@
         ::-webkit-scrollbar-track { background: #0F0103; }
         ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #FFD700; }
+    
+        /* VN Chemistry Mastery Academy: responsive, event-driven study workspace */
+        #vn-chemistry-mastery .vn-mastery-card { background:linear-gradient(145deg,rgba(53,16,26,.92),rgba(16,3,8,.96));border:1px solid rgba(212,175,55,.22);border-radius:18px; }
+        #vn-chemistry-mastery .vn-mastery-choice { border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.22);color:#e2e8f0;text-align:left;border-radius:12px;padding:12px;font-size:13px;transition:border-color .15s,background .15s; }
+        #vn-chemistry-mastery .vn-mastery-choice:hover:not(:disabled),#vn-chemistry-mastery .vn-mastery-choice:focus-visible { border-color:#fcd34d;background:rgba(245,158,11,.12);outline:none; }
+        #vn-chemistry-mastery .vn-mastery-choice:disabled { cursor:default;opacity:1; }
+        #vn-chemistry-mastery .vn-mastery-choice.is-correct { border-color:#34d399;background:rgba(16,185,129,.15);color:#a7f3d0; }
+        #vn-chemistry-mastery .vn-mastery-choice.is-wrong { border-color:#fb7185;background:rgba(244,63,94,.13);color:#fecdd3; }
+        #vn-chemistry-mastery .vn-mastery-nav { border:1px solid rgba(251,191,36,.2);background:rgba(0,0,0,.22);border-radius:12px;padding:12px;text-align:left;width:100%; }
+        #vn-chemistry-mastery .vn-mastery-nav[aria-current="step"] { border-color:#fcd34d;background:rgba(245,158,11,.12); }
+        #vn-chemistry-mastery button:focus-visible { outline:2px solid #fcd34d;outline-offset:3px; }
+        @media(prefers-reduced-motion:reduce){#vn-chemistry-mastery *{scroll-behavior:auto!important;transition:none!important;}}
+
     </style>
 </head>
 <body class="relative min-h-screen jali-pattern selection:bg-amber-500 selection:text-red-950">
@@ -208,6 +221,7 @@
                 <a href="#virtual-lab" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-flask-vial text-amber-400"></i> Virtual Lab</a>
                 <a href="#vn-extended-modules" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-atom text-amber-400"></i> Advanced Topics</a>
                 <a href="#quiz" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-vial-circle-check text-amber-400"></i> Test Quiz</a>
+                <a href="#vn-chemistry-mastery" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap text-amber-400"></i> Mastery Academy</a>
             </nav>
 
             <div class="flex items-center gap-3">
@@ -226,6 +240,7 @@
         <div id="mobileMenu" class="hidden lg:hidden bg-[#180206] border-b border-amber-500/30 px-6 py-4 space-y-3">
             <a href="index.html" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-house mr-2 text-amber-400"></i> Main Portal</a>
             <a href="#chem-study-dashboard" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-chart-line mr-2 text-amber-400"></i> Study Dashboard</a>
+            <a href="#vn-chemistry-mastery" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-graduation-cap mr-2 text-amber-400"></i> Chemistry Mastery Academy</a>
             <a href="#chapters" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-book-open mr-2 text-amber-400"></i> Detailed Chapters</a>
             <a href="#simulators" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-flask mr-2 text-amber-400"></i> Lab Simulators</a>
             <a href="#periodic" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-table-cells mr-2 text-amber-400"></i> Periodic Table</a>
@@ -299,7 +314,51 @@
     </section>
 
     <!-- Interactive Simulators & Calculators Section -->
-    <section id="simulators" class="py-12 relative z-10 border-t border-amber-500/20 bg-[#140206]">
+    
+<section id="vn-chemistry-mastery" class="relative z-10 py-16 border-y border-amber-500/25 bg-gradient-to-b from-[#1b050a] via-[#100205] to-[#18040a]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-8">
+   <div class="max-w-3xl"><span class="text-amber-400 text-[10px] font-black uppercase tracking-[.25em]">The complete guided learning system</span><h2 class="font-cinzel text-3xl sm:text-5xl font-black text-gold-gradient mt-2">Chemistry Mastery Academy</h2><p class="text-slate-300 text-sm mt-3 leading-6">Learn one concept at a time. Understand the idea, study a worked example, answer a checkpoint and build your own revision deck. Your learning progress is saved on this browser.</p></div>
+   <button type="button" id="vnMasteryContinue" class="rounded-xl bg-gold-gradient px-6 py-3 text-sm font-black text-[#25050a] shadow-lg shadow-amber-500/15"><i class="fa-solid fa-play mr-2"></i>Continue learning</button>
+  </div>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+   <div class="vn-mastery-card p-4"><p class="text-[9px] uppercase tracking-widest text-slate-400">Learning paths</p><strong class="text-2xl text-amber-200">04</strong><p class="text-[10px] text-slate-500 mt-1">Four study chapters</p></div>
+   <div class="vn-mastery-card p-4"><p class="text-[9px] uppercase tracking-widest text-slate-400">Concept lessons</p><strong class="text-2xl text-amber-200">16</strong><p class="text-[10px] text-slate-500 mt-1">Step-by-step learning</p></div>
+   <div class="vn-mastery-card p-4"><p class="text-[9px] uppercase tracking-widest text-slate-400">Checkpoints</p><strong class="text-2xl text-amber-200">16</strong><p class="text-[10px] text-slate-500 mt-1">One per concept lesson</p></div>
+   <div class="vn-mastery-card p-4"><p class="text-[9px] uppercase tracking-widest text-slate-400">Revision cards</p><strong class="text-2xl text-amber-200">16</strong><p class="text-[10px] text-slate-500 mt-1">Quick recall practice</p></div>
+  </div>
+  <div class="vn-mastery-card p-4 sm:p-5 mb-6">
+   <div class="flex flex-wrap items-center justify-between gap-3"><div><p class="text-[10px] uppercase tracking-widest text-slate-400">Your mastery progress</p><p id="vnMasteryProgressText" class="text-lg font-black text-amber-100 mt-1">0 of 16 lessons mastered</p></div><div class="text-right"><p id="vnMasteryRank" class="text-sm font-black text-amber-300">Curious Learner</p><p id="vnMasteryPercent" class="font-cinzel text-2xl font-black text-gold-gradient">0%</p></div></div>
+   <div class="h-3 rounded-full bg-white/10 overflow-hidden mt-4"><div id="vnMasteryProgressBar" class="h-full rounded-full bg-gradient-to-r from-amber-600 via-yellow-300 to-amber-500" style="width:0%"></div></div>
+   <p id="vnMasteryNext" class="text-[10px] text-slate-500 mt-2">Start with Chapter 1 and complete a checkpoint to unlock lesson progress.</p>
+  </div>
+  <div class="grid lg:grid-cols-[.82fr_1.18fr] gap-5 items-start">
+   <div class="space-y-5">
+    <div class="vn-mastery-card p-4 sm:p-5"><div class="flex items-center justify-between gap-3 mb-3"><h3 class="font-cinzel text-lg font-bold text-amber-100">Your learning path</h3><span class="text-[9px] text-amber-300 uppercase tracking-widest">4 chapters</span></div><div id="vnMasteryChapterGrid" class="grid gap-2"></div></div>
+    <div class="vn-mastery-card p-4 sm:p-5"><div class="flex items-center justify-between gap-3 mb-3"><h3 class="font-cinzel text-lg font-bold text-amber-100">Lesson navigator</h3><span id="vnMasteryChapterProgress" class="text-[10px] text-slate-400">0 / 4</span></div><div id="vnMasteryLessonList" class="grid gap-2"></div></div>
+   </div>
+   <div class="space-y-5">
+    <article class="vn-mastery-card p-5 sm:p-7">
+     <div class="flex flex-wrap items-center justify-between gap-2"><span id="vnMasteryChapterLabel" class="text-[10px] font-black uppercase tracking-[.2em] text-amber-400">CHAPTER 01</span><span id="vnMasteryLessonStatus" class="text-[10px] text-slate-400">Lesson 1 of 16</span></div>
+     <h3 id="vnMasteryLessonTitle" class="font-cinzel text-2xl sm:text-3xl font-black text-amber-100 mt-3">What is a mixture?</h3>
+     <div class="mt-5 rounded-xl border border-sky-300/20 bg-sky-400/5 p-4"><p class="text-[9px] uppercase tracking-widest font-black text-sky-300">Learning objective</p><p id="vnMasteryObjective" class="text-sm leading-6 text-slate-200 mt-2"></p></div>
+     <div class="mt-4"><p class="text-[9px] uppercase tracking-widest font-black text-amber-400">Understand the concept</p><p id="vnMasteryExplain" class="text-sm leading-7 text-slate-300 mt-2"></p></div>
+     <div class="mt-4 rounded-xl border border-amber-400/20 bg-black/25 p-4"><p class="text-[9px] uppercase tracking-widest font-black text-amber-300">Worked example</p><p id="vnMasteryExample" class="text-sm leading-6 text-slate-200 mt-2"></p></div>
+     <div class="mt-4 rounded-xl border border-rose-300/15 bg-rose-400/5 p-4"><p class="text-[9px] uppercase tracking-widest font-black text-rose-200">Exam reminder</p><p id="vnMasteryTrap" class="text-xs leading-6 text-slate-300 mt-2"></p></div>
+     <div class="mt-6 border-t border-white/10 pt-5"><div class="flex items-center justify-between gap-3"><h4 class="text-sm font-black text-amber-100">Knowledge checkpoint</h4><span class="text-[9px] text-slate-500">Choose one answer</span></div><p id="vnMasteryQuestion" class="text-sm font-semibold leading-6 text-slate-200 mt-3"></p><div id="vnMasteryChoices" class="grid sm:grid-cols-2 gap-2 mt-3"></div><p id="vnMasteryFeedback" class="text-xs leading-6 mt-3 min-h-6 text-slate-300" aria-live="polite">Answer the checkpoint to verify your understanding.</p><div class="flex flex-wrap gap-2 mt-4"><button type="button" id="vnMasteryComplete" disabled class="rounded-xl bg-gold-gradient px-5 py-3 text-xs font-black text-[#25050a] disabled:opacity-40 disabled:cursor-not-allowed">Mark lesson mastered</button><button type="button" id="vnMasteryNextLesson" class="rounded-xl border border-amber-400/30 px-5 py-3 text-xs font-bold text-amber-100">Next lesson →</button></div></div>
+    </article>
+    <article class="vn-mastery-card p-5 sm:p-6">
+     <div class="flex flex-wrap items-center justify-between gap-3"><div><span class="text-[9px] font-black uppercase tracking-widest text-sky-300">Active recall studio</span><h3 class="font-cinzel text-xl font-bold text-amber-100 mt-1">Revision Flashcards</h3></div><span id="vnMasteryFlashCount" class="text-xs text-slate-400">Card 1 / 16</span></div>
+     <button type="button" id="vnMasteryFlashCard" aria-label="Reveal flashcard answer" class="w-full min-h-36 mt-4 rounded-2xl border border-sky-300/20 bg-gradient-to-br from-sky-950/50 to-black/60 p-6 text-center"><span id="vnMasteryFlashSide" class="text-[9px] uppercase tracking-[.2em] font-black text-sky-300">QUESTION</span><span id="vnMasteryFlashText" class="block text-lg sm:text-xl font-bold leading-7 text-slate-100 mt-3">What is a mixture?</span><span id="vnMasteryFlashHint" class="block text-[10px] text-slate-500 mt-3">Tap to reveal the answer</span></button>
+     <div class="flex justify-between gap-2 mt-3"><button type="button" id="vnMasteryFlashPrev" class="rounded-lg border border-white/15 px-4 py-2 text-xs text-slate-200">← Previous</button><button type="button" id="vnMasteryFlashReveal" class="rounded-lg border border-sky-300/30 bg-sky-300/10 px-4 py-2 text-xs font-bold text-sky-200">Reveal answer</button><button type="button" id="vnMasteryFlashNext" class="rounded-lg border border-white/15 px-4 py-2 text-xs text-slate-200">Next →</button></div>
+    </article>
+   </div>
+  </div>
+  <p class="text-[10px] leading-5 text-slate-500 mt-6">This Academy follows the four study-material learning paths, including “Earth as a System: Energy, Matter, and Life”. Your existing “Structure of the Atom” lesson and every earlier simulator, chapter, quiz and portal feature remain available below. Progress here is stored locally on this browser and is not yet synced between devices.</p>
+ </div>
+</section>
+
+<section id="simulators" class="py-12 relative z-10 border-t border-amber-500/20 bg-[#140206]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10">
                 <span class="text-amber-400 text-xs font-black uppercase tracking-widest bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">Interactive Solvers</span>
@@ -1477,6 +1536,187 @@
   };
   conservation.addEventListener('change',render);render();
  }
+})();
+</script>
+
+
+<script>
+/* VN Chemistry Mastery Academy — 16 guided lessons, checkpoints and revision cards */
+(() => {
+  'use strict';
+  const root = document.getElementById('vn-chemistry-mastery');
+  if (!root) return;
+  const lessons = [
+    {chapter:0,title:'What is a mixture?',objective:'Explain how a mixture is formed and why its components keep their properties.',explain:'A mixture is formed when two or more substances are physically combined in any proportion. No new substance is formed just by mixing them. The components usually keep their own properties and can often be separated by physical methods. Mixtures may be homogeneous (uniform throughout) or heterogeneous (not uniform).',example:'Air is a homogeneous mixture of gases. A bowl containing sand and iron filings is a heterogeneous mixture; the two solids remain separate and can be distinguished.',trap:'Do not call every mixture a solution. A solution is only one kind of homogeneous mixture; suspensions and many other mixtures are not solutions.',question:'Which statement best describes a mixture?',options:['Its components are chemically bonded in a fixed ratio.','Its components are physically combined and retain their properties.','It always contains only one type of atom.','It can never be separated.'],answer:1,why:'A mixture is a physical combination. Its composition can vary and its components retain their characteristic properties.',front:'What is a mixture?',back:'A physical combination of two or more substances in any proportion, in which the components retain their properties.'},
+    {chapter:0,title:'Solutions, suspensions and colloids',objective:'Distinguish three common types of mixtures using their properties.',explain:'A solution is homogeneous and its dissolved particles do not settle. A suspension is heterogeneous; larger particles may settle on standing and can often be filtered. A colloid has tiny dispersed particles that remain spread through the mixture and scatter light. The scattering of a beam of light by colloidal particles is called the Tyndall effect.',example:'Salt water is a solution, muddy water is a suspension, and milk is a colloid. A visible light beam through fog is an everyday example of the Tyndall effect.',trap:'A colloid may look uniform to the eye, but it is not a true solution. Do not confuse the Tyndall effect with reflection from a mirror.',question:'Which mixture commonly shows the Tyndall effect?',options:['A clear salt solution','A pure sample of copper','Fog','Distilled water'],answer:2,why:'Fog is a colloid: tiny water droplets scatter light, making the path of a beam visible.',front:'What is the Tyndall effect?',back:'Scattering of light by colloidal particles, which makes the path of a light beam visible.'},
+    {chapter:0,title:'Solubility and concentration',objective:'Understand saturated solutions and calculate mass percentage.',explain:'Solubility is the maximum amount of a solute that dissolves in a specified amount of solvent at a given temperature. An unsaturated solution can dissolve more solute; a saturated solution has reached its solubility limit at that temperature. Mass percentage compares the mass of solute with the total mass of solution.',example:'10 g salt + 90 g water = 100 g solution. Mass percentage = (10 ÷ 100) × 100 = 10%. The denominator is the mass of the solution, not just the solvent.',trap:'Always add solute and solvent to find the total mass of the solution. Temperature matters when stating solubility.',question:'A solution has 5 g solute and 95 g solvent. What is its mass percentage?',options:['5%','5.26%','10%','95%'],answer:0,why:'Total solution mass = 5 + 95 = 100 g. Mass percentage = (5 ÷ 100) × 100 = 5%.',front:'Write the formula for mass percentage.',back:'Mass percentage = (mass of solute ÷ mass of solution) × 100.'},
+    {chapter:0,title:'Choosing a separation method',objective:'Select a separation method by matching it to a physical property.',explain:'Separation methods use differences in particle size, solubility, density, magnetism or boiling point. Filtration removes an insoluble solid from a liquid. Evaporation can recover a dissolved solid. Distillation includes evaporation and condensation to recover a solvent. Chromatography separates dissolved substances that travel at different rates.',example:'Iron filings can be removed from sand with a magnet. Sand can be separated from water by filtration. Different dyes in ink can be separated by paper chromatography.',trap:'Filtration cannot remove salt that has dissolved in water. Choose a method based on the property that differs between the components.',question:'Which method is most suitable for separating different dyes in ink?',options:['Magnetic separation','Chromatography','Handpicking','Sieving'],answer:1,why:'Dyes move at different rates through the stationary paper and solvent, so chromatography separates them.',front:'What property does chromatography use?',back:'Different components travel at different rates through a stationary material with a moving solvent.'},
+
+    {chapter:1,title:'Inside an atom',objective:'Identify protons, neutrons, electrons and the nucleus.',explain:'An atom has a tiny, dense nucleus containing positively charged protons and neutral neutrons. Negatively charged electrons occupy regions around the nucleus. Almost all the mass of an atom is concentrated in its nucleus. A neutral atom has equal numbers of protons and electrons.',example:'A neutral carbon atom has 6 protons and 6 electrons. The most common carbon-12 atom also has 6 neutrons, giving a mass number of 12.',trap:'Do not confuse charge with mass. A neutron has no charge, but it has approximately the same mass as a proton.',question:'Which particles are found in the nucleus of an ordinary atom?',options:['Only electrons','Protons and neutrons','Protons and electrons','Neutrons and electrons'],answer:1,why:'The nucleus contains protons and neutrons. Electrons occupy the space around the nucleus.',front:'Where is almost all atomic mass located?',back:'In the nucleus, which contains protons and neutrons.'},
+    {chapter:1,title:'How atomic models developed',objective:'Connect Thomson, Rutherford and Bohr models with their key ideas.',explain:'Thomson proposed that electrons were embedded in a sphere of positive charge. Rutherford’s alpha-particle scattering experiment showed that most of the atom is empty space and that positive charge is concentrated in a tiny nucleus. Bohr proposed that electrons occupy permitted energy levels or shells.',example:'Rutherford’s model explained why most alpha particles passed through thin foil while a small number were deflected strongly: the nucleus is tiny, dense and positively charged.',trap:'Rutherford established the nuclear model; Bohr added the idea of permitted electron energy levels. Do not swap their contributions.',question:'Which scientist proposed that electrons occupy permitted energy levels or shells?',options:['J. J. Thomson','Ernest Rutherford','Niels Bohr','James Chadwick'],answer:2,why:'Niels Bohr proposed that electrons occupy specific permitted energy levels around the nucleus.',front:'What did Rutherford’s experiment reveal?',back:'Most of the atom is empty space, with positive charge concentrated in a tiny, dense nucleus.'},
+    {chapter:1,title:'Atomic number and mass number',objective:'Calculate protons, electrons and neutrons from Z and A.',explain:'Atomic number (Z) equals the number of protons. In a neutral atom, electrons equal protons. Mass number (A) is the total number of protons and neutrons. Therefore, neutrons = A − Z. The atomic number identifies the element.',example:'For a neutral atom with Z = 11 and A = 23: protons = 11, electrons = 11, neutrons = 23 − 11 = 12.',trap:'Mass number is not the number of neutrons alone. For ions, electrons may not equal protons, but the atomic number still equals the number of protons.',question:'An atom has A = 27 and Z = 13. How many neutrons does it have?',options:['13','14','27','40'],answer:1,why:'Neutrons = mass number − atomic number = 27 − 13 = 14.',front:'How do you calculate neutrons?',back:'Number of neutrons = mass number (A) − atomic number (Z).'},
+    {chapter:1,title:'Electron shells, valency and isotopes',objective:'Read simple electron arrangements and distinguish isotopes from isobars.',explain:'Electrons are arranged in shells around the nucleus. For the first 20 elements, the common school-level arrangement follows 2, 8, 8, 2. Valence electrons occupy the outermost shell; valency describes an atom’s combining capacity. Isotopes have the same atomic number but different mass numbers. Isobars have the same mass number but different atomic numbers.',example:'Sodium has the shell arrangement 2, 8, 1 and commonly has valency 1. Carbon-12 and carbon-14 are isotopes because both have atomic number 6 but different mass numbers.',trap:'Isotopes have the same number of protons, not the same number of neutrons. The shell arrangement is a simplified school-level model.',question:'What is the key difference between isotopes of an element?',options:['Different numbers of protons','Different numbers of neutrons','Different atomic numbers','Different chemical symbols'],answer:1,why:'Isotopes have the same atomic number and different mass numbers, so they differ in neutron number.',front:'Define isotopes.',back:'Atoms of the same element with the same atomic number but different mass numbers.'},
+
+    {chapter:2,title:'Atoms, molecules and ions',objective:'Tell the difference between an atom, a molecule and an ion.',explain:'An atom is the smallest unit of an element that takes part in a chemical reaction. A molecule contains two or more atoms chemically bonded together. An ion is an atom or group of atoms with a net electric charge. Positive ions are cations; negative ions are anions.',example:'He is a single atom. O₂ is a molecule made of two oxygen atoms. Na⁺ is a positive ion, while Cl⁻ is a negative ion.',trap:'A molecule is not always made of different elements: O₂ contains atoms of the same element. An ion is identified by its charge.',question:'Which of the following is a negatively charged ion?',options:['Na⁺','Ca²⁺','Cl⁻','Mg²⁺'],answer:2,why:'Cl⁻ has gained an electron and carries a negative charge, so it is an anion.',front:'What is an ion?',back:'An atom or group of atoms carrying a net electric charge.'},
+    {chapter:2,title:'Laws of chemical combination',objective:'Explain conservation of mass and constant proportions.',explain:'The law of conservation of mass states that mass is neither created nor destroyed in a chemical reaction. In a closed system, total mass of reactants equals total mass of products. The law of constant proportions states that a pure compound always contains the same elements combined in a fixed proportion by mass.',example:'If 12 g carbon reacts completely with 32 g oxygen, the carbon dioxide formed has a mass of 44 g in a closed system: 12 + 32 = 44.',trap:'Conservation of mass compares the total mass before and after a reaction. Constant proportions describes the fixed composition of a pure compound.',question:'Which law states that total mass remains the same during a chemical reaction in a closed system?',options:['Law of conservation of mass','Law of constant proportions','Law of reflection','Law of gravitation'],answer:0,why:'The law of conservation of mass states that the total mass of reactants equals the total mass of products in a closed system.',front:'State the law of conservation of mass.',back:'Mass is neither created nor destroyed in a chemical reaction; total reactant mass equals total product mass in a closed system.'},
+    {chapter:2,title:'Chemical formulae and valency',objective:'Use valency and charge balance to write simple chemical formulae.',explain:'A chemical formula shows which elements or ions are present and the simplest whole-number ratio of their particles. Valency is the combining capacity of an atom or ion. For an ionic compound, the total positive charge and total negative charge must balance. Use the smallest whole-number ratio and brackets for repeated polyatomic ions.',example:'Mg²⁺ combines with Cl⁻ in a 1:2 ratio, giving MgCl₂. Al³⁺ and O²⁻ need a 2:3 ratio, giving Al₂O₃. Calcium hydroxide is Ca(OH)₂.',trap:'Do not leave charges unbalanced. Do not change subscripts when balancing a chemical equation; formula subscripts define the compound.',question:'What is the correct formula for a compound formed from Al³⁺ and O²⁻?',options:['AlO','AlO₂','Al₂O₃','Al₃O₂'],answer:2,why:'Two Al³⁺ ions give +6 and three O²⁻ ions give −6, so the neutral formula is Al₂O₃.',front:'What must be true of charges in an ionic compound?',back:'The total positive charge and total negative charge must balance to give an electrically neutral compound.'},
+    {chapter:2,title:'Atomic mass, molecular mass and the mole',objective:'Find molecular mass and calculate a simple number of moles.',explain:'Atomic mass is the relative mass of an atom expressed in unified atomic mass units (u). Molecular mass is the sum of the atomic masses of all atoms in a molecule. One mole contains approximately 6.022 × 10²³ specified particles. Moles = given mass ÷ molar mass.',example:'For H₂O: molecular mass = (2 × 1) + 16 = 18 u. A 36 g sample of water has 36 ÷ 18 = 2 mol.',trap:'Count every atom shown by the subscripts. For a mole calculation, use mass in grams and molar mass in g/mol.',question:'What is the molecular mass of CO₂ if C = 12 u and O = 16 u?',options:['28 u','32 u','44 u','48 u'],answer:2,why:'CO₂ contains one carbon and two oxygen atoms: 12 + (2 × 16) = 44 u.',front:'How do you calculate molecular mass?',back:'Add the atomic masses of all atoms represented in the molecular formula.'},
+
+    {chapter:3,title:'Earth as a system',objective:'Identify the four major Earth spheres and explain how they interact.',explain:'Earth works as an interconnected system. The geosphere includes rocks, land and the solid Earth. The hydrosphere includes water in oceans, rivers, lakes, ice and groundwater. The atmosphere is the layer of gases around Earth. The biosphere includes living organisms. A change in one sphere can affect the others.',example:'Rain from the atmosphere enters rivers and soil, affects plants in the biosphere and slowly changes rocks and land in the geosphere.',trap:'The four spheres are connected, not isolated boxes. Water can move between the atmosphere, hydrosphere, geosphere and living organisms.',question:'Which Earth sphere includes all living organisms?',options:['Atmosphere','Hydrosphere','Geosphere','Biosphere'],answer:3,why:'The biosphere includes living organisms and the regions where life exists.',front:'Name the four major Earth spheres.',back:'Geosphere, hydrosphere, atmosphere and biosphere.'},
+    {chapter:3,title:'Energy flow through Earth systems',objective:'Describe the Sun’s role and distinguish energy flow from matter cycling.',explain:'Sunlight is the main external energy source for Earth’s surface systems. It warms land and water, drives evaporation and supports photosynthesis. Earth also has internal energy, which contributes to processes such as volcanism and movement within the planet. Energy moves through systems and is eventually dispersed, while matter is continually recycled.',example:'The Sun warms ocean water, causing evaporation. Water vapour later condenses and may fall as rain. The energy from sunlight helps drive this water cycle.',trap:'Energy flows through Earth systems; matter cycles between reservoirs. These are related ideas but are not the same process.',question:'Which is the main external energy source driving most surface processes on Earth?',options:['The Moon','The Sun','Ocean tides alone','Earth’s magnetic field'],answer:1,why:'Solar energy drives heating, evaporation, weather and photosynthesis, making the Sun the main external energy source for Earth’s surface systems.',front:'What is the main external energy source for Earth’s surface systems?',back:'The Sun, which provides energy for heating, evaporation, weather and photosynthesis.'},
+    {chapter:3,title:'Water and carbon cycles',objective:'Trace how important materials move between Earth’s spheres.',explain:'In the water cycle, water evaporates, condenses into clouds, falls as precipitation and returns through runoff, infiltration and other pathways. In the carbon cycle, carbon moves among the atmosphere, oceans, rocks, soil and living organisms through processes such as photosynthesis, respiration, decomposition and long-term storage.',example:'A plant takes in carbon dioxide during photosynthesis and builds carbon-containing material. When organisms respire or decompose, some carbon returns to the environment.',trap:'A cycle describes movement between stores or reservoirs. Water and carbon do not disappear; they change location and form.',question:'Which process removes carbon dioxide from the air and uses it to build sugars in plants?',options:['Photosynthesis','Condensation','Filtration','Evaporation'],answer:0,why:'During photosynthesis, plants use carbon dioxide and water to build sugars, transferring carbon into living matter.',front:'What is a matter cycle?',back:'A process in which materials move repeatedly between different parts or reservoirs of Earth.'},
+    {chapter:3,title:'Interactions, balance and sustainability',objective:'Explain how changes in one Earth sphere can affect other spheres.',explain:'Earth systems are linked through exchanges of matter and energy. For example, removing vegetation can expose soil to erosion, change water flow and reduce habitats. Sustainable choices aim to use resources responsibly, reduce pollution and protect the natural processes that support life. Systems can change, but their interactions help determine the effects.',example:'Planting and protecting vegetation can help hold soil, support biodiversity, absorb carbon dioxide and influence how rainwater moves across land.',trap:'An environmental change may have several connected effects. Avoid explaining a complex system using only one sphere or one cause.',question:'How can removing large areas of vegetation affect Earth systems?',options:['It affects only the appearance of land.','It can influence soil, water, carbon storage and habitats.','It stops the water cycle completely.','It has no effect on other spheres.'],answer:1,why:'Vegetation connects the biosphere with soil, water and the carbon cycle, so its removal can affect several spheres.',front:'What does sustainability mean in an Earth-system context?',back:'Using resources responsibly while protecting the natural systems and processes that support present and future life.'}
+  ];
+  const chapters = [
+    {title:'Exploring Mixtures and Their Separation',short:'Mixtures & Separation',tag:'CHAPTER 01',range:[0,3],summary:'Mixtures · solutions · solubility · separation methods'},
+    {title:'Journey Inside the Atom',short:'Journey Inside the Atom',tag:'CHAPTER 02',range:[4,7],summary:'Subatomic particles · atomic models · shells · isotopes'},
+    {title:'Atomic Foundation of Matter',short:'Atomic Foundation',tag:'CHAPTER 03',range:[8,11],summary:'Molecules · laws · formulae · mole calculations'},
+    {title:'Earth as a System: Energy, Matter, and Life',short:'Earth as a System',tag:'CHAPTER 04',range:[12,15],summary:'Earth spheres · energy flow · matter cycles · sustainability'}
+  ];
+  const key = 'vn-chemistry-mastery-v1';
+  let state = {done:[],last:0,flashIndex:0};
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '{}');
+    if (saved && Array.isArray(saved.done)) state.done = saved.done.filter(n => Number.isInteger(n) && n >= 0 && n < lessons.length);
+    if (saved && Number.isInteger(saved.last)) state.last = Math.max(0,Math.min(lessons.length-1,saved.last));
+    if (saved && Number.isInteger(saved.flashIndex)) state.flashIndex = Math.max(0,Math.min(lessons.length-1,saved.flashIndex));
+  } catch (_) {}
+  const $ = id => root.querySelector('#' + id);
+  const chapterGrid = $('vnMasteryChapterGrid'), lessonList = $('vnMasteryLessonList');
+  let current = state.last, activeChapter = lessons[current].chapter, answeredCorrectly = false, flashRevealed = false;
+  function save() {
+    try { localStorage.setItem(key, JSON.stringify(state)); } catch (_) {}
+  }
+  function completedInChapter(index) {
+    const r = chapters[index].range;
+    return state.done.filter(n => n >= r[0] && n <= r[1]).length;
+  }
+  function renderProgress() {
+    const count = state.done.length, percent = Math.round(count / lessons.length * 100);
+    $('vnMasteryProgressText').textContent = count + ' of ' + lessons.length + ' lessons mastered';
+    $('vnMasteryPercent').textContent = percent + '%';
+    $('vnMasteryProgressBar').style.width = percent + '%';
+    const rank = count === lessons.length ? 'Chemistry Master' : count >= 12 ? 'Scholar' : count >= 8 ? 'Analyst' : count >= 4 ? 'Explorer' : 'Curious Learner';
+    $('vnMasteryRank').textContent = rank;
+    const next = lessons.findIndex((item,index) => !state.done.includes(index));
+    $('vnMasteryNext').textContent = next < 0 ? 'All lessons mastered. Use the revision deck to keep your knowledge fresh.' : 'Next recommended lesson: ' + chapters[lessons[next].chapter].short + ' · ' + lessons[next].title;
+    $('vnMasteryContinue').innerHTML = next < 0 ? '<i class="fa-solid fa-rotate mr-2"></i>Review a lesson' : '<i class="fa-solid fa-play mr-2"></i>Continue learning';
+  }
+  function renderChapters() {
+    chapterGrid.innerHTML = '';
+    chapters.forEach((chapter,index) => {
+      const done = completedInChapter(index), button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'vn-mastery-nav';
+      button.dataset.masteryChapter = String(index);
+      button.setAttribute('aria-pressed',String(activeChapter === index));
+      const top = document.createElement('span'); top.className='flex items-center justify-between gap-2';
+      const tag=document.createElement('span');tag.className='text-[9px] font-black tracking-widest text-amber-400';tag.textContent=chapter.tag;
+      const count=document.createElement('span');count.className='text-[10px] text-slate-400';count.textContent=done+'/4 mastered';
+      top.append(tag,count);
+      const title=document.createElement('strong');title.className='block text-sm text-amber-100 mt-2';title.textContent=chapter.short;
+      const summary=document.createElement('span');summary.className='block text-[10px] leading-5 text-slate-400 mt-1';summary.textContent=chapter.summary;
+      button.append(top,title,summary);chapterGrid.appendChild(button);
+    });
+  }
+  function renderLessonList() {
+    const r=chapters[activeChapter].range;
+    lessonList.innerHTML='';
+    for(let i=r[0];i<=r[1];i++){
+      const lesson=lessons[i],button=document.createElement('button');
+      button.type='button';button.className='vn-mastery-nav';button.dataset.masteryLesson=String(i);
+      button.setAttribute('aria-current',String(current===i?'step':'false'));
+      const row=document.createElement('span');row.className='flex items-center justify-between gap-2';
+      const title=document.createElement('span');title.className='text-xs font-bold text-slate-100';title.textContent=(i-r[0]+1)+'. '+lesson.title;
+      const status=document.createElement('span');status.className='text-[9px] font-bold '+(state.done.includes(i)?'text-emerald-300':'text-slate-500');status.textContent=state.done.includes(i)?'MASTERED':'OPEN';
+      row.append(title,status);button.appendChild(row);lessonList.appendChild(button);
+    }
+    $('vnMasteryChapterProgress').textContent=completedInChapter(activeChapter)+' / 4 mastered';
+  }
+  function renderLesson() {
+    const lesson=lessons[current],chapter=chapters[lesson.chapter],done=state.done.includes(current);
+    activeChapter=lesson.chapter;state.last=current;answeredCorrectly=done;
+    $('vnMasteryChapterLabel').textContent=chapter.tag+' · '+chapter.short.toUpperCase();
+    $('vnMasteryLessonStatus').textContent='Lesson '+(current+1)+' of '+lessons.length+(done?' · MASTERED':'');
+    $('vnMasteryLessonTitle').textContent=lesson.title;
+    $('vnMasteryObjective').textContent=lesson.objective;
+    $('vnMasteryExplain').textContent=lesson.explain;
+    $('vnMasteryExample').textContent=lesson.example;
+    $('vnMasteryTrap').textContent=lesson.trap;
+    $('vnMasteryQuestion').textContent=lesson.question;
+    const choices=$('vnMasteryChoices');choices.innerHTML='';
+    lesson.options.forEach((option,index)=>{
+      const button=document.createElement('button');button.type='button';button.className='vn-mastery-choice';button.dataset.masteryChoice=String(index);button.textContent=String.fromCharCode(65+index)+'. '+option;
+      choices.appendChild(button);
+    });
+    $('vnMasteryFeedback').textContent=done?'✓ You have already mastered this lesson. You can test yourself again.':'Answer the checkpoint to verify your understanding.';
+    $('vnMasteryFeedback').className='text-xs leading-6 mt-3 min-h-6 '+(done?'text-emerald-300':'text-slate-300');
+    $('vnMasteryComplete').disabled=!answeredCorrectly;
+    $('vnMasteryComplete').textContent=done?'Mastered ✓ · Undo':'Mark lesson mastered';
+    $('vnMasteryNextLesson').textContent=current===lessons.length-1?'Back to first lesson':'Next lesson →';
+    renderChapters();renderLessonList();renderProgress();save();
+  }
+  function selectChapter(index) {
+    activeChapter=index;
+    const r=chapters[index].range;
+    let target=-1;
+    for(let i=r[0];i<=r[1];i++){if(!state.done.includes(i)){target=i;break;}}
+    current=target<0?r[0]:target;
+    renderLesson();
+  }
+  function renderFlashcard() {
+    const lesson=lessons[state.flashIndex];
+    $('vnMasteryFlashCount').textContent='Card '+(state.flashIndex+1)+' / '+lessons.length;
+    $('vnMasteryFlashSide').textContent=flashRevealed?'ANSWER':'QUESTION';
+    $('vnMasteryFlashText').textContent=flashRevealed?lesson.back:lesson.front;
+    $('vnMasteryFlashHint').textContent=flashRevealed?'Think of the example before moving on.':'Tap to reveal the answer';
+    $('vnMasteryFlashCard').setAttribute('aria-label',flashRevealed?'Show flashcard question':'Reveal flashcard answer');
+    state.flashIndex=Math.max(0,Math.min(lessons.length-1,state.flashIndex));save();
+  }
+  function moveFlash(delta) {
+    state.flashIndex=(state.flashIndex+delta+lessons.length)%lessons.length;
+    flashRevealed=false;renderFlashcard();
+  }
+  root.addEventListener('click',event=>{
+    const chapterButton=event.target.closest('[data-mastery-chapter]');
+    if(chapterButton){selectChapter(Number(chapterButton.dataset.masteryChapter));return;}
+    const lessonButton=event.target.closest('[data-mastery-lesson]');
+    if(lessonButton){current=Number(lessonButton.dataset.masteryLesson);renderLesson();return;}
+    const choice=event.target.closest('[data-mastery-choice]');
+    if(choice){
+      const picked=Number(choice.dataset.masteryChoice),lesson=lessons[current],correct=picked===lesson.answer;
+      root.querySelectorAll('[data-mastery-choice]').forEach((button,index)=>{
+        button.disabled=true;
+        if(index===lesson.answer)button.classList.add('is-correct');
+        else if(index===picked)button.classList.add('is-wrong');
+      });
+      answeredCorrectly=correct||state.done.includes(current);
+      $('vnMasteryFeedback').textContent=(correct?'✓ Correct. ':'Not quite. The correct answer is '+String.fromCharCode(65+lesson.answer)+'. ')+lesson.why;
+      $('vnMasteryFeedback').className='text-xs leading-6 mt-3 min-h-6 '+(correct?'text-emerald-300':'text-amber-200');
+      $('vnMasteryComplete').disabled=!answeredCorrectly;
+      return;
+    }
+    if(event.target.closest('#vnMasteryComplete')){
+      if(!answeredCorrectly&&!state.done.includes(current))return;
+      if(state.done.includes(current))state.done=state.done.filter(n=>n!==current);
+      else if(!state.done.includes(current))state.done.push(current);
+      save();renderLesson();return;
+    }
+    if(event.target.closest('#vnMasteryNextLesson')){
+      current=current===lessons.length-1?0:current+1;renderLesson();return;
+    }
+    if(event.target.closest('#vnMasteryContinue')){
+      const next=lessons.findIndex((lesson,index)=>!state.done.includes(index));
+      current=next<0?state.last:next;renderLesson();
+      $('vnMasteryLessonTitle').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});return;
+    }
+    if(event.target.closest('#vnMasteryFlashCard')||event.target.closest('#vnMasteryFlashReveal')){
+      flashRevealed=!flashRevealed;renderFlashcard();return;
+    }
+    if(event.target.closest('#vnMasteryFlashPrev')){moveFlash(-1);return;}
+    if(event.target.closest('#vnMasteryFlashNext')){moveFlash(1);return;}
+  });
+  renderLesson();renderFlashcard();
 })();
 </script>
 
