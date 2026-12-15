@@ -177,6 +177,7 @@
             <!-- Desktop Navigation -->
             <nav class="hidden lg:flex items-center space-x-6 text-xs font-bold uppercase tracking-wider">
                 <a href="index.html" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-house text-amber-400"></i> Home</a>
+                <a href="#chem-study-dashboard" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chart-line text-amber-400"></i> Study Hub</a>
                 <a href="#chapters" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-book-open text-amber-400"></i> Syllabus</a>
                 <a href="#simulators" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-flask text-amber-400"></i> Simulators</a>
                 <a href="#periodic" class="text-amber-100 hover:text-amber-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-table-cells text-amber-400"></i> Elements</a>
@@ -201,6 +202,7 @@
         <!-- Mobile Drawer -->
         <div id="mobileMenu" class="hidden lg:hidden bg-[#180206] border-b border-amber-500/30 px-6 py-4 space-y-3">
             <a href="index.html" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-house mr-2 text-amber-400"></i> Main Portal</a>
+            <a href="#chem-study-dashboard" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-chart-line mr-2 text-amber-400"></i> Study Dashboard</a>
             <a href="#chapters" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-book-open mr-2 text-amber-400"></i> Detailed Chapters</a>
             <a href="#simulators" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-flask mr-2 text-amber-400"></i> Lab Simulators</a>
             <a href="#periodic" class="mobile-link block text-amber-100 hover:text-amber-400 py-1 font-semibold"><i class="fa-solid fa-table-cells mr-2 text-amber-400"></i> Periodic Table</a>
@@ -1080,6 +1082,7 @@
         function renderChemQuiz() {
           const item = chemQuizQuestions[chemQuizIndex];
           chemQuizAnswered = false;
+          chemQuizNext.textContent = 'Next question →';
           document.getElementById('chemQuizCounter').textContent = 'Question ' + (chemQuizIndex+1) + ' of ' + chemQuizQuestions.length;
           document.getElementById('chemQuizScoreLive').textContent = 'Score: ' + chemQuizScore;
           document.getElementById('chemQuizProgressBar').style.width = ((chemQuizIndex+1)/chemQuizQuestions.length*100) + '%';
