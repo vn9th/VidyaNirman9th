@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vidyanirman.online/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://vidyanirman.online/</loc>
+    <image:image>
+      <image:loc>https://vidyanirman.online/logo.png</image:loc>
+      <image:caption>Vidya Nirman — Class 9 interactive learning portal logo</image:caption>
+      <image:title>Vidya Nirman</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vidyanirman.online/amrit%20image.jpg</image:loc>
+      <image:caption>Amrit Singh — Co-Founder of Vidya Nirman</image:caption>
+      <image:title>Amrit Singh, Vidya Nirman Co-Founder</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vidyanirman.online/aryaman-image.jpg</image:loc>
+      <image:caption>Aryaman Mishra — Designer at Vidya Nirman</image:caption>
+      <image:title>Aryaman Mishra, Vidya Nirman Designer</image:title>
+    </image:image>
+  </url>
   <url><loc>https://vidyanirman.online/study-hub.html</loc></url>
   <url><loc>https://vidyanirman.online/dashboard.html</loc></url>
   <url><loc>https://vidyanirman.online/coding.html</loc></url>
