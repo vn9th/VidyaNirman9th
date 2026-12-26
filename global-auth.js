@@ -20,7 +20,7 @@
   #vn-auth-menu a{display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:10px;color:#fff3c4;text-decoration:none;font-weight:700}
   #vn-auth-menu a:hover{background:rgba(212,175,55,.14);color:#ffd700}
   #vn-auth-menu a.vn-primary{background:linear-gradient(135deg,#ffd700,#d4af37);color:#220308;margin-top:5px;justify-content:center}
-  @media(max-width:480px){#vn-auth-chip{top:18px;right:66px;left:auto}#vn-auth-trigger{width:42px!important;height:42px!important}#vn-auth-menu{top:50px;right:0;left:auto;width:min(250px,calc(100vw - 82px))}}
+  @media(max-width:1023px){#vn-auth-chip{position:relative!important;top:auto!important;right:auto!important;left:auto!important;z-index:60;flex:0 0 auto;display:block}#vn-auth-trigger{width:42px!important;height:42px!important}#vn-auth-menu{top:50px;right:0;left:auto;width:min(250px,calc(100vw - 24px))}}
   `;
   const style = document.createElement('style');
   style.textContent = css;
@@ -41,6 +41,14 @@
       <a id="vn-auth-action" class="vn-primary" href="auth.html">Sign in</a>
     </nav>`;
   document.body.appendChild(chip);
+
+  // On tablet/mobile, place the account icon inside the existing header action row,
+  // immediately before the hamburger button. This keeps it clear of the brand logo
+  // and prevents overlap with the three-line navigation control.
+  const mobileMenuButton = document.getElementById('mobileMenuBtn');
+  if (mobileMenuButton && mobileMenuButton.parentElement) {
+    mobileMenuButton.parentElement.insertBefore(chip, mobileMenuButton);
+  }
 
   const trigger = chip.querySelector('#vn-auth-trigger');
   const menu = chip.querySelector('#vn-auth-menu');
