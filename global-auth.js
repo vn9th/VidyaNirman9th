@@ -9,8 +9,10 @@
 
   const css = `
   #vn-auth-chip{position:fixed;z-index:99999;right:16px;top:16px;color:#fff9e6;font:600 13px/1.35 Arial,sans-serif}
-  #vn-auth-trigger{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(212,175,55,.8);border-radius:50%;background:rgba(25,3,8,.96);color:#ffe7a0;box-shadow:0 8px 24px #0006;backdrop-filter:blur(10px);cursor:pointer;transition:transform .18s,border-color .18s}
-  #vn-auth-trigger:hover{transform:translateY(-2px);border-color:#ffd700}
+  #vn-auth-chip{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+  #vn-auth-trigger{all:unset!important;box-sizing:border-box!important;width:44px!important;height:44px!important;display:grid!important;place-items:center!important;padding:0!important;margin:0!important;border:1px solid rgba(212,175,55,.8)!important;border-radius:50%!important;background:rgba(25,3,8,.96)!important;background-image:none!important;color:#ffe7a0!important;box-shadow:0 8px 24px #0006!important;backdrop-filter:blur(10px);cursor:pointer!important;appearance:none!important;-webkit-appearance:none!important;line-height:1!important;transition:transform .18s,border-color .18s}
+  #vn-auth-trigger::before,#vn-auth-trigger::after{content:none!important;display:none!important}
+  #vn-auth-trigger:hover{transform:translateY(-2px);border-color:#ffd700!important}
   #vn-auth-trigger:focus-visible,#vn-auth-menu a:focus-visible{outline:2px solid #ffd700;outline-offset:3px}
   #vn-auth-menu{position:absolute;right:0;top:54px;width:min(250px,calc(100vw - 28px));padding:10px;border:1px solid rgba(212,175,55,.65);border-radius:16px;background:rgba(25,3,8,.98);box-shadow:0 16px 40px #0008;backdrop-filter:blur(14px)}
   #vn-auth-menu[hidden]{display:none}
