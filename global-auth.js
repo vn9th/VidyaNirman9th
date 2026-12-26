@@ -20,7 +20,7 @@
   #vn-auth-menu a{display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:10px;color:#fff3c4;text-decoration:none;font-weight:700}
   #vn-auth-menu a:hover{background:rgba(212,175,55,.14);color:#ffd700}
   #vn-auth-menu a.vn-primary{background:linear-gradient(135deg,#ffd700,#d4af37);color:#220308;margin-top:5px;justify-content:center}
-  @media(max-width:480px){#vn-auth-chip{top:10px;left:10px;right:auto}#vn-auth-trigger{width:42px;height:42px}#vn-auth-menu{top:50px;left:0;right:auto;width:min(250px,calc(100vw - 20px))}}
+  @media(max-width:480px){#vn-auth-chip{top:18px;right:66px;left:auto}#vn-auth-trigger{width:42px!important;height:42px!important}#vn-auth-menu{top:50px;right:0;left:auto;width:min(250px,calc(100vw - 82px))}}
   `;
   const style = document.createElement('style');
   style.textContent = css;
